@@ -115,9 +115,10 @@ paridad.
   «Copiar dirección» está en la paleta. Las acciones del menú de bandeja, el aviso modal de
   instancia duplicada y la copia real al portapapeles no se probaron interactivamente en QA;
   el inicio con Windows se probó con una clave de registro redirigida. El actualizador se
-  probó con la API real de GitHub (entonces v1.1.1 de WinForms, sin asset nativo) y con un
-  mock local con redirect, instalación, reemplazo y relanzamiento. La release nativa v0.1.0 ya
-  está publicada; falta probar una actualización real desde una release posterior.
+  probó con la API real de GitHub (entonces v1.1.1 de WinForms, sin asset nativo), con un mock
+  local con redirect, instalación, reemplazo y relanzamiento, y contra la release nativa v0.1.0
+  publicada (la app la reconoce como actual). Falta probar una actualización real desde una
+  release posterior.
 - **Fase 5 (release publicada):** `rust/scripts/package-release.ps1` valida la versión de
   Cargo, ejecuta formato/pruebas/build release y genera `VibeDLNA-rs-windows.zip` (con
   `vibedlna.exe`, `LICENSE`, `LEEME.txt`, `TERCEROS.txt` y textos OFL), su `.sha256`,
@@ -127,7 +128,8 @@ paridad.
   autoactualización usando ese ZIP real como release simulada (reemplazo y relanzamiento del
   release en offscreen) y la reinstalación con la app en marcha. La **release v0.1.0 se publicó
   el 31-12-2026** como app aparte, bajo GPL-3.0-only y sin firmar; los tags `v0.*` disparan el
-  workflow de Rust y los `v1.*` el de WinForms. La ronda 13 añadió firma Authenticode opcional
+  workflow de Rust y los `v1.*` el de WinForms. Los workflows de Rust y WinForms pasaron en
+  Actions y el nativo también en el tag `v0.1.0`. La ronda 13 añadió firma Authenticode opcional
   (probada con un certificado autofirmado temporal; los artefactos finales no están firmados) y
   una batería de 8 fallos del actualizador (SHA-256, tamaño, ZIP sin ejecutable, ZIP inválido,
   HTTP 500 de API/asset, tag y JSON inválidos) con mensajes correctos y ejecutable intacto.

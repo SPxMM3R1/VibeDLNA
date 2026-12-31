@@ -441,10 +441,10 @@ Criterios para las siguientes fases:
   pruebas y build release, y genera ZIP portable, hashes e instalador Inno Setup;
   `.github/workflows/rust-windows.yml` instala Rust GNU + WinLibs, prueba, empaqueta y sube
   artefactos. La **release v0.1.0** (31-12-2026) está publicada como app aparte, bajo
-  GPL-3.0-only y sin firmar. Faltan la prueba en Windows 10/PC limpio, la firma de código y
-  validar el workflow de Rust en Actions; después, la prueba real con el reproductor Android y
-  una TV. El `.exe` release actual enlaza estáticamente el runtime GNU y no depende de DLLs de
-  MinGW (ver §8).
+  GPL-3.0-only y sin firmar, y el workflow de Rust pasó en Actions en `main` y en el tag.
+  Faltan la prueba en Windows 10/PC limpio y la firma de código; después, la prueba real con el
+  reproductor Android y una TV. El `.exe` release actual enlaza estáticamente el runtime GNU y
+  no depende de DLLs de MinGW (ver §8).
 
 ## 5. Contrato DLNA/UPnP que se conserva
 
@@ -688,12 +688,12 @@ botón alterna explícitamente entre claro y oscuro y solo se usa `System` si vi
   El instalador es Inno Setup 6.7.3 (instalado en ámbito de usuario en este
   equipo para probarlo), en español, con AppId `{C7E4B0F2-4D5A-4E8B-9A3C-1F6D2B7E9C44}`, carpeta
   `%LOCALAPPDATA%\Programs\VibeDLNA-rs` y grupo «VibeDLNA nativo» propios para convivir con
-  WinForms. `.github/workflows/build-windows.yml` sigue construyendo y publicando solo WinForms
-  .NET. Se añade `.github/workflows/rust-windows.yml`: instala Rust GNU y WinLibs 16.2.0 con
-  SHA-256 fijado (y caché), instala Inno Setup con Chocolatey, ejecuta `package-release.ps1` y
-  sube los artefactos `VibeDLNA-rs-*`; **no crea etiquetas ni publica releases**. El YAML se
-  validó con PyYAML y se comprobaron la URL y el SHA-256 de WinLibs contra la API de GitHub,
-  pero el workflow no se ejecutó en Actions desde este equipo (sin push).
+  WinForms. `.github/workflows/build-windows.yml` construye y publica WinForms y, desde la
+  ronda 17, ignora los tags `v0.*`. `.github/workflows/rust-windows.yml` instala Rust GNU (con
+  `rustfmt`) y WinLibs 16.2.0 con SHA-256 fijado (y caché), instala Inno Setup con Chocolatey,
+  ejecuta `package-release.ps1` y sube los artefactos `VibeDLNA-rs-*`; no crea la release.
+  Ambos workflows pasaron en Actions en `main` (runs 53020690636 y 53020690604) y el nativo
+  volvió a pasar en el tag `v0.1.0` (run 53022552915); no hubo run de WinForms para ese tag.
 - **Licencia (publicación v0.1.0)**: VibeDLNA se distribuye bajo **GPL-3.0-only**; el texto
   completo está en [`LICENSE`](LICENSE) (GNU GPL v3). Slint 1.19.1 se usa en su modalidad open
   source GPLv3 (Slint ofrece además royalty-free para apps de escritorio cerradas con
@@ -1007,13 +1007,13 @@ botón alterna explícitamente entre claro y oscuro y solo se usa `System` si vi
   con `normalize_device_name`; el tecleo con `WM_CHAR` no llega a winit en este entorno y
   `APLICAR` se probó con el nombre sin cambios), un ACL real de Windows que deniegue listar la raíz (sí se prueba la clasificación del error y
   el camino de código), renderer software en una ventana visible, TV/reproductor Android,
-  Windows 10/PC limpio, la ejecución del workflow de CI en GitHub Actions, un certificado de
+  Windows 10/PC limpio, un certificado de
   firma Authenticode de confianza (mecanismo y sello probados con autofirmado), la interfaz
   interactiva del instalador ni la ruta del actualizador que lanza `VibeDLNA-rs-Setup-*.exe`
   (sí la instalación/desinstalación silenciosa, la reinstalación silenciosa con la app en
   marcha —cierra la app, actualiza y no la relanza— y el relanzamiento tras actualizar), una actualización
-  real desde una release nativa publicada en GitHub (sí la consulta real a la API, el ZIP
-  empaquetado real con redirect 302 y la autoactualización completa con mock) y la ruta del
+  real desde una release nativa posterior (sí la consulta real a la API y a la release v0.1.0
+  publicada, el ZIP empaquetado real con redirect 302 y la autoactualización completa con mock) y la ruta del
   actualizador que lanza `VibeDLNA-rs-Setup-*.exe`; las acciones del menú de
   bandeja (Mostrar, Iniciar/Detener servidor, Salir) y el clic izquierdo sobre el icono no se
   probaron interactivamente (sí la creación de la bandeja, el cierre a bandeja, el arranque
@@ -2528,14 +2528,20 @@ Pruebas y evidencia (acumuladas; las rondas 5–7 añaden lo indicado):
   firma»); capturas regeneradas: Inicio (oscuro, claro y vacío) y Opciones (oscuro y claro),
   5 de las 14; `.gitignore` deja de ocultar `rust/vibedlna-app/src/bin/qa_render.rs`.
 - **CI y tags**: `rust-windows.yml` solo se dispara con tags `v0.*`; `build-windows.yml` ignora
-  `v0.*` para que un tag de la app nativa no cree una release de WinForms. Ambos siguen
-  ejecutándose en `main`. La release se publica desde los artefactos locales verificados; el
-  workflow de Rust sube sus propios artefactos y no crea la release.
+  `v0.*` para que un tag de la app nativa no cree una release de WinForms. WinForms pasó en
+  `main` (run 53020690604); el nativo pasó en `main` (run 53020690636) y en el tag `v0.1.0`
+  (run 53022552915), tras añadir `rustfmt` al runner (el primer intento falló porque el perfil
+  `minimal` no lo incluía). El tag `v0.1.0` no disparó WinForms. La release se publica desde los
+  artefactos locales verificados; el workflow de Rust sube sus propios artefactos y no crea la
+  release.
 - **Verificación**: `cargo fmt --all -- --check`; `cargo test --workspace` → 188 superadas + 4
   ignoradas; `dotnet test` → 118 superadas; `dotnet build -c Debug` correcto; `pnpm lint` y
   `pnpm build` correctos; empaquetado completo; E2E de portable, instalación/desinstalación
   silenciosa, autoactualización con el ZIP real, reinstalación con la app en marcha (2,5 s) y
   comprobación de `LICENSE` instalado y visible en el ZIP. Logs `vibedlna-r17-*`.
+- **Publicación verificada**: release normal `v0.1.0` con `isLatest=true`; sus 11 assets se
+  descargaron de GitHub con SHA-256 idéntico a los locales y a `SHA256SUMS.txt`; la app consultó
+  la release real y registró «Actualizaciones: Revisado hoy a las 16:21 · estás al día»
 - **Límites**: artefactos sin firma Authenticode; la actualización real desde una release
   posterior aún no se prueba; Windows 10/PC limpio, TV/SMB reales, teclado físico/lector,
   instalador interactivo y pruebas manuales de bandeja/portapapeles/diálogo/nombre siguen
@@ -2559,4 +2565,4 @@ Pendiente para cerrar la fase 2 y continuar las fases 3–5:
    con `--minimized`, interfaz interactiva del instalador y ruta del actualizador que lanza el
    instalador, certificado de firma Authenticode real y su uso en CI, y una actualización real
    desde una release nativa posterior. La release v0.1.0, bajo GPL-3.0-only y sin firmar, ya
-   está publicada; el workflow de Rust se ejecuta en Actions al publicar.
+   está publicada y verificada; el workflow de Rust pasó en Actions en `main` y en el tag.

@@ -29,9 +29,9 @@ sigue siendo la app operativa** y no se modificó su release.
 | Servidor DLNA/UPnP | HTTP, SSDP, `description.xml`, ContentDirectory, ConnectionManager, medios con Range/HEAD/206/416, miniaturas Windows Shell, metadatos técnicos, auto-rescan robusto. |
 | Interfaz Slint | Inicio, Carpetas, Reproductores, Actividad y Opciones; paleta Ctrl+K con los 11 comandos de WinForms; barra de desplazamiento arrastrable; tema del sistema en vivo con `System`; Tab/Mayús+Tab y foco visible; «Copiar dirección»; ACTUALIZACIONES. |
 | Tareas de Windows | Instancia única, bandeja con menú, cierre a bandeja, `--minimized`, inicio con Windows (valor propio `VibeDLNA-rs`), mantener despierto, aviso de duplicado. |
-| Actualizador | WinHTTP nativo, solo assets nativos, SHA-256/tamaño, ZIP propio seguro, reemplazo con PowerShell oculto y relanzamiento; 8 escenarios de fallo verificados. La release v0.1.0 ya es visible para el actualizador; falta probar una actualización real desde una release posterior. |
+| Actualizador | WinHTTP nativo, solo assets nativos, SHA-256/tamaño, ZIP propio seguro, reemplazo con PowerShell oculto y relanzamiento; 8 escenarios de fallo verificados. La app consultó la release publicada v0.1.0 en GitHub y mostró «Actualizaciones: Revisado hoy a las 16:21 · estás al día»; falta probar una actualización real desde una release posterior. |
 | Empaquetado | `package-release.ps1`: ZIP portable, `LICENSE`, SHA-256, `SHA256SUMS.txt` (8 entradas), instalador Inno Setup con página de licencia, textos legales/OFL y firma Authenticode opcional. |
-| CI | `.github/workflows/rust-windows.yml` (Rust GNU + WinLibs + Inno Setup; sube artefactos, no crea la release) y `build-windows.yml` (WinForms). La release v0.1.0 se publica tras validar el workflow de Rust en Actions. |
+| CI | `.github/workflows/rust-windows.yml` (Rust GNU + WinLibs + rustfmt + Inno Setup; sube artefactos, no crea la release) y `build-windows.yml` (WinForms). Ambos pasaron en `main` (runs 53020690636 y 53020690604) y el nativo volvió a pasar en el tag `v0.1.0` (run 53022552915), que no disparó WinForms. |
 
 ## Artefactos de la release v0.1.0
 
@@ -73,15 +73,24 @@ tiempo de ejecución.
   barra, tema del sistema en vivo y Tab/Mayús+Tab con Espacio/Intro. Capturas: **14** en
   `rust/screenshots/`; en la ronda 17 se regeneraron Inicio (oscuro, claro y vacío) y Opciones
   (oscuro y claro) con los textos de la release.
-- **Release v0.1.0**: pendiente de completar la verificación del workflow en Actions y de la
-  descarga/consulta real desde GitHub tras publicar.
+- **Release v0.1.0**: publicada como release normal, `isLatest=true`; sus 11 assets se descargaron
+de GitHub y los SHA-256 coinciden con los locales y con `SHA256SUMS.txt` (8 entradas). El
+workflow de Rust pasó en `main` y en el tag `v0.1.0` (run 53022552915) y el de WinForms en `main`
+(run 53020690604); el tag nativo no disparó WinForms. La app consultó la release real de GitHub y
+registró «Actualizaciones: Revisado hoy a las 16:21 · estás al día»
+
+- **Limpieza final**: `D:\VibeDLNA-QA` eliminado (81 archivos), sin procesos `vibedlna`/`python`
+  ni puertos de prueba; claves `VibeDLNA-QA*` eliminadas; `%APPDATA%\VibeDLNA-rs` y
+  `%LOCALAPPDATA%\VibeDLNA-rs` ausentes; legado `%APPDATA%\VibeDLNA` con LastWriteTime
+  11-12-2026 17:08:39; Run real de WinForms intacto y sin `VibeDLNA-rs`; `AppsUseLightTheme=0`;
+  WinForms instalado; 0 certificados `*VibeDLNA*`; sin commit de código pendiente.
 
 ## Lo que falta para cerrar la migración
 
 1. **Certificado Authenticode real** y firma en CI (el script ya acepta
    `-SigningCertificateThumbprint`; el workflow aún no firma).
-2. **Windows 10/PC limpio**, inicio de sesión real con `--minimized`, ejecución del workflow de
-   Rust en Actions y una **actualización real** desde una release nativa posterior.
+2. **Windows 10/PC limpio**, inicio de sesión real con `--minimized` y una **actualización real**
+   desde una release nativa posterior.
 3. **TV/VibeDLNA Player real** (descubrimiento, Browse paginado, reproducción, seek,
    reanudación, miniaturas, metadatos, actividad, `UpdateID`) y **SMB/UNC real**.
 4. Pruebas manuales: interfaz interactiva del instalador, actualizador lanzando el instalador,

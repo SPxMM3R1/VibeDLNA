@@ -128,9 +128,11 @@ Deja en `artifacts\rust-release\` el ejecutable, `LICENSE`, `LEEME.txt`, `TERCER
 textos OFL, `VibeDLNA-rs-windows.zip` (+ `.sha256`), `VibeDLNA-rs-Setup-0.1.0.exe` (+ `.sha256`)
 y `SHA256SUMS.txt`. Requiere Inno Setup 6 para el instalador (`-SkipInstaller` lo omite). El
 workflow [`.github/workflows/rust-windows.yml`](.github/workflows/rust-windows.yml) instala Rust
-GNU + WinLibs, ejecuta ese empaquetado y sube los artefactos; la release se publica aparte. Los
-tags `v0.*` son de la app nativa y los `v1.*` de WinForms. La release v0.1.0 está publicada sin
-certificado de firma aplicado, bajo GPL-3.0-only y con `LICENSE` dentro del ZIP y del instalador.
+GNU + WinLibs + rustfmt, ejecuta ese empaquetado y sube los artefactos; la release se publica
+aparte. Los tags `v0.*` son de la app nativa y los `v1.*` de WinForms. Los workflows de Rust y
+WinForms pasaron en Actions en `main`, y el nativo también en el tag `v0.1.0`. La release v0.1.0
+está publicada sin certificado de firma aplicado, bajo GPL-3.0-only y con `LICENSE` dentro del
+ZIP y del instalador.
 La firma Authenticode opcional está implementada y probada con un certificado autofirmado
 temporal; el actualizador tiene probados 8 escenarios de fallo sin modificar el ejecutable.
 

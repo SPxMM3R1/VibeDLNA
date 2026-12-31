@@ -523,8 +523,9 @@ se reimportan. El mapeo de campos y las reglas están en
   transición y la API, sin medir la suspensión real; revisa cada 2 s (hasta ~2 s de retardo).
   El instalador ya existe y se probó en local; la release v0.1.0 está publicada (sin firmar).
 - **Actualizador y portapapeles (ronda 11)**: la release nativa v0.1.0 se publicó el
-  31-12-2026; falta probar una actualización real desde una release nativa posterior. Sí se
-  probaron la consulta real HTTPS a la API (que antes devolvía `v1.1.1` de WinForms y se
+  31-12-2026 y la app la consultó en GitHub: registró «Actualizaciones: Revisado hoy a las
+  16:21 · estás al día» Falta probar una actualización real desde una release nativa posterior.
+  Sí se probaron la consulta real HTTPS a la API (que antes devolvía `v1.1.1` de WinForms y se
   mostraba como no compatible), la descarga con
   redirect 302 desde un mock local, SHA-256/tamaño, extracción ZIP y, en la ronda 12, la
   autoactualización completa usando el **ZIP empaquetado real** como release simulada
@@ -547,9 +548,9 @@ se reimportan. El mapeo de campos y las reglas están en
   actualizador que lanza el instalador. La release **v0.1.0** se publicó el 31-12-2026 como app
   aparte, sin firmar. La firma Authenticode opcional se probó con un certificado autofirmado
   temporal (firmante y sello DigiCert presentes; cadena no confiable, esperado). Los tags
-  `v0.*` disparan el workflow de Rust y los `v1.*` el de WinForms; el workflow de Rust se
-  ejecuta en Actions al publicar. Windows 10/PC limpio sigue sin probarse; la build debug
-  requiere WinLibs en el PATH.
+  `v0.*` disparan el workflow de Rust y los `v1.*` el de WinForms; el workflow de Rust pasó en
+  Actions en `main` y en el tag `v0.1.0` (con `rustfmt` instalado en el runner). Windows
+  10/PC limpio sigue sin probarse; la build debug requiere WinLibs en el PATH.
 - **Tema del sistema y barras (ronda 14)**: el tema se refresca cada 2 s solo si el ajuste es
   `System` (hasta ~2 s de retardo; si falla la lectura se usa oscuro); el botón fija un tema
   explícito y detiene la sincronización. El E2E usó `VIBEDLNA_RS_QA_THEME_KEY` y no tocó la
