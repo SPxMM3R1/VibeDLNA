@@ -2,7 +2,7 @@
 
 > Resumen ejecutivo, artefactos y pendientes: [`ESTADO_MIGRACION_RUST.md`](ESTADO_MIGRACION_RUST.md). Última release: [v0.1.1](https://github.com/SPxMM3R1/VibeDLNA/releases/tag/v0.1.1) (31-12-2026, GPL-3.0-only, sin firmar); anterior: [v0.1.0](https://github.com/SPxMM3R1/VibeDLNA/releases/tag/v0.1.0).
 
-Actualizado: 2026-12-31. **Estado: fase 1 completada; fase 2 en curso; fase 3 con las cinco pantallas, la paleta de comandos (Ctrl+K) y la navegación por teclado implementadas; fase 4 con las tareas de Windows y el actualizador implementados; fase 5 iniciada con release reproducible, ZIP portable, instalador Inno Setup y workflow de CI de Rust.** El servidor
+Actualizado: 2026-12-31. **Estado: fase 1 completada; fase 2 en curso; fase 3 con las cinco pantallas, la paleta de comandos (Ctrl+K) y la navegación por teclado implementadas; fase 4 con las tareas de Windows y el actualizador implementados; fase 5 con la release nativa v0.1.1 publicada, ZIP portable, instalador Inno Setup y workflow de CI de Rust.** El servidor
 DLNA/UPnP (HTTP, SSDP, ContentDirectory, ConnectionManager y medios con Range) está portado
 y probado en `vibedlna-core` **y conectado a la ventana nativa** (autoarranque, estado y
 dirección reales, iniciar/detener, rescan, miniaturas con calentamiento Windows Shell y
@@ -231,7 +231,7 @@ reconfigurar carpetas, UUID o puerto.
   - Texto funcional a 11 px como mínimo (solo la insignia de versión queda a 10 px); foco
   interior de 2 px con contraste ≥3:1; textos sobre naranja sin opacidad; `EN CURSO` y los
     errores usan un token de texto accesible. Se revisaron contrastes por cálculo WCAG.
-  - Panel de marcha de la migración «Fase 5 · release 0.1.0 publicada»: pasos 3
+  - Panel de marcha de la migración «Fase 5 · release 0.1.1 publicada»: pasos 3
     («Servidor DLNA/UPnP») y 4 («Interfaz nativa») en curso y paso 5 («Tareas de Windows»,
     «Quedan PC limpio y firma») pendiente.
   - Tamaño inicial 1180 × 690, mínimo 1080 × 690.
@@ -685,7 +685,7 @@ botón alterna explícitamente entre claro y oscuro y solo se usa `System` si vi
   `%TEMP%\vibedlna-qa\cache` para no tocar `%LOCALAPPDATA%` real.
 - **Empaquetado y CI (rondas 12–13)**: `rust/scripts/package-release.ps1` produce en
   `artifacts/rust-release/` el ejecutable, `LEEME.txt`, `TERCEROS.txt`, los textos OFL,
-  `VibeDLNA-rs-windows.zip` (+ `.sha256`), `VibeDLNA-rs-Setup-0.1.0.exe` (+ `.sha256`) y
+  `VibeDLNA-rs-windows.zip` (+ `.sha256`), `VibeDLNA-rs-Setup-0.1.1.exe` (+ `.sha256`) y
   `SHA256SUMS.txt`. La firma Authenticode es opcional: `-SigningCertificateThumbprint` firma el
   `.exe` antes del ZIP y el instalador tras compilarlo (certificado con clave privada en
   `CurrentUser\My` o `LocalMachine\My`, SHA-256 y sello DigiCert);
@@ -1012,15 +1012,18 @@ botón alterna explícitamente entre claro y oscuro y solo se usa `System` si vi
   una ventana modal) ni la escritura real del nombre en «Nombre en la TV» (el cambio se cubre
   con `normalize_device_name`; el tecleo con `WM_CHAR` no llega a winit en este entorno y
   `APLICAR` se probó con el nombre sin cambios), un ACL real de Windows que deniegue listar la raíz (sí se prueba la clasificación del error y
-  el camino de código), renderer software en una ventana visible, TV/reproductor Android,
+  el camino de código), renderer software en una ventana visible en el escritorio (sí en
+  ventana offscreen, con el log de renderer software), arrastre y redimensionado de la barra
+  integrada con ratón físico y doble clic para maximizar (no implementado), TV/reproductor Android,
   Windows 10/PC limpio, un certificado de
   firma Authenticode de confianza (mecanismo y sello probados con autofirmado), la interfaz
   interactiva del instalador ni la ruta del actualizador que lanza `VibeDLNA-rs-Setup-*.exe`
   (sí la instalación/desinstalación silenciosa, la reinstalación silenciosa con la app en
   marcha —cierra la app, actualiza y no la relanza— y el relanzamiento tras actualizar), una actualización
-  real desde una release nativa posterior (sí la consulta real a la API y a la release v0.1.0
-  publicada, el ZIP empaquetado real con redirect 302 y la autoactualización completa con mock) y la ruta del
-  actualizador que lanza `VibeDLNA-rs-Setup-*.exe`; las acciones del menú de
+  real desde una release posterior a la 0.1.1 (sí la 0.1.0→0.1.1 con el actualizador real de
+  GitHub, la consulta real a la API, el ZIP empaquetado real con redirect 302 y la
+  autoactualización completa con mock) y la ruta del actualizador que lanza
+  `VibeDLNA-rs-Setup-*.exe`; las acciones del menú de
   bandeja (Mostrar, Iniciar/Detener servidor, Salir) y el clic izquierdo sobre el icono no se
   probaron interactivamente (sí la creación de la bandeja, el cierre a bandeja, el arranque
   con `--minimized`, la salida limpia y que no aparezca ningún error de bandeja); el aviso
@@ -2552,6 +2555,99 @@ Pruebas y evidencia (acumuladas; las rondas 5–7 añaden lo indicado):
   instalador interactivo y pruebas manuales de bandeja/portapapeles/diálogo/nombre siguen
   pendientes. WinForms 1.1.1 sigue siendo la app operativa.
 
+### Ronda 18: barra de título integrada, renderer software y versión 0.1.1 (2026-12-31)
+
+- **Petición**: tras publicar la 0.1.0, el usuario pidió quitar el rótulo `NORMAL` de la esquina
+  superior derecha de la app publicada e integrar la barra superior en la app. Para la nueva
+  versión se confirmó **0.1.1** (semver válido en Cargo; el tag es `v0.1.1`).
+- **Ventana sin marco nativo**: `AppWindow` usa `title: "VibeDLNA"`, `no-frame: true` y
+  `resize-border-width: root.maximized ? 0px : 6px`. La cabecera de 64 px es la barra de título:
+  `WindowMoveArea` permite arrastrarla; a la derecha quedan `CAMBIAR TEMA`, un divisor y los
+  botones minimizar / maximizar-restaurar / cerrar. El componente nuevo `WindowButton` (40×32)
+  usa iconos propios (cuatro SVG nuevos: `win-minimize`, `win-maximize`, `win-restore` y
+  `win-close`), foco visible, etiqueta accesible, hover y activación con ratón, Espacio o Intro.
+  `main.rs` añade los callbacks `on_minimize_window`, `on_toggle_maximize` y
+  `on_close_window`; cerrar respeta la bandeja y `minimizeToTray` igual que el cierre nativo. El
+  doble clic en la cabecera **no** maximiza: se usa el botón. El borde de redimensionado es de
+  6 px salvo maximizada.
+- **Renderer software por defecto**: si `SLINT_BACKEND` no está definido,
+  `select_software_renderer()` usa `slint::BackendSelector` con backend winit y renderer
+  `software` antes de crear la ventana; `main.rs` registra «Interfaz: renderer software activo
+  (sin OpenGL).». Evita el OSD `NORMAL` que el entorno pinta sobre las ventanas OpenGL de Slint.
+  `SLINT_BACKEND` sigue permitiendo forzar otro backend en pruebas. `opengl32.dll` continúa como
+  dependencia estática del backend winit, pero el renderer activo no dibuja con OpenGL.
+- **Textos, versión y capturas**: `Cargo.toml`, `Cargo.lock` e instalador `VibeDLNA-rs.iss` pasan
+  a 0.1.1; `build.rs` genera FileVersion/ProductVersion 0.1.1 y descripción «VibeDLNA nativo
+  (Rust + Slint)». Inicio muestra «Fase 5 · release 0.1.1 publicada», Opciones la nota de 0.1.1
+  publicada y Acerca de la versión 0.1.1. Se regeneraron las **14 capturas** (13 de la app a
+  1180 × 690 y el recorte de la cabecera integrada a 1180 × 64), revisadas en tema oscuro y
+  claro; usan el puerto QA 18210 para no chocar con la app instalada en 8210.
+- **Empaquetado y verificación local**:
+  - `package-release.ps1` completo: `cargo fmt --all -- --check`, **188 pruebas Rust superadas
+    y 4 ignoradas**, build release, ZIP portable, hashes e instalador Inno Setup 6.7.3. Log:
+    `%TEMP%\vibedlna-r18-package.log`.
+  - Artefactos finales (sin firmar): `vibedlna.exe` 16 351 744 B (SHA-256 `4fb8615e…587ed`),
+    `VibeDLNA-rs-windows.zip` 8 196 979 B (`f6972efe…1dd54`), `VibeDLNA-rs-Setup-0.1.1.exe`
+    7 864 869 B (`cbcd2183…fa69e`); `SHA256SUMS.txt` con 8 entradas, todas verificadas.
+  - `app_r18_window.ps1` (ventana offscreen, puerto QA 18210): clic de tema dentro de la barra
+    integrada (`dark`→`light`), minimizar con el botón (`IsIconic=true`), restaurar y cerrar con
+    el botón (salida limpia); el log muestra el renderer software. Log:
+    `vibedlna-r18-window-e2e.log`.
+  - `app_r18_release_smoke.ps1`: extrajo y arrancó el **ZIP release real** en aislado (hash y
+    versión 0.1.1, 6 archivos + `LICENSE`, HTTP 200 en 18210, renderer software, título
+    `VibeDLNA` y cierre con el botón integrado). Log: `vibedlna-r18-release-smoke.log`.
+  - Límites de estas pruebas: la ventana fue offscreen, sin ratón físico; `GetPixelFormat`
+    devolvió 0 en ambos modos y no sirve para distinguir renderers (la evidencia es el log y la
+    ausencia de OpenGL como renderer activo); el instalador 0.1.1 **se compiló pero no se
+    ejecutó** sobre la instalación real del usuario (mismo AppId) para no alterar accesos
+    directos ni el registro de desinstalación; la lógica del instalador no cambió desde la
+    0.1.0 ya probada.
+
+### Publicación de la actualización v0.1.1 (2026-12-31)
+
+- **Commit, CI y tag**: commit `f4ee2db` «Lanza VibeDLNA nativo 0.1.1: barra de titulo integrada
+  y renderer software» (32 archivos, +481/−292) en `main`. CI de `main` en verde: Rust
+  `53042522675` y WinForms `53042522667`. Tag anotado `v0.1.1` (objeto `9377d2e`, apunta a
+  `f4ee2db`): solo se disparó el workflow nativo, run `53044185169` en verde; `build-windows.yml`
+  ignoró el tag `v0.*`.
+- **Release**: <https://github.com/SPxMM3R1/VibeDLNA/releases/tag/v0.1.1>, publicada el
+  2026-12-31T22:00:52Z (19:00:52 local), normal (`draft=false`, `prerelease=false`,
+  `isLatest=true`), id `505875971`, título «VibeDLNA nativo v0.1.1 (Rust + Slint)». **11 assets**
+  (todos los de `artifacts/rust-release`): `VibeDLNA-rs-Setup-0.1.1.exe` 7 864 869 B
+  (`cbcd2183…fa69e`), `VibeDLNA-rs-windows.zip` 8 196 979 B (`f6972efe…1dd54`), `vibedlna.exe`
+  16 351 744 B (`4fb8615e…587ed`), `LICENSE`, `LEEME.txt`, `TERCEROS.txt`, textos OFL, `.sha256`
+  y `SHA256SUMS.txt` (8 entradas). Sin firmar. Las notas se editaron a las 22:01:49Z con la
+  actualización real verificada. La release WinForms `v1.1.1` conserva sus 3 assets intactos.
+- **Verificación post-publicación**:
+  - `verify_release_r18.ps1` descargó los 11 assets de GitHub a
+    `%TEMP%\vibedlna-release-v0.1.1`; todos los SHA-256 y tamaños coinciden con
+    `artifacts/rust-release` y con `SHA256SUMS.txt` (`assets_bad=0`, `sums_bad=0`). Log:
+    `%TEMP%\vibedlna-rust-qa\vibedlna-r18-release-verify.log`.
+  - **Actualización real 0.1.0 → 0.1.1** (`app_r18_real_update.ps1`): descargó el ZIP de la
+    release 0.1.0 de GitHub y lo ejecutó en `D:\VibeDLNA-QA\update-real` con datos aislados,
+    puerto 18210 y sin `VIBEDLNA_RS_UPDATE_API_URL`. La 0.1.0 (PID 21988) registró
+    «Comprobando actualizaciones en GitHub…» y «Actualizaciones: Revisado hoy a las 19:01 · hay
+    v0.1.1 disponible»; al pulsar **Actualizar** salió, el ejecutable se reemplazó por el de
+    0.1.1 (hash `4fb8615e…587ed`) y se relanzó (PID 19208), registrando a las 19:01:34
+    «Interfaz: renderer software activo (sin OpenGL).». Cierre limpio posterior. Log:
+    `%TEMP%\vibedlna-rust-qa\vibedlna-r18-real-update.log`.
+- **Limpieza y estado final**: se eliminaron `D:\VibeDLNA-QA` (95 archivos, 191,1 MB),
+  `%TEMP%\vibedlna-release-v0.1.1` (11 archivos), `%TEMP%\VibeDLNA-rs-Update`,
+  `%TEMP%\vibedlna-qa` y la clave `HKCU\Software\VibeDLNA-QA-Tests`; sin procesos de prueba ni
+  puertos de prueba ocupados. La app real del usuario sigue viva (PID 25472) y sigue siendo la
+  0.1.0 (`e69aff5f…221a80`); no se tocó su instalación. Se conservaron sus datos reales
+  (`%APPDATA%\VibeDLNA-rs`, `%LOCALAPPDATA%\VibeDLNA-rs`) y el legado `%APPDATA%\VibeDLNA`
+  (LastWriteTime 11-12-2026 17:08:39). El valor Run `VibeDLNA` de WinForms y el tema
+  `AppsUseLightTheme=0` quedaron intactos; 0 certificados `*VibeDLNA*`. Los scripts y logs de
+  QA de esta ronda se conservan en `%TEMP%\vibedlna-rust-qa` como evidencia.
+- **Límites**: artefactos sin firma Authenticode; el doble clic en la cabecera no maximiza y el
+  arrastre/redimensionado no se midió con ratón físico (ventanas offscreen); el instalador
+  0.1.1 no se ejecutó sobre la instalación real; siguen pendientes TV/VibeDLNA Player y SMB/UNC
+  reales, Windows 10/PC limpio, teclado físico y lector, instalador interactivo, ruta del
+  actualizador que lanza el instalador, pruebas manuales de bandeja/portapapeles/diálogo/nombre
+  y una actualización desde una release posterior a la 0.1.1. WinForms 1.1.1 sigue siendo la
+  app operativa.
+
 Pendiente para cerrar la fase 2 y continuar las fases 3–5:
 
 1. **Validación cruzada** con VibeDLNA Player en una TV física (descubrimiento, Browse
@@ -2569,5 +2665,8 @@ Pendiente para cerrar la fase 2 y continuar las fases 3–5:
 4. **Validación final y firma**: prueba en PC limpio y Windows 10, inicio de sesión real
    con `--minimized`, interfaz interactiva del instalador y ruta del actualizador que lanza el
    instalador, certificado de firma Authenticode real y su uso en CI, y una actualización real
-   desde una release nativa posterior. La release v0.1.0, bajo GPL-3.0-only y sin firmar, ya
-   está publicada y verificada; el workflow de Rust pasó en Actions en `main` y en el tag.
+   desde una release posterior a la 0.1.1 (la 0.1.0→0.1.1 ya se verificó en la ronda 18);
+   doble clic para maximizar (no implementado) y arrastre/redimensionado de la barra con ratón
+   físico. La release v0.1.1, bajo GPL-3.0-only y sin firmar, está publicada y verificada; el
+   workflow de Rust pasó en Actions en `main` (run 53042522675) y en el tag `v0.1.1` (run
+   53044185169), y WinForms en `main` (run 53042522667).
