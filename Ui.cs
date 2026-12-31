@@ -26,6 +26,8 @@ internal static class Ui
 
     public static Color Hover => Palette.SurfaceAlt;
 
+    public static Color Elevated => Palette.Elevated;
+
     public static Color Line => Mix(Palette.Border, Palette.Surface, 0.45f);
 
     public static Color Ink => Palette.Text;
@@ -54,6 +56,25 @@ internal static class Ui
     public static int S(float px) => (int)Math.Round(px * Scale);
 
     public static float SF(float px) => px * Scale;
+
+    /// <summary>Respeta la preferencia de Windows de reducir animaciones.</summary>
+    public static bool MotionEnabled => SystemInformation.UIEffectsEnabled;
+
+    /// <summary>Salida suave para cambios de estado breves (números y avisos).</summary>
+    public static double EaseOutCubic(double progress)
+    {
+        var t = Math.Clamp(progress, 0d, 1d);
+        var inverse = 1d - t;
+        return 1d - inverse * inverse * inverse;
+    }
+
+    /// <summary>Contorno de foco de 2 px, siempre por dentro de los límites del control.</summary>
+    public static void FocusRing(Graphics graphics, RectangleF bounds, float radius, Color color)
+    {
+        var inset = 1.5f;
+        var ring = RectangleF.Inflate(bounds, -inset, -inset);
+        StrokeRounded(graphics, color, ring, Math.Max(0f, radius - inset), 2f);
+    }
 
     public static Color Mix(Color from, Color to, float amount)
     {
@@ -205,6 +226,10 @@ internal static class Ui
                     graphics.DrawLines(pen, new[] { P(3, 3), P(13, 13) });
                     graphics.DrawLines(pen, new[] { P(13, 3), P(3, 13) });
                     break;
+                case UiIcon.Search:
+                    graphics.DrawEllipse(pen, R(2.2f, 2.2f, 8.2f, 8.2f));
+                    graphics.DrawLine(pen, P(10f, 10f), P(13.6f, 13.6f));
+                    break;
             }
         }
         finally
@@ -266,5 +291,6 @@ internal enum UiIcon
     Activity,
     Gear,
     Power,
-    Close
+    Close,
+    Search
 }

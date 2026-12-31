@@ -5,14 +5,18 @@ namespace FolderDlnaServer;
 
 internal static class AppIcon
 {
-    public static Icon CreateIcon(int size, bool active)
+    private static readonly Color Signal = Color.FromArgb(0xF0, 0x5A, 0x2F);
+    private static readonly Color Ink = Color.FromArgb(0x17, 0x13, 0x0F);
+
+    public static Icon CreateIcon(int size)
     {
         using var bitmap = new Bitmap(size, size);
         using (var graphics = Graphics.FromImage(bitmap))
         {
             graphics.SmoothingMode = SmoothingMode.AntiAlias;
+            graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
             graphics.Clear(Color.Transparent);
-            DrawLogo(graphics, new Rectangle(0, 0, size, size), active);
+            DrawTile(graphics, new Rectangle(0, 0, size, size));
         }
 
         var handle = bitmap.GetHicon();
@@ -27,73 +31,88 @@ internal static class AppIcon
         }
     }
 
-    public static void DrawLogo(Graphics graphics, Rectangle bounds, bool active)
+    /// <summary>Dibuja el símbolo Emisora sin caja, en el color indicado, para la barra de título.</summary>
+    public static void DrawMark(Graphics graphics, Rectangle bounds, Color color)
     {
         var size = Math.Min(bounds.Width, bounds.Height);
-        var x = bounds.X + (bounds.Width - size) / 2;
-        var y = bounds.Y + (bounds.Height - size) / 2;
-        var pad = Math.Max(2, size / 10);
-        var rect = new Rectangle(x + pad, y + pad, size - pad * 2, size - pad * 2);
-
-        using var backgroundBrush = new LinearGradientBrush(
-            rect,
-            Color.FromArgb(24, 31, 45),
-            Color.FromArgb(9, 13, 22),
-            45f);
-        using var borderPen = new Pen(Color.FromArgb(82, 96, 124), Math.Max(1f, size / 42f));
-        using var glowPen = new Pen(active ? Color.FromArgb(88, 255, 171) : Color.FromArgb(231, 57, 156), Math.Max(2f, size / 13f))
+        if (size <= 0)
         {
-            StartCap = LineCap.Round,
-            EndCap = LineCap.Round
-        };
-        using var accentPen = new Pen(Color.FromArgb(231, 57, 156), Math.Max(2f, size / 13f))
-        {
-            StartCap = LineCap.Round,
-            EndCap = LineCap.Round
-        };
-        using var folderPen = new Pen(active ? Color.FromArgb(88, 255, 171) : Color.FromArgb(191, 204, 220), Math.Max(1.5f, size / 24f))
-        {
-            LineJoin = LineJoin.Round,
-            StartCap = LineCap.Round,
-            EndCap = LineCap.Round
-        };
-        using var dotBrush = new SolidBrush(active ? Color.FromArgb(88, 255, 171) : Color.FromArgb(231, 57, 156));
-        using var dimDotBrush = new SolidBrush(Color.FromArgb(80, 92, 116));
+            return;
+        }
 
-        var radius = Math.Max(6, size / 5);
-        using var iconPath = RoundedRect(rect, radius);
-        graphics.FillPath(backgroundBrush, iconPath);
-        graphics.DrawPath(borderPen, iconPath);
-
-        var folderTopY = y + size * 0.38f;
-        var folderBottomY = y + size * 0.65f;
-        var folderLeftX = x + size * 0.24f;
-        var folderRightX = x + size * 0.76f;
-        var tabRightX = x + size * 0.46f;
-        var tabTopY = y + size * 0.30f;
-
-        using var folderPath = new GraphicsPath();
-        folderPath.AddLine(folderLeftX, folderTopY, x + size * 0.35f, folderTopY);
-        folderPath.AddLine(x + size * 0.38f, tabTopY, tabRightX, tabTopY);
-        folderPath.AddLine(x + size * 0.50f, folderTopY, folderRightX, folderTopY);
-        folderPath.AddLine(folderRightX, folderBottomY, folderLeftX, folderBottomY);
-        folderPath.CloseFigure();
-        graphics.DrawPath(folderPen, folderPath);
-
-        graphics.DrawLine(accentPen, x + size * 0.29f, y + size * 0.72f, x + size * 0.70f, y + size * 0.30f);
-        graphics.DrawArc(glowPen, x + size * 0.51f, y + size * 0.18f, size * 0.30f, size * 0.30f, 315, 72);
-        graphics.DrawArc(glowPen, x + size * 0.44f, y + size * 0.10f, size * 0.46f, size * 0.46f, 315, 72);
-
-        var dotSize = Math.Max(4, size / 8);
-        graphics.FillEllipse(dimDotBrush, x + size * 0.28f, y + size * 0.73f, dotSize, dotSize);
-        graphics.FillEllipse(dotBrush, x + size * 0.64f, y + size * 0.24f, dotSize, dotSize);
+        var scale = size / 64f;
+        var left = bounds.X + (bounds.Width - size) / 2f;
+        var top = bounds.Y + (bounds.Height - size) / 2f;
+        var state = graphics.Save();
+        graphics.SmoothingMode = SmoothingMode.AntiAlias;
+        DrawGeometry(graphics, color, (x, y) => new PointF(left + x * scale, top + y * scale), scale);
+        graphics.Restore(state);
     }
 
-    private static GraphicsPath RoundedRect(Rectangle rectangle, int radius)
+    /// <summary>Icono de app: caja naranja de señal con el símbolo en tinta.</summary>
+    private static void DrawTile(Graphics graphics, Rectangle bounds)
+    {
+        var size = Math.Min(bounds.Width, bounds.Height);
+        var scale = size / 64f;
+
+        using var background = new SolidBrush(Signal);
+        using var shape = RoundedRect(new RectangleF(bounds.X, bounds.Y, bounds.Width, bounds.Height), 15f * scale);
+        graphics.FillPath(background, shape);
+
+        var state = graphics.Save();
+        graphics.SetClip(shape);
+        PointF Map(float x, float y) => new(
+            bounds.X + (6.92f + x * 0.78f) * scale,
+            bounds.Y + (7.11f + y * 0.78f) * scale);
+        DrawGeometry(graphics, Ink, Map, scale * 0.78f);
+        graphics.Restore(state);
+    }
+
+    private static void DrawGeometry(Graphics graphics, Color color, Func<float, float, PointF> map, float scale)
+    {
+        using var arcPen = new Pen(color, 4.4f * scale)
+        {
+            StartCap = LineCap.Round,
+            EndCap = LineCap.Round
+        };
+        var arcsCenter = map(39, 23);
+        DrawArc(graphics, arcPen, arcsCenter, 12f * scale, -50f, 60f);
+        DrawArc(graphics, arcPen, arcsCenter, 19f * scale, -50f, 60f);
+
+        using var cablePen = new Pen(color, 7.2f * scale)
+        {
+            StartCap = LineCap.Round,
+            EndCap = LineCap.Round,
+            LineJoin = LineJoin.Round
+        };
+        using var cable = new GraphicsPath();
+        var left = map(9, 22);
+        var bottom = map(24, 54);
+        var right = map(39, 23);
+        cable.AddLine(left, bottom);
+        cable.AddLine(bottom, right);
+        graphics.DrawPath(cablePen, cable);
+
+        using var dot = new SolidBrush(color);
+        FillDot(graphics, dot, left, 4.6f * scale);
+        FillDot(graphics, dot, right, 4.6f * scale);
+    }
+
+    private static void DrawArc(Graphics graphics, Pen pen, PointF center, float radius, float startAngle, float sweepAngle)
+    {
+        graphics.DrawArc(pen, center.X - radius, center.Y - radius, radius * 2, radius * 2, startAngle, sweepAngle);
+    }
+
+    private static void FillDot(Graphics graphics, Brush brush, PointF center, float radius)
+    {
+        graphics.FillEllipse(brush, center.X - radius, center.Y - radius, radius * 2, radius * 2);
+    }
+
+    private static GraphicsPath RoundedRect(RectangleF rectangle, float radius)
     {
         var path = new GraphicsPath();
         var diameter = radius * 2;
-        var arc = new Rectangle(rectangle.Location, new Size(diameter, diameter));
+        var arc = new RectangleF(rectangle.Location, new SizeF(diameter, diameter));
         path.AddArc(arc, 180, 90);
         arc.X = rectangle.Right - diameter;
         path.AddArc(arc, 270, 90);

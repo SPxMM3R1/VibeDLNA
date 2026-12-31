@@ -13,3 +13,7 @@ artifacts/
 # Windows noise.
 Thumbs.db
 Desktop.ini
+
+# El renderer de QA es codigo fuente aunque viva en una carpeta llamada bin.
+!rust/vibedlna-app/src/bin/
+!rust/vibedlna-app/src/bin/**

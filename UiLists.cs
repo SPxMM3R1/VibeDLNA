@@ -51,8 +51,6 @@ internal sealed class RecordRow
     /// <summary>La línea secundaria se corta por el medio como una ruta (conserva el final).</summary>
     public bool MetaPathEllipsis { get; init; }
 
-    /// <summary>Zona de la acción en coordenadas del control, calculada al pintar.</summary>
-    internal Rectangle ActionBounds { get; set; }
 }
 
 /// <summary>
@@ -62,6 +60,7 @@ internal sealed class RecordRow
 internal sealed class RecordList : Card, IAutoHeight
 {
     private readonly List<RecordRow> _rows = new();
+    private readonly List<ActionButton> _actionButtons = new();
     private string _emptyText = string.Empty;
 
     /// <summary>Reemplaza las filas. Si cambia el alto, avisa a la página para que la reacomode.</summary>
@@ -80,9 +79,19 @@ internal sealed class RecordList : Card, IAutoHeight
             return;
         }
 
+        var oldActions = ActionSignature(_rows);
         _rows.Clear();
         _rows.AddRange(next);
         _emptyText = emptyText;
+        if (oldActions != ActionSignature(_rows))
+        {
+            RebuildActionButtons();
+        }
+        else
+        {
+            RebindActionButtons();
+        }
+
         Invalidate();
         Parent?.PerformLayout();
     }
@@ -129,18 +138,100 @@ internal sealed class RecordList : Card, IAutoHeight
         }
     }
 
-    protected override void OnMouseClick(MouseEventArgs e)
+    protected override void OnLayout(LayoutEventArgs levent)
     {
-        base.OnMouseClick(e);
+        base.OnLayout(levent);
+        LayoutActionButtons();
+    }
+
+    protected override void OnSizeChanged(EventArgs e)
+    {
+        base.OnSizeChanged(e);
+        LayoutActionButtons();
+    }
+
+    /// <summary>
+    /// Las acciones de fila son botones reales: se pueden tabular, activar con Enter/Espacio
+    /// y exponer al lector de pantalla con el nombre de la fila.
+    /// </summary>
+    private void RebuildActionButtons()
+    {
+        SuspendLayout();
+        foreach (var button in _actionButtons)
+        {
+            Controls.Remove(button);
+            button.Dispose();
+        }
+
+        _actionButtons.Clear();
+        var tabIndex = 0;
         foreach (var row in _rows)
         {
-            if (row.Action is not null && row.ActionBounds.Contains(e.Location))
+            if (row.ActionText is not { } actionText || row.Action is not { } action)
             {
-                row.Action();
-                return;
+                continue;
             }
+
+            var button = new ActionButton(actionText, row.ActionDanger ? ButtonKind.GhostDanger : ButtonKind.Ghost)
+            {
+                Transparent = true,
+                TabIndex = tabIndex++,
+                AccessibleName = $"{actionText}: {row.Title}",
+                AccessibleDescription = row.Meta
+            };
+            button.Click += (_, _) => action();
+            _actionButtons.Add(button);
+            Controls.Add(button);
+        }
+
+        ResumeLayout(performLayout: true);
+        LayoutActionButtons();
+    }
+
+    /// <summary>
+    /// Conserva los botones (y su foco) cuando solo cambian los datos de la fila; por ejemplo,
+    /// mientras el calentamiento actualiza el estado de una carpeta.
+    /// </summary>
+    private void RebindActionButtons()
+    {
+        var index = 0;
+        foreach (var row in _rows.Where(HasAction))
+        {
+            if (index < _actionButtons.Count)
+            {
+                _actionButtons[index].AccessibleDescription = row.Meta;
+            }
+
+            index++;
         }
     }
+
+    private void LayoutActionButtons()
+    {
+        if (_actionButtons.Count == 0)
+        {
+            return;
+        }
+
+        var top = 0;
+        var actionIndex = 0;
+        foreach (var row in _rows)
+        {
+            var height = RowHeight(row);
+            if (HasAction(row) && actionIndex < _actionButtons.Count)
+            {
+                var button = _actionButtons[actionIndex++];
+                button.Location = new Point(Width - Ui.S(18) - button.Width, top + (height - button.Height) / 2);
+            }
+
+            top += height;
+        }
+    }
+
+    private static bool HasAction(RecordRow row) => row.ActionText is not null && row.Action is not null;
+
+    private static string ActionSignature(IEnumerable<RecordRow> rows) =>
+        string.Join('\u001e', rows.Where(HasAction).Select(row => $"{row.ActionText}\u001f{row.Title}\u001f{row.ActionDanger}"));
 
     private static int RowHeight(RecordRow row) => Ui.S(row.Progress is null ? 66 : 77);
 
@@ -197,19 +288,6 @@ internal sealed class RecordList : Card, IAutoHeight
                 new Rectangle(textX, chipRect.Y, chipRect.Right - textX - Ui.S(12), chipRect.Height),
                 Ui.LeftMiddle);
             cursorX = chipRect.Right + Ui.S(8);
-        }
-
-        if (row.ActionText is not null)
-        {
-            var actionRect = new Rectangle(bounds.Right - padX - actionWidth, centerY - Ui.S(16), actionWidth, Ui.S(32));
-            row.ActionBounds = actionRect;
-            Ui.Text(
-                graphics,
-                row.ActionText,
-                Ui.Sans(13),
-                row.ActionDanger ? Ui.Bad : Ui.Accent,
-                actionRect,
-                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.NoPadding);
         }
 
         var textLeft = iconBox.Right + Ui.S(14);

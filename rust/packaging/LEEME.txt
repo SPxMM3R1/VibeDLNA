@@ -1,0 +1,42 @@
+VibeDLNA nativo @VERSION@ (Rust + Slint)
+========================================
+
+Aplicacion nativa de Windows para compartir carpetas como servidor DLNA/UPnP
+en la red local. No necesita .NET, WebView2 ni el runtime de Rust.
+
+Requisitos
+----------
+- Windows 10 u 11 x64.
+- Red local para que la TV o el reproductor descubran el servidor.
+
+Primeros pasos
+--------------
+1. Abre vibedlna.exe. La ventana tiene Inicio, Carpetas, Reproductores,
+   Actividad y Opciones.
+2. En Carpetas anade las carpetas que quieras compartir y elige los tipos
+   (video, musica, imagenes).
+3. El servidor usa el puerto 8210 por defecto. La direccion para la TV se
+   muestra en Inicio y en Opciones; se puede copiar con el comando
+   "Copiar direccion" de la paleta (Ctrl+K).
+4. Ctrl+K abre la paleta de comandos. Opciones guarda los cambios al momento;
+   la seccion ACTUALIZACIONES consulta GitHub y solo acepta paquetes de la app
+   nativa.
+
+Datos y puertos
+---------------
+- Configuracion y actividad: %APPDATA%\VibeDLNA-rs
+- Cache de miniaturas y metadatos: %LOCALAPPDATA%\VibeDLNA-rs\ThumbnailCache
+- La app WinForms usa %APPDATA%\VibeDLNA. La importacion es unica y de solo
+  lectura; esta app no escribe en la carpeta de WinForms.
+- No ejecutes la app nativa y WinForms a la vez con el mismo puerto 8210.
+
+Distribucion y licencias
+------------------------
+VibeDLNA se distribuye bajo la GNU General Public License, version 3
+(GPL-3.0-only). Puedes redistribuirlo y/o modificarlo bajo los terminos de esa
+licencia. El texto completo esta en LICENSE, junto a este archivo, y el codigo
+fuente correspondiente en https://github.com/SPxMM3R1/VibeDLNA (etiqueta
+v@VERSION@).
+Este paquete incluye software de terceros; consulta TERCEROS.txt y los textos
+OFL-Chivo.txt y OFL-ChivoMono.txt que acompanan a este archivo.
+Este paquete no esta firmado con un certificado Authenticode de confianza.

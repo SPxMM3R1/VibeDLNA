@@ -1,0 +1,3395 @@
+// VibeDLNA · Emisora / Bahía de señal — app nativa en Slint.
+// Fase 2: lecturas reales de la biblioteca y servidor DLNA/UPnP conectado.
+
+import "../fonts/Chivo.ttf";
+import "../fonts/ChivoMono.ttf";
+
+export struct FolderRow {
+    title: string,
+    detail: string,
+    summary: string,
+    status: string,
+    available: bool,
+}
+
+export struct ActivityRow {
+    time: string,
+    kind: string,
+    tone: int,
+    message: string,
+}
+
+export struct PlayerRow {
+    name: string,
+    meta: string,
+    chip: string,
+    watching: bool,
+}
+
+export struct ResumeRow {
+    title: string,
+    meta: string,
+    percent: string,
+    progress: float,
+}
+
+export struct FolderPageRow {
+    path: string,
+    name: string,
+    meta: string,
+    chip: string,
+    tone: int,
+}
+
+export struct PaletteRow {
+    index: int,
+    id: string,
+    group: string,
+    title: string,
+    selected: bool,
+}
+
+// Tokens de la identidad «Emisora» y de la dirección «Bahía de señal».
+// La bahía de instrumentos es oscura en ambos temas; el resto cambia con Theme.dark.
+export global Theme {
+    in-out property <bool> dark: true;
+
+    out property <brush> bg: dark ? #0d0f0e : #e4e6df;
+    out property <brush> surface: dark ? #151816 : #f2f3ed;
+    out property <brush> ink: dark ? #eeefe8 : #121512;
+    out property <brush> muted: dark ? #a8afa6 : #545b53;
+    out property <brush> faint: dark ? #838c83 : #596157;
+    out property <brush> line: dark ? #2b322c : #c4c8be;
+    out property <brush> line-strong: dark ? #6a746b : #7c8479;
+    out property <brush> signal: dark ? #ff5c35 : #f05a2f;
+    out property <brush> signal-ink: #17130f;
+    out property <brush> danger: dark ? #ff7a5c : #b5381a;
+    out property <brush> focus: dark ? #ffd2c1 : #8f2b12;
+    out property <brush> focus-action: #ffd2c1;
+    out property <brush> good: dark ? #93e6ae : #1f7a44;
+
+    // Bahía de instrumentos: siempre oscura, también en tema claro.
+    out property <brush> bay: #0a0c0b;
+    out property <brush> bay-line: #2b322c;
+    out property <brush> bay-ink: #eff0e8;
+    out property <brush> bay-muted: #9aa49b;
+
+    // Botón principal sobre la banda naranja.
+    out property <brush> action: #17130f;
+    out property <brush> action-hover: #2a211b;
+    out property <brush> action-pressed: #0c0a08;
+    out property <brush> action-ink: #f7f2e8;
+}
+
+export global AppData {
+    in property <string> device-name: "VibeDLNA";
+    in property <string> version: "0.1.0";
+    in property <string> hero-title: "LEYENDO CARPETAS…";
+    in property <string> hero-detail: "Recorriendo las carpetas configuradas y contando videos, música e imágenes.";
+    in property <string> bay-note: "Leyendo las carpetas configuradas…";
+    in property <string> library-note: "";
+    in property <string> data-note: "";
+    in property <int> shared-folders: 0;
+    in property <int> videos: 0;
+    in property <int> audio: 0;
+    in property <int> images: 0;
+    in property <bool> scanning: false;
+    in property <[FolderRow]> folder-rows: [];
+    in property <bool> server-active: false;
+    in property <bool> server-can-start: false;
+    in property <string> server-label: "SERVIDOR DETENIDO";
+    in property <string> action-hint: "";
+    in property <int> current-section: 0;
+    in property <int> activity-filter: 0;
+    in-out property <string> activity-query: "";
+    in property <[ActivityRow]> activity-rows: [];
+    in property <string> activity-count: "SIN MOVIMIENTOS";
+    in property <string> activity-empty: "Todavía no hay movimientos en esta sesión.";
+    in property <string> activity-log-path: "";
+    in property <[PlayerRow]> player-rows: [];
+    in property <[ResumeRow]> resume-rows: [];
+    in property <int> watching-count: 0;
+    in property <[FolderPageRow]> folder-page-rows: [];
+    in property <bool> share-videos: true;
+    in property <bool> share-audio: true;
+    in property <bool> share-images: true;
+    in property <bool> auto-scan: true;
+    in property <bool> auto-start: true;
+    in-out property <string> options-name: "";
+    in property <string> options-address: "—";
+    in property <string> options-data-dir: "";
+    in property <string> folders-note: "";
+    in property <string> folders-session-note: "";
+    in property <string> options-note: "";
+    in property <bool> palette-open: false;
+    in-out property <string> palette-query: "";
+    in property <int> palette-selected: 0;
+    in property <[PaletteRow]> palette-rows: [];
+    in property <string> palette-count: "11 COMANDOS";
+    in property <string> palette-empty-title: "";
+    in property <string> palette-summary: "";
+    in property <bool> start-with-windows: false;
+    in property <bool> minimize-to-tray: true;
+    in property <bool> keep-awake: false;
+    in property <string> update-status: "Sin revisar todavía.";
+    in property <bool> update-busy: false;
+    in property <bool> update-available: false;
+
+    callback rescan();
+    callback toggle-theme();
+    callback toggle-server();
+    callback select-section(int);
+    callback set-activity-filter(int);
+    callback set-activity-query(string);
+    callback add-folder();
+    callback remove-folder(string);
+    callback set-share(int, bool);
+    callback set-auto-scan(bool);
+    callback set-auto-start(bool);
+    callback apply-device-name();
+    callback open-palette();
+    callback close-palette();
+    callback update-palette-query(string);
+    callback move-palette(int);
+    callback choose-palette(int);
+    callback set-start-with-windows(bool);
+    callback set-minimize-to-tray(bool);
+    callback set-keep-awake(bool);
+    callback copy-address();
+    callback check-updates();
+    callback update-action();
+}
+
+// Botón propio con foco visible, ratón y teclado (Espacio/Intro).
+component ActionButton inherits Rectangle {
+    in property <string> label;
+    in property <bool> enabled: true;
+    in property <bool> primary: true;
+    in property <bool> signal-ghost: false;
+    in property <bool> danger: false;
+    callback clicked;
+
+    accessible-role: button;
+    accessible-label: root.label;
+    accessible-enabled: root.enabled;
+    accessible-action-default => {
+        if (root.enabled) {
+            root.clicked();
+        }
+    }
+    forward-focus: keys;
+
+    border-radius: 6px;
+    border-width: keys.has-focus ? 2px : 1px;
+    opacity: root.enabled ? 1.0 : 0.55;
+    background: root.danger
+        ? (ta.pressed ? Theme.bg : ta.has-hover ? Theme.bg : transparent)
+        : root.primary
+        ? (ta.pressed ? Theme.action-pressed : ta.has-hover ? Theme.action-hover : Theme.action)
+        : root.signal-ghost
+            ? (ta.pressed ? Theme.action-pressed : ta.has-hover ? Theme.action : transparent)
+            : (ta.pressed ? Theme.bg : ta.has-hover ? Theme.bg : transparent);
+    border-color: root.danger
+        ? (keys.has-focus ? Theme.focus : Theme.danger)
+        : root.primary
+        ? (keys.has-focus ? Theme.focus-action : transparent)
+        : root.signal-ghost
+            ? (keys.has-focus ? (ta.has-hover || ta.pressed ? Theme.focus-action : Theme.signal-ink) : Theme.signal-ink)
+            : (keys.has-focus ? Theme.focus : Theme.line-strong);
+
+    keys := FocusScope {
+        x: 0;
+        y: 0;
+        width: 100%;
+        height: 100%;
+        enabled: root.enabled;
+        key-pressed(event) => {
+            if (event.text == Key.Space || event.text == Key.Return) {
+                root.clicked();
+                return accept;
+            }
+            return reject;
+        }
+    }
+
+    Text {
+        x: 0;
+        y: 0;
+        width: 100%;
+        height: 100%;
+        text: root.label;
+        color: root.danger
+            ? Theme.danger
+            : root.primary || (root.signal-ghost && (ta.has-hover || ta.pressed))
+            ? Theme.action-ink
+            : (root.signal-ghost ? Theme.signal-ink : (keys.has-focus ? Theme.ink : Theme.muted));
+        font-family: "Chivo";
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06rem;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+
+    ta := TouchArea {
+        x: 0;
+        y: 0;
+        width: 100%;
+        height: 100%;
+        enabled: root.enabled;
+        mouse-cursor: pointer;
+        clicked => {
+            keys.focus();
+            root.clicked();
+        }
+    }
+}
+
+component BayReadout inherits Rectangle {
+    in property <string> label;
+    in property <int> value;
+
+    VerticalLayout {
+        x: 0;
+        y: 0;
+        width: 100%;
+        height: 100%;
+        padding-left: 22px;
+        padding-right: 12px;
+        spacing: 0px;
+        alignment: center;
+
+        Text {
+            text: root.label;
+            font-family: "Chivo Mono";
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.1rem;
+            color: Theme.bay-muted;
+        }
+        Text {
+            text: "\{root.value}";
+            font-family: "Chivo";
+            font-size: 38px;
+            font-weight: 800;
+            letter-spacing: -0.02rem;
+            color: Theme.bay-ink;
+        }
+    }
+}
+
+component FolderRowView inherits Rectangle {
+    in property <FolderRow> entry;
+    height: 40px;
+
+    HorizontalLayout {
+        x: 0;
+        y: 0;
+        width: 100%;
+        height: 100%;
+        spacing: 10px;
+        cross-axis-alignment: center;
+
+        Rectangle {
+            width: 8px;
+            height: 8px;
+            border-radius: 4px;
+    background: root.entry.available ? Theme.good : Theme.danger;
+        }
+
+        VerticalLayout {
+            horizontal-stretch: 1;
+            spacing: 0px;
+            alignment: center;
+
+            Text {
+                text: root.entry.title;
+                color: Theme.ink;
+                font-family: "Chivo";
+                font-size: 14px;
+                font-weight: 600;
+                overflow: elide;
+            }
+            Text {
+                text: root.entry.detail;
+                color: Theme.muted;
+                font-family: "Chivo Mono";
+                font-size: 11px;
+                overflow: elide;
+            }
+        }
+
+        VerticalLayout {
+            spacing: 0px;
+            alignment: center;
+
+            Text {
+                text: root.entry.summary;
+                color: root.entry.available ? Theme.ink : Theme.danger;
+                font-family: "Chivo Mono";
+                font-size: 11px;
+                font-weight: 500;
+                horizontal-alignment: right;
+                overflow: elide;
+                max-width: 240px;
+            }
+            Text {
+                text: root.entry.status;
+                color: root.entry.available ? Theme.muted : Theme.danger;
+                font-family: "Chivo Mono";
+                font-size: 11px;
+                font-weight: 600;
+                letter-spacing: 0.08rem;
+                horizontal-alignment: right;
+            }
+        }
+    }
+}
+
+component StepRow inherits Rectangle {
+    in property <int> number;
+    in property <string> title;
+    in property <string> detail;
+    in property <bool> wrap-detail: false;
+    in property <bool> done;
+    in property <bool> current;
+    height: root.wrap-detail ? 56px : 40px;
+
+    HorizontalLayout {
+        x: 0;
+        y: 0;
+        width: 100%;
+        height: 100%;
+        spacing: 10px;
+        cross-axis-alignment: center;
+
+        Rectangle {
+            width: 22px;
+            height: 22px;
+            border-radius: 11px;
+            border-width: 1px;
+            background: root.done ? Theme.ink : (root.current ? Theme.signal : transparent);
+            border-color: root.done ? Theme.ink : (root.current ? Theme.signal : Theme.line-strong);
+
+            Text {
+                x: 0;
+                y: 0;
+                width: 100%;
+                height: 100%;
+                text: "\{root.number}";
+                color: root.done ? Theme.bg : (root.current ? Theme.signal-ink : Theme.muted);
+                font-family: "Chivo Mono";
+                font-size: 11px;
+                font-weight: 600;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+        }
+
+        VerticalLayout {
+            horizontal-stretch: 1;
+            spacing: 0px;
+            alignment: center;
+
+            Text {
+                text: root.title;
+                color: root.done || root.current ? Theme.ink : Theme.muted;
+                font-family: "Chivo";
+                font-size: 14px;
+                font-weight: 600;
+                overflow: elide;
+            }
+            Text {
+                text: root.detail;
+                color: root.current ? Theme.muted : Theme.faint;
+                font-family: "Chivo";
+                font-size: 11px;
+                wrap: root.wrap-detail ? word-wrap : no-wrap;
+                overflow: elide;
+            }
+        }
+
+        if root.done : Text {
+            text: "LISTO";
+            color: Theme.faint;
+            font-family: "Chivo Mono";
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.08rem;
+            vertical-alignment: center;
+        }
+        if root.current : Text {
+            text: "EN CURSO";
+            color: Theme.danger;
+            font-family: "Chivo Mono";
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.08rem;
+            vertical-alignment: center;
+        }
+    }
+}
+
+component EmptyLibrary inherits Rectangle {
+    VerticalLayout {
+        x: 0;
+        y: 0;
+        width: 100%;
+        height: 100%;
+        padding: 18px;
+        spacing: 8px;
+        alignment: center;
+
+        Text {
+            text: "Sin carpetas todavía";
+            color: Theme.ink;
+            font-family: "Chivo";
+            font-size: 16px;
+            font-weight: 700;
+            horizontal-alignment: center;
+        }
+        Text {
+            text: "Añade una carpeta en la pestaña Carpetas o arranca con --media <ruta> para leerla en esta sesión.";
+            color: Theme.muted;
+            font-family: "Chivo";
+            font-size: 12px;
+            wrap: word-wrap;
+            horizontal-alignment: center;
+        }
+    }
+}
+
+// Pestaña de la navegación principal. La sección activa lleva subrayado naranja.
+component NavTab inherits Rectangle {
+    in property <string> label;
+    in property <bool> active;
+    callback clicked;
+    public function take-focus() {
+        keys.focus();
+    }
+
+    height: 42px;
+    width: tab-label.preferred-width + 28px;
+    background: touch.has-hover && !root.active ? Theme.surface : transparent;
+    border-radius: 4px;
+    border-width: keys.has-focus ? 2px : 0px;
+    border-color: Theme.focus;
+    accessible-role: button;
+    accessible-label: root.label;
+
+    tab-label := Text {
+        width: 100%;
+        height: 100%;
+        text: root.label;
+        color: root.active ? Theme.ink : Theme.muted;
+        font-family: "Chivo Mono";
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08rem;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+
+    Rectangle {
+        x: 14px;
+        y: parent.height - 2px;
+        width: parent.width - 28px;
+        height: 2px;
+        background: root.active ? Theme.signal : transparent;
+    }
+
+    keys := FocusScope {
+        x: 0;
+        y: 0;
+        width: 100%;
+        height: 100%;
+        key-pressed(event) => {
+            if (event.text == Key.Return || event.text == Key.Space) {
+                root.clicked();
+                return accept;
+            }
+            reject
+        }
+    }
+
+    touch := TouchArea {
+        x: 0;
+        y: 0;
+        width: 100%;
+        height: 100%;
+        mouse-cursor: pointer;
+        clicked => {
+            keys.focus();
+            root.clicked();
+        }
+    }
+}
+
+// Píldora de filtro de Actividad (seleccionada en tinta; foco visible).
+component FilterChip inherits Rectangle {
+    in property <string> label;
+    in property <bool> active;
+    callback clicked;
+    public function take-focus() {
+        keys.focus();
+    }
+
+    height: 28px;
+    width: chip-label.preferred-width + 26px;
+    border-radius: 14px;
+    border-width: keys.has-focus ? 2px : (root.active ? 0px : 1px);
+    border-color: keys.has-focus ? (root.active ? Theme.bg : Theme.focus) : (touch.has-hover ? Theme.line-strong : Theme.line);
+    background: root.active ? Theme.ink : Theme.surface;
+    accessible-role: button;
+    accessible-label: root.label;
+
+    chip-label := Text {
+        width: 100%;
+        height: 100%;
+        text: root.label;
+        color: root.active ? Theme.surface : Theme.ink;
+        font-family: "Chivo";
+        font-size: 12px;
+        font-weight: 600;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+
+    keys := FocusScope {
+        x: 0;
+        y: 0;
+        width: 100%;
+        height: 100%;
+        key-pressed(event) => {
+            if (event.text == Key.Return || event.text == Key.Space) {
+                root.clicked();
+                return accept;
+            }
+            reject
+        }
+    }
+
+    touch := TouchArea {
+        x: 0;
+        y: 0;
+        width: 100%;
+        height: 100%;
+        mouse-cursor: pointer;
+        clicked => {
+            keys.focus();
+            root.clicked();
+        }
+    }
+}
+
+// Barra de desplazamiento de las listas Flickable (sin std-widgets): el
+// indicador se puede arrastrar con el ratón y la rueda funciona sobre ella.
+// El área sensible es de 12 px para que el pulgar de 3 px sea fácil de agarrar.
+component ScrollThumb inherits Rectangle {
+    in property <length> viewport-height;
+    in property <length> content-height;
+    in-out property <length> content-y;
+
+    property <length> maximum: max(0px, root.content-height - root.viewport-height);
+    property <length> thumb-height: max(24px, root.viewport-height * (root.viewport-height / max(root.content-height, 1px)));
+    property <length> thumb-y: (min(max(0px, -root.content-y), root.maximum) / max(1px, root.maximum))
+        * max(0px, root.viewport-height - root.thumb-height);
+
+    visible: root.content-height > root.viewport-height + 1px;
+    width: 12px;
+    height: root.viewport-height;
+    background: transparent;
+
+    bar := Rectangle {
+        x: 4px;
+        y: root.thumb-y;
+        width: 3px;
+        height: root.thumb-height;
+        border-radius: 2px;
+        background: touch.has-hover || touch.pressed ? Theme.ink : Theme.line-strong;
+    }
+
+    touch := TouchArea {
+        x: 0;
+        y: 0;
+        width: 100%;
+        height: 100%;
+        mouse-cursor: pointer;
+        property <{start-y: length, start-mouse: length, maximum: length}> drag;
+
+        pointer-event(event) => {
+            if (event.button == PointerEventButton.left && event.kind == PointerEventKind.down) {
+                self.drag = { start-y: root.content-y, start-mouse: self.mouse-y, maximum: root.maximum };
+            }
+        }
+
+        moved => {
+            if (self.pressed) {
+                let travel = max(0px, root.viewport-height - root.thumb-height);
+                if (travel > 0px) {
+                    let delta = (self.mouse-y - self.drag.start-mouse) * (self.drag.maximum / travel);
+                    let target = min(self.drag.maximum, max(0px, -self.drag.start-y + delta));
+                    root.content-y = -target;
+                }
+            }
+        }
+
+        scroll-event(event) => {
+            if (event.delta-y != 0) {
+                root.content-y = -min(root.maximum, max(0px, -root.content-y + event.delta-y));
+                return accept;
+            }
+            reject
+        }
+    }
+}
+
+// Reproductores: «Vistos en la red» y «Seguir viendo».
+component PlayersPanel inherits Rectangle {
+    background: Theme.surface;
+    border-radius: 8px;
+    border-width: 1px;
+    border-color: Theme.line;
+    clip: true;
+
+    VerticalLayout {
+        x: 0;
+        y: 0;
+        width: 100%;
+        height: 100%;
+        spacing: 0px;
+
+        HorizontalLayout {
+            height: 40px;
+            padding-left: 16px;
+            padding-right: 16px;
+            spacing: 8px;
+            cross-axis-alignment: center;
+
+            Text {
+                text: "VISTOS EN LA RED";
+                color: Theme.faint;
+                font-family: "Chivo Mono";
+                font-size: 11px;
+                font-weight: 600;
+                letter-spacing: 0.08rem;
+            }
+            Rectangle {
+                horizontal-stretch: 1;
+            }
+            Text {
+                text: "\{AppData.player-rows.length} EN 30 DÍAS";
+                color: Theme.muted;
+                font-family: "Chivo Mono";
+                font-size: 11px;
+                font-weight: 600;
+                letter-spacing: 0.04rem;
+            }
+        }
+        Rectangle {
+            height: 1px;
+            background: Theme.line;
+        }
+
+        if AppData.player-rows.length == 0 : Rectangle {
+            vertical-stretch: 1;
+            Text {
+                x: 0;
+                y: 0;
+                width: 100%;
+                height: 100%;
+                text: "Ningún reproductor ha pedido nada todavía.";
+                color: Theme.muted;
+                font-family: "Chivo";
+                font-size: 13px;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+        }
+
+        if AppData.player-rows.length > 0 : Rectangle {
+            vertical-stretch: 1;
+            clip: true;
+
+            players-flick := Flickable {
+                x: 0;
+                y: 0;
+                width: 100%;
+                height: 100%;
+
+                VerticalLayout {
+                    width: players-flick.width;
+                    spacing: 0px;
+
+                    for player in AppData.player-rows : VerticalLayout {
+                        spacing: 0px;
+
+                        HorizontalLayout {
+                            height: 54px;
+                            padding-left: 16px;
+                            padding-right: 18px;
+                            padding-top: 10px;
+                            padding-bottom: 10px;
+                            spacing: 10px;
+                            cross-axis-alignment: center;
+
+                            Rectangle {
+                                width: 8px;
+                                height: 8px;
+                                border-radius: 4px;
+                                background: player.watching ? Theme.good : Theme.line-strong;
+                            }
+                            VerticalLayout {
+                                horizontal-stretch: 1;
+                                spacing: 2px;
+
+                                Text {
+                                    text: player.name;
+                                    color: Theme.ink;
+                                    font-family: "Chivo";
+                                    font-size: 13px;
+                                    font-weight: 600;
+                                    overflow: elide;
+                                }
+                                Text {
+                                    text: player.meta;
+                                    color: Theme.muted;
+                                    font-family: "Chivo Mono";
+                                    font-size: 11px;
+                                    overflow: elide;
+                                }
+                            }
+                            if player.watching : Rectangle {
+                                height: 22px;
+                                width: watching-label.preferred-width + 32px;
+                                border-radius: 11px;
+                                background: Theme.bg;
+                                border-width: 1px;
+                                border-color: Theme.line;
+
+                                HorizontalLayout {
+                                    x: 10px;
+                                    y: 0;
+                                    height: 100%;
+                                    spacing: 5px;
+                                    cross-axis-alignment: center;
+
+                                    Rectangle {
+                                        width: 6px;
+                                        height: 6px;
+                                        border-radius: 3px;
+                                        background: Theme.good;
+                                    }
+                                    watching-label := Text {
+                                        text: player.chip;
+                                        color: Theme.good;
+                                        font-family: "Chivo";
+                                        font-size: 11px;
+                                        font-weight: 600;
+                                        vertical-alignment: center;
+                                    }
+                                }
+                            }
+                            if !player.watching : Text {
+                                text: player.chip;
+                                color: Theme.muted;
+                                font-family: "Chivo";
+                                font-size: 11px;
+                                vertical-alignment: center;
+                            }
+                        }
+                        Rectangle {
+                            height: 1px;
+                            x: 16px;
+                            width: parent.width - 32px;
+                            background: Theme.line;
+                        }
+                    }
+                }
+            }
+            ScrollThumb {
+                x: parent.width - 12px;
+                viewport-height: players-flick.height;
+                content-height: players-flick.content-height;
+                content-y <=> players-flick.content-y;
+            }
+        }
+    }
+}
+
+// Seguir viendo: título, carpeta y reproductor, porcentaje y barra de avance.
+component ResumePanel inherits Rectangle {
+    background: Theme.surface;
+    border-radius: 8px;
+    border-width: 1px;
+    border-color: Theme.line;
+    clip: true;
+
+    VerticalLayout {
+        x: 0;
+        y: 0;
+        width: 100%;
+        height: 100%;
+        spacing: 0px;
+
+        HorizontalLayout {
+            height: 40px;
+            padding-left: 16px;
+            padding-right: 16px;
+            spacing: 8px;
+            cross-axis-alignment: center;
+
+            Text {
+                text: "SEGUIR VIENDO";
+                color: Theme.faint;
+                font-family: "Chivo Mono";
+                font-size: 11px;
+                font-weight: 600;
+                letter-spacing: 0.08rem;
+            }
+            Text {
+                text: "lo guarda cada reproductor";
+                color: Theme.faint;
+                font-family: "Chivo";
+                font-size: 11px;
+                overflow: elide;
+            }
+            Rectangle {
+                horizontal-stretch: 1;
+            }
+            Text {
+                text: "\{AppData.resume-rows.length} EN 7 DÍAS";
+                color: Theme.muted;
+                font-family: "Chivo Mono";
+                font-size: 11px;
+                font-weight: 600;
+                letter-spacing: 0.04rem;
+            }
+        }
+        Rectangle {
+            height: 1px;
+            background: Theme.line;
+        }
+
+        if AppData.resume-rows.length == 0 : Rectangle {
+            vertical-stretch: 1;
+            Text {
+                x: 0;
+                y: 0;
+                width: 100%;
+                height: 100%;
+                text: "Nadie ha dejado nada a medio ver.";
+                color: Theme.muted;
+                font-family: "Chivo";
+                font-size: 13px;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+        }
+
+        if AppData.resume-rows.length > 0 : Rectangle {
+            vertical-stretch: 1;
+            clip: true;
+
+            resume-flick := Flickable {
+                x: 0;
+                y: 0;
+                width: 100%;
+                height: 100%;
+
+                VerticalLayout {
+                    width: resume-flick.width;
+                    spacing: 0px;
+
+                    for entry in AppData.resume-rows : VerticalLayout {
+                        spacing: 0px;
+
+                        HorizontalLayout {
+                            height: 58px;
+                            padding-left: 16px;
+                            padding-right: 18px;
+                            padding-top: 10px;
+                            padding-bottom: 10px;
+                            spacing: 12px;
+                            cross-axis-alignment: center;
+
+                            VerticalLayout {
+                                horizontal-stretch: 1;
+                                spacing: 2px;
+
+                                Text {
+                                    text: entry.title;
+                                    color: Theme.ink;
+                                    font-family: "Chivo";
+                                    font-size: 13px;
+                                    font-weight: 600;
+                                    overflow: elide;
+                                }
+                                Text {
+                                    text: entry.meta;
+                                    color: Theme.muted;
+                                    font-family: "Chivo Mono";
+                                    font-size: 11px;
+                                    overflow: elide;
+                                }
+                            }
+                            VerticalLayout {
+                                spacing: 6px;
+                                alignment: center;
+
+                                Text {
+                                    text: entry.percent;
+                                    color: Theme.ink;
+                                    font-family: "Chivo Mono";
+                                    font-size: 11px;
+                                    font-weight: 600;
+                                    horizontal-alignment: right;
+                                }
+                                Rectangle {
+                                    width: 128px;
+                                    height: 4px;
+                                    border-radius: 2px;
+                                    background: Theme.line;
+
+                                    Rectangle {
+                                        width: 128px * entry.progress;
+                                        height: 100%;
+                                        border-radius: 2px;
+                                        background: Theme.signal;
+                                    }
+                                }
+                            }
+                        }
+                        Rectangle {
+                            height: 1px;
+                            x: 16px;
+                            width: parent.width - 32px;
+                            background: Theme.line;
+                        }
+                    }
+                }
+            }
+            ScrollThumb {
+                x: parent.width - 12px;
+                viewport-height: resume-flick.height;
+                content-height: resume-flick.content-height;
+                content-y <=> resume-flick.content-y;
+            }
+        }
+    }
+}
+
+component ReproductoresPage inherits Rectangle {
+    background: Theme.bg;
+
+    VerticalLayout {
+        x: 0;
+        y: 0;
+        width: 100%;
+        height: 100%;
+        padding-left: 28px;
+        padding-right: 28px;
+        padding-top: 18px;
+        padding-bottom: 16px;
+        spacing: 14px;
+
+        HorizontalLayout {
+            spacing: 16px;
+            cross-axis-alignment: center;
+
+            VerticalLayout {
+                horizontal-stretch: 1;
+                spacing: 4px;
+
+                Text {
+                    text: "REPRODUCTORES";
+                    color: Theme.ink;
+                    font-family: "Chivo";
+                    font-size: 34px;
+                    font-weight: 800;
+                    letter-spacing: -0.015rem;
+                }
+                Text {
+                    text: "Equipos que pidieron algo a este servidor. Se reconocen por su identidad, no por el nombre.";
+                    color: Theme.muted;
+                    font-family: "Chivo";
+                    font-size: 13px;
+                    wrap: word-wrap;
+                }
+            }
+            Text {
+                text: AppData.server-active
+                    ? "EN VIVO · SE ACTUALIZA CADA 2 S"
+                    : "SERVIDOR DETENIDO · ÚLTIMOS DATOS GUARDADOS";
+                color: AppData.server-active ? Theme.good : Theme.faint;
+                font-family: "Chivo Mono";
+                font-size: 11px;
+                font-weight: 600;
+                letter-spacing: 0.04rem;
+                horizontal-alignment: right;
+                vertical-alignment: center;
+            }
+        }
+
+        HorizontalLayout {
+            vertical-stretch: 1;
+            spacing: 16px;
+
+            PlayersPanel {
+                horizontal-stretch: 1;
+            }
+            ResumePanel {
+                horizontal-stretch: 1;
+            }
+        }
+    }
+}
+
+// Actividad: registro de la sesión con filtros por tipo y búsqueda.
+component ActividadPage inherits Rectangle {
+    background: Theme.bg;
+
+    VerticalLayout {
+        x: 0;
+        y: 0;
+        width: 100%;
+        height: 100%;
+        padding-left: 28px;
+        padding-right: 28px;
+        padding-top: 18px;
+        padding-bottom: 16px;
+        spacing: 12px;
+
+        VerticalLayout {
+            spacing: 4px;
+
+            Text {
+                text: "ACTIVIDAD";
+                color: Theme.ink;
+                font-family: "Chivo";
+                font-size: 34px;
+                font-weight: 800;
+                letter-spacing: -0.015rem;
+            }
+            Text {
+                text: "Registro de esta sesión. El completo queda en \{AppData.activity-log-path}.";
+                color: Theme.muted;
+                font-family: "Chivo";
+                font-size: 13px;
+                wrap: word-wrap;
+            }
+        }
+
+        Rectangle {
+            height: 32px;
+            background: transparent;
+
+            filter-scope := FocusScope {
+                x: 0;
+                y: 0;
+                width: 100%;
+                height: 100%;
+                capture-key-pressed(event) => {
+                    if (search-input.has-focus) {
+                        return reject;
+                    }
+                    if (event.text == Key.RightArrow) {
+                        if (AppData.activity-filter == 0) {
+                            AppData.set-activity-filter(1);
+                            pill-reproduccion.take-focus();
+                        } else if (AppData.activity-filter == 1) {
+                            AppData.set-activity-filter(2);
+                            pill-navegacion.take-focus();
+                        } else if (AppData.activity-filter == 2) {
+                            AppData.set-activity-filter(3);
+                            pill-servidor.take-focus();
+                        } else if (AppData.activity-filter == 3) {
+                            AppData.set-activity-filter(4);
+                            pill-errores.take-focus();
+                        } else {
+                            pill-errores.take-focus();
+                        }
+                        return accept;
+                    }
+                    if (event.text == Key.LeftArrow) {
+                        if (AppData.activity-filter == 4) {
+                            AppData.set-activity-filter(3);
+                            pill-servidor.take-focus();
+                        } else if (AppData.activity-filter == 3) {
+                            AppData.set-activity-filter(2);
+                            pill-navegacion.take-focus();
+                        } else if (AppData.activity-filter == 2) {
+                            AppData.set-activity-filter(1);
+                            pill-reproduccion.take-focus();
+                        } else if (AppData.activity-filter == 1) {
+                            AppData.set-activity-filter(0);
+                            pill-todo.take-focus();
+                        } else {
+                            pill-todo.take-focus();
+                        }
+                        return accept;
+                    }
+                    if (event.text == Key.Home) {
+                        AppData.set-activity-filter(0);
+                        pill-todo.take-focus();
+                        return accept;
+                    }
+                    if (event.text == Key.End) {
+                        AppData.set-activity-filter(4);
+                        pill-errores.take-focus();
+                        return accept;
+                    }
+                    reject
+                }
+
+            HorizontalLayout {
+                x: 0;
+                y: 0;
+                width: 100%;
+                height: 100%;
+                spacing: 6px;
+                cross-axis-alignment: center;
+
+            pill-todo := FilterChip {
+                label: "Todo";
+                active: AppData.activity-filter == 0;
+                clicked => {
+                    AppData.set-activity-filter(0);
+                }
+            }
+            pill-reproduccion := FilterChip {
+                label: "Reproducción";
+                active: AppData.activity-filter == 1;
+                clicked => {
+                    AppData.set-activity-filter(1);
+                }
+            }
+            pill-navegacion := FilterChip {
+                label: "Navegación";
+                active: AppData.activity-filter == 2;
+                clicked => {
+                    AppData.set-activity-filter(2);
+                }
+            }
+            pill-servidor := FilterChip {
+                label: "Servidor";
+                active: AppData.activity-filter == 3;
+                clicked => {
+                    AppData.set-activity-filter(3);
+                }
+            }
+            pill-errores := FilterChip {
+                label: "Errores";
+                active: AppData.activity-filter == 4;
+                clicked => {
+                    AppData.set-activity-filter(4);
+                }
+            }
+
+            Rectangle {
+                horizontal-stretch: 1;
+            }
+
+            Rectangle {
+                width: 250px;
+                height: 32px;
+                border-radius: 5px;
+                border-width: search-input.has-focus ? 2px : 1px;
+                border-color: search-input.has-focus ? Theme.focus : Theme.line;
+                background: Theme.surface;
+
+                search-input := TextInput {
+                    x: 10px;
+                    y: 0;
+                    width: parent.width - 20px;
+                    height: 100%;
+                    text <=> AppData.activity-query;
+                    color: Theme.ink;
+                    font-family: "Chivo";
+                    font-size: 13px;
+                    vertical-alignment: center;
+                    single-line: true;
+                    selection-background-color: Theme.signal;
+                    selection-foreground-color: Theme.signal-ink;
+                    edited => {
+                        AppData.set-activity-query(self.text);
+                    }
+                }
+                if AppData.activity-query == "" : Text {
+                    x: 10px;
+                    y: 0;
+                    width: parent.width - 20px;
+                    height: 100%;
+                    text: "Buscar en el registro";
+                    color: Theme.faint;
+                    font-family: "Chivo";
+                    font-size: 13px;
+                    vertical-alignment: center;
+                }
+            }
+        }
+            }
+        }
+
+        Rectangle {
+            vertical-stretch: 1;
+            background: Theme.surface;
+            border-radius: 8px;
+            border-width: 1px;
+            border-color: Theme.line;
+            clip: true;
+
+            VerticalLayout {
+                x: 0;
+                y: 0;
+                width: 100%;
+                height: 100%;
+                spacing: 0px;
+
+                HorizontalLayout {
+                    height: 40px;
+                    padding-left: 18px;
+                    padding-right: 18px;
+                    spacing: 8px;
+                    cross-axis-alignment: center;
+
+                    Text {
+                        text: "REGISTRO DE LA SESIÓN";
+                        color: Theme.faint;
+                        font-family: "Chivo Mono";
+                        font-size: 11px;
+                        font-weight: 600;
+                        letter-spacing: 0.08rem;
+                    }
+                    Rectangle {
+                        horizontal-stretch: 1;
+                    }
+                    Text {
+                        text: AppData.activity-count;
+                        color: Theme.muted;
+                        font-family: "Chivo Mono";
+                        font-size: 11px;
+                        font-weight: 600;
+                        letter-spacing: 0.04rem;
+                    }
+                }
+                Rectangle {
+                    height: 1px;
+                    background: Theme.line;
+                }
+
+                if AppData.activity-rows.length == 0 : Rectangle {
+                    vertical-stretch: 1;
+                    Text {
+                        x: 0;
+                        y: 0;
+                        width: 100%;
+                        height: 100%;
+                        text: AppData.activity-empty;
+                        color: Theme.muted;
+                        font-family: "Chivo";
+                        font-size: 13px;
+                        horizontal-alignment: center;
+                        vertical-alignment: center;
+                    }
+                }
+
+                if AppData.activity-rows.length > 0 : Rectangle {
+                    vertical-stretch: 1;
+                    clip: true;
+
+                    activity-flick := Flickable {
+                        x: 0;
+                        y: 0;
+                        width: 100%;
+                        height: 100%;
+
+                        VerticalLayout {
+                            width: activity-flick.width;
+                            vertical-stretch: 0;
+                            alignment: start;
+                            spacing: 0px;
+
+                            for row in AppData.activity-rows : VerticalLayout {
+                                vertical-stretch: 0;
+                                spacing: 0px;
+
+                                HorizontalLayout {
+                                    padding-left: 18px;
+                                    padding-right: 18px;
+                                    padding-top: 8px;
+                                    padding-bottom: 8px;
+                                    spacing: 12px;
+
+                                    Text {
+                                        width: 64px;
+                                        text: row.time;
+                                        color: Theme.muted;
+                                        font-family: "Chivo Mono";
+                                        font-size: 11px;
+                                        vertical-alignment: top;
+                                    }
+                                    Text {
+                                        width: 82px;
+                                        text: row.kind;
+                                        color: row.tone == 0
+                                            ? Theme.good
+                                            : row.tone == 1
+                                                ? Theme.ink
+                                                : row.tone == 3
+                                                    ? Theme.danger
+                                                    : Theme.muted;
+                                        font-family: "Chivo";
+                                        font-size: 11px;
+                                        font-weight: 700;
+                                        vertical-alignment: top;
+                                    }
+                                    Text {
+                                        horizontal-stretch: 1;
+                                        text: row.message;
+                                        color: Theme.ink;
+                                        font-family: "Chivo Mono";
+                                        font-size: 12px;
+                                        wrap: word-wrap;
+                                        vertical-alignment: top;
+                                    }
+                                }
+                                Rectangle {
+                                    height: 1px;
+                                    x: 18px;
+                                    width: parent.width - 36px;
+                                    background: Theme.line;
+                                }
+                            }
+                        }
+                    }
+                    ScrollThumb {
+                        x: parent.width - 12px;
+                        viewport-height: activity-flick.height;
+                        content-height: activity-flick.content-height;
+                        content-y <=> activity-flick.content-y;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Interruptor accesible (ratón, Espacio/Intro y foco visible).
+component ToggleSwitch inherits Rectangle {
+    in property <bool> checked;
+    in property <string> label: "Cambiar";
+    callback toggled(bool);
+
+    width: 38px;
+    height: 22px;
+    border-radius: 11px;
+    background: root.checked ? Theme.signal : Theme.line;
+    border-width: keys.has-focus ? 2px : 1px;
+    border-color: keys.has-focus ? Theme.focus : (root.checked ? Theme.signal : Theme.line-strong);
+    accessible-role: button;
+    accessible-label: root.label;
+
+    Rectangle {
+        x: root.checked ? parent.width - self.width - 3px : 3px;
+        y: 3px;
+        width: 16px;
+        height: 16px;
+        border-radius: 8px;
+        background: root.checked ? Theme.signal-ink : Theme.muted;
+    }
+
+    keys := FocusScope {
+        x: 0;
+        y: 0;
+        width: 100%;
+        height: 100%;
+        key-pressed(event) => {
+            if (event.text == Key.Space || event.text == Key.Return) {
+                root.toggled(!root.checked);
+                return accept;
+            }
+            reject
+        }
+    }
+
+    touch := TouchArea {
+        x: 0;
+        y: 0;
+        width: 100%;
+        height: 100%;
+        mouse-cursor: pointer;
+        clicked => {
+            keys.focus();
+            root.toggled(!root.checked);
+        }
+    }
+}
+
+// Fila de ajuste con etiqueta, nota y interruptor a la derecha.
+component ToggleRow inherits HorizontalLayout {
+    in property <string> label;
+    in property <string> note;
+    in property <bool> checked;
+    callback toggled(bool);
+
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    spacing: 12px;
+    cross-axis-alignment: center;
+
+    VerticalLayout {
+        horizontal-stretch: 1;
+        spacing: 2px;
+
+        Text {
+            text: root.label;
+            color: Theme.ink;
+            font-family: "Chivo";
+            font-size: 13px;
+            font-weight: 600;
+        }
+        Text {
+            text: root.note;
+            color: Theme.muted;
+            font-family: "Chivo";
+            font-size: 11px;
+            wrap: word-wrap;
+        }
+    }
+    ToggleSwitch {
+        checked: root.checked;
+        label: root.label;
+        toggled(value) => {
+            root.toggled(value);
+        }
+    }
+}
+
+// Carpetas: lista completa de carpetas configuradas y tipos compartidos.
+component CarpetasPage inherits Rectangle {
+    background: Theme.bg;
+
+    VerticalLayout {
+        x: 0;
+        y: 0;
+        width: 100%;
+        height: 100%;
+        padding-left: 28px;
+        padding-right: 28px;
+        padding-top: 18px;
+        padding-bottom: 16px;
+        spacing: 12px;
+
+        HorizontalLayout {
+            spacing: 16px;
+            cross-axis-alignment: center;
+
+            VerticalLayout {
+                horizontal-stretch: 1;
+                spacing: 4px;
+
+                Text {
+                    text: "CARPETAS";
+                    color: Theme.ink;
+                    font-family: "Chivo";
+                    font-size: 34px;
+                    font-weight: 800;
+                    letter-spacing: -0.015rem;
+                }
+                Text {
+                    text: "Cada carpeta aparece como una entrada en la TV. Quitar una no cambia las demás ni su avance.";
+                    color: Theme.muted;
+                    font-family: "Chivo";
+                    font-size: 13px;
+                    wrap: word-wrap;
+                }
+            }
+            ActionButton {
+                width: 178px;
+                height: 36px;
+                label: "AÑADIR CARPETA";
+                primary: true;
+                clicked => {
+                    AppData.add-folder();
+                }
+            }
+        }
+
+        if AppData.folders-session-note != "" : Text {
+            text: AppData.folders-session-note;
+            color: Theme.faint;
+            font-family: "Chivo Mono";
+            font-size: 11px;
+        }
+
+        HorizontalLayout {
+            vertical-stretch: 1;
+            spacing: 16px;
+
+            Rectangle {
+                horizontal-stretch: 1.25;
+                background: Theme.surface;
+                border-radius: 8px;
+                border-width: 1px;
+                border-color: Theme.line;
+                clip: true;
+
+                VerticalLayout {
+                    x: 0;
+                    y: 0;
+                    width: 100%;
+                    height: 100%;
+                    spacing: 0px;
+
+                    HorizontalLayout {
+                        height: 40px;
+                        padding-left: 16px;
+                        padding-right: 16px;
+                        spacing: 8px;
+                        cross-axis-alignment: center;
+
+                        Text {
+                            text: "COMPARTIDAS";
+                            color: Theme.faint;
+                            font-family: "Chivo Mono";
+                            font-size: 11px;
+                            font-weight: 600;
+                            letter-spacing: 0.08rem;
+                        }
+                        Rectangle {
+                            horizontal-stretch: 1;
+                        }
+                        Text {
+                            text: "\{AppData.folder-page-rows.length} EN LA TV";
+                            color: Theme.muted;
+                            font-family: "Chivo Mono";
+                            font-size: 11px;
+                            font-weight: 600;
+                            letter-spacing: 0.04rem;
+                        }
+                    }
+                    Rectangle {
+                        height: 1px;
+                        background: Theme.line;
+                    }
+
+                    if AppData.folder-page-rows.length == 0 : Rectangle {
+                        vertical-stretch: 1;
+                        Text {
+                            x: 0;
+                            y: 0;
+                            width: 100%;
+                            height: 100%;
+                            text: "Sin carpetas. Agrega una para que la TV vea algo.";
+                            color: Theme.muted;
+                            font-family: "Chivo";
+                            font-size: 13px;
+                            horizontal-alignment: center;
+                            vertical-alignment: center;
+                        }
+                    }
+
+                    if AppData.folder-page-rows.length > 0 : Rectangle {
+                        vertical-stretch: 1;
+                        clip: true;
+
+                        folders-flick := Flickable {
+                            x: 0;
+                            y: 0;
+                            width: 100%;
+                            height: 100%;
+
+                            VerticalLayout {
+                                width: folders-flick.width;
+                                spacing: 0px;
+
+                                for folder in AppData.folder-page-rows : VerticalLayout {
+                                    spacing: 0px;
+
+                                    HorizontalLayout {
+                                        height: 64px;
+                                        padding-left: 16px;
+                                        padding-right: 12px;
+                                        spacing: 10px;
+                                        cross-axis-alignment: center;
+
+                                        Rectangle {
+                                            width: 8px;
+                                            height: 8px;
+                                            border-radius: 4px;
+                                            background: folder.tone == 2
+                                                ? Theme.danger
+                                                : (folder.tone == 0 ? Theme.good : Theme.line-strong);
+                                        }
+                                        VerticalLayout {
+                                            horizontal-stretch: 1;
+                                            spacing: 2px;
+
+                                            Text {
+                                                text: folder.name;
+                                                color: Theme.ink;
+                                                font-family: "Chivo";
+                                                font-size: 13px;
+                                                font-weight: 600;
+                                                overflow: elide;
+                                            }
+                                            Text {
+                                                text: folder.meta;
+                                                color: Theme.muted;
+                                                font-family: "Chivo Mono";
+                                                font-size: 11px;
+                                                overflow: elide;
+                                            }
+                                        }
+                                        Text {
+                                            text: folder.chip;
+                                            color: folder.tone == 0
+                                                ? Theme.good
+                                                : (folder.tone == 2 ? Theme.danger : Theme.muted);
+                                            font-family: "Chivo Mono";
+                                            font-size: 11px;
+                                            font-weight: 600;
+                                            letter-spacing: 0.03rem;
+                                            vertical-alignment: center;
+                                        }
+                                        ActionButton {
+                                            width: 74px;
+                                            height: 28px;
+                                            label: "QUITAR";
+                                            primary: false;
+                                            danger: true;
+                                            clicked => {
+                                                AppData.remove-folder(folder.path);
+                                            }
+                                        }
+                                    }
+                                    Rectangle {
+                                        height: 1px;
+                                        x: 16px;
+                                        width: parent.width - 32px;
+                                        background: Theme.line;
+                                    }
+                                }
+                            }
+                        }
+                        ScrollThumb {
+                            x: parent.width - 12px;
+                            viewport-height: folders-flick.height;
+                            content-height: folders-flick.content-height;
+                            content-y <=> folders-flick.content-y;
+                        }
+                    }
+                }
+            }
+
+            Rectangle {
+                horizontal-stretch: 1;
+                background: Theme.surface;
+                border-radius: 8px;
+                border-width: 1px;
+                border-color: Theme.line;
+
+                VerticalLayout {
+                    x: 0;
+                    y: 0;
+                    width: 100%;
+                    height: 100%;
+                    spacing: 0px;
+
+                    HorizontalLayout {
+                        height: 40px;
+                        padding-left: 16px;
+                        padding-right: 16px;
+                        cross-axis-alignment: center;
+
+                        Text {
+                            text: "QUÉ SE COMPARTE";
+                            color: Theme.faint;
+                            font-family: "Chivo Mono";
+                            font-size: 11px;
+                            font-weight: 600;
+                            letter-spacing: 0.08rem;
+                        }
+                    }
+                    Rectangle {
+                        height: 1px;
+                        background: Theme.line;
+                    }
+
+                    ToggleRow {
+                        label: "Video";
+                        note: "mkv, mp4, m4v, avi, ts, webm · sin convertir: la TV debe poder reproducirlos";
+                        checked: AppData.share-videos;
+                        toggled(value) => {
+                            AppData.set-share(0, value);
+                        }
+                    }
+                    Rectangle {
+                        height: 1px;
+                        background: Theme.line;
+                    }
+                    ToggleRow {
+                        label: "Música";
+                        note: "mp3, flac, m4a, ogg, wav";
+                        checked: AppData.share-audio;
+                        toggled(value) => {
+                            AppData.set-share(1, value);
+                        }
+                    }
+                    Rectangle {
+                        height: 1px;
+                        background: Theme.line;
+                    }
+                    ToggleRow {
+                        label: "Imágenes";
+                        note: "jpg, png, webp";
+                        checked: AppData.share-images;
+                        toggled(value) => {
+                            AppData.set-share(2, value);
+                        }
+                    }
+                    Rectangle {
+                        height: 1px;
+                        background: Theme.line;
+                    }
+                    ToggleRow {
+                        label: "Detectar cambios solo";
+                        note: "Un archivo nuevo aparece en la TV sin reescanear";
+                        checked: AppData.auto-scan;
+                        toggled(value) => {
+                            AppData.set-auto-scan(value);
+                        }
+                    }
+                    Rectangle {
+                        height: 1px;
+                        background: Theme.line;
+                    }
+
+                    if AppData.folders-note != "" : HorizontalLayout {
+                        padding-left: 16px;
+                        padding-right: 16px;
+                        padding-top: 10px;
+                        padding-bottom: 10px;
+                        Text {
+                            text: AppData.folders-note;
+                            color: Theme.muted;
+                            font-family: "Chivo Mono";
+                            font-size: 11px;
+                            wrap: word-wrap;
+                        }
+                    }
+                    Rectangle {
+                        vertical-stretch: 1;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Opciones: nombre en la TV, dirección, autoarranque y datos de la app.
+component OpcionesPage inherits Rectangle {
+    background: Theme.bg;
+
+    VerticalLayout {
+        x: 0;
+        y: 0;
+        width: 100%;
+        height: 100%;
+        padding-left: 28px;
+        padding-right: 28px;
+        padding-top: 18px;
+        padding-bottom: 16px;
+        spacing: 14px;
+
+        VerticalLayout {
+            spacing: 4px;
+
+            Text {
+                text: "OPCIONES";
+                color: Theme.ink;
+                font-family: "Chivo";
+                font-size: 34px;
+                font-weight: 800;
+                letter-spacing: -0.015rem;
+            }
+            Text {
+                text: "Se guardan solas al cambiarlas.";
+                color: Theme.muted;
+                font-family: "Chivo";
+                font-size: 13px;
+            }
+        }
+
+        HorizontalLayout {
+            vertical-stretch: 1;
+            spacing: 16px;
+
+            Rectangle {
+                horizontal-stretch: 1.25;
+                background: Theme.surface;
+                border-radius: 8px;
+                border-width: 1px;
+                border-color: Theme.line;
+
+                VerticalLayout {
+                    x: 0;
+                    y: 0;
+                    width: 100%;
+                    height: 100%;
+                    spacing: 0px;
+
+                    HorizontalLayout {
+                        height: 40px;
+                        padding-left: 16px;
+                        padding-right: 16px;
+                        cross-axis-alignment: center;
+
+                        Text {
+                            text: "SERVIDOR";
+                            color: Theme.faint;
+                            font-family: "Chivo Mono";
+                            font-size: 11px;
+                            font-weight: 600;
+                            letter-spacing: 0.08rem;
+                        }
+                    }
+                    Rectangle {
+                        height: 1px;
+                        background: Theme.line;
+                    }
+
+                    VerticalLayout {
+                        vertical-stretch: 0;
+                        padding-left: 16px;
+                        padding-right: 16px;
+                        padding-top: 12px;
+                        padding-bottom: 12px;
+                        spacing: 6px;
+
+                        Text {
+                            text: "Nombre en la TV";
+                            color: Theme.ink;
+                            font-family: "Chivo";
+                            font-size: 13px;
+                            font-weight: 600;
+                        }
+                        Text {
+                            text: "Cambiarlo no hace perder el avance: la TV reconoce el servidor por su identidad.";
+                            color: Theme.muted;
+                            font-family: "Chivo";
+                            font-size: 11px;
+                            wrap: word-wrap;
+                        }
+                        HorizontalLayout {
+                            height: 32px;
+                            spacing: 8px;
+                            cross-axis-alignment: center;
+
+                            Rectangle {
+                                horizontal-stretch: 1;
+                                height: 32px;
+                                border-radius: 5px;
+                                border-width: name-input.has-focus ? 2px : 1px;
+                                border-color: name-input.has-focus ? Theme.focus : Theme.line;
+                                background: Theme.bg;
+
+                                name-input := TextInput {
+                                    x: 10px;
+                                    y: 0;
+                                    width: parent.width - 20px;
+                                    height: 100%;
+                                    text <=> AppData.options-name;
+                                    color: Theme.ink;
+                                    font-family: "Chivo";
+                                    font-size: 13px;
+                                    vertical-alignment: center;
+                                    single-line: true;
+                                    selection-background-color: Theme.signal;
+                                    selection-foreground-color: Theme.signal-ink;
+                                    accepted => {
+                                        AppData.apply-device-name();
+                                    }
+                                }
+                            }
+                            ActionButton {
+                                width: 92px;
+                                height: 32px;
+                                label: "APLICAR";
+                                primary: true;
+                                clicked => {
+                                    AppData.apply-device-name();
+                                }
+                            }
+                        }
+                    }
+                    Rectangle {
+                        height: 1px;
+                        background: Theme.line;
+                    }
+
+                    HorizontalLayout {
+                        padding-left: 16px;
+                        padding-right: 16px;
+                        padding-top: 12px;
+                        padding-bottom: 12px;
+                        spacing: 12px;
+                        cross-axis-alignment: center;
+
+                        VerticalLayout {
+                            horizontal-stretch: 1;
+                            spacing: 2px;
+
+                            Text {
+                                text: "Dirección";
+                                color: Theme.ink;
+                                font-family: "Chivo";
+                                font-size: 13px;
+                                font-weight: 600;
+                            }
+                            Text {
+                                text: "Puerto fijo 8210 · red local";
+                                color: Theme.muted;
+                                font-family: "Chivo";
+                                font-size: 11px;
+                            }
+                        }
+                        Text {
+                            text: AppData.options-address;
+                            color: Theme.muted;
+                            font-family: "Chivo Mono";
+                            font-size: 11px;
+                            vertical-alignment: center;
+                        }
+                    }
+                    Rectangle {
+                        height: 1px;
+                        background: Theme.line;
+                    }
+
+                    ToggleRow {
+                        label: "Compartir al abrir la app";
+                        note: "El servidor arranca solo si hay alguna carpeta disponible";
+                        checked: AppData.auto-start;
+                        toggled(value) => {
+                            AppData.set-auto-start(value);
+                        }
+                    }
+                    Rectangle {
+                        height: 1px;
+                        background: Theme.line;
+                    }
+
+                    if AppData.options-note != "" : HorizontalLayout {
+                        padding-left: 16px;
+                        padding-right: 16px;
+                        padding-top: 12px;
+                        padding-bottom: 12px;
+                        Text {
+                            text: AppData.options-note;
+                            color: Theme.muted;
+                            font-family: "Chivo Mono";
+                            font-size: 11px;
+                            wrap: word-wrap;
+                        }
+                    }
+                    Rectangle {
+                        height: 1px;
+                        background: Theme.line;
+                    }
+
+                    HorizontalLayout {
+                        height: 40px;
+                        padding-left: 16px;
+                        padding-right: 16px;
+                        cross-axis-alignment: center;
+
+                        Text {
+                            text: "ACTUALIZACIONES";
+                            color: Theme.faint;
+                            font-family: "Chivo Mono";
+                            font-size: 11px;
+                            font-weight: 600;
+                            letter-spacing: 0.08rem;
+                        }
+                    }
+                    Rectangle {
+                        height: 1px;
+                        background: Theme.line;
+                    }
+
+                    HorizontalLayout {
+                        padding-left: 16px;
+                        padding-right: 16px;
+                        padding-top: 12px;
+                        padding-bottom: 12px;
+                        spacing: 12px;
+                        cross-axis-alignment: center;
+
+                        VerticalLayout {
+                            horizontal-stretch: 1;
+                            spacing: 3px;
+
+                            Text {
+                                text: "VibeDLNA " + AppData.version;
+                                color: Theme.ink;
+                                font-family: "Chivo";
+                                font-size: 13px;
+                                font-weight: 600;
+                            }
+                            Text {
+                                text: AppData.update-status;
+                                color: Theme.muted;
+                                font-family: "Chivo";
+                                font-size: 11px;
+                                wrap: word-wrap;
+                            }
+                        }
+                        ActionButton {
+                            width: 116px;
+                            height: 32px;
+                            label: AppData.update-available ? "Actualizar" : "Buscar ahora";
+                            primary: AppData.update-available;
+                            enabled: !AppData.update-busy;
+                            clicked => {
+                                AppData.update-action();
+                            }
+                        }
+                    }
+                    Rectangle {
+                        vertical-stretch: 1;
+                    }
+                }
+            }
+
+            VerticalLayout {
+                horizontal-stretch: 1;
+                spacing: 14px;
+
+                Rectangle {
+                    height: 218px;
+                    background: Theme.surface;
+                    border-radius: 8px;
+                    border-width: 1px;
+                    border-color: Theme.line;
+
+                    VerticalLayout {
+                        x: 0;
+                        y: 0;
+                        width: 100%;
+                        height: 100%;
+                        spacing: 0px;
+
+                        HorizontalLayout {
+                            height: 40px;
+                            padding-left: 16px;
+                            padding-right: 16px;
+                            cross-axis-alignment: center;
+
+                            Text {
+                                text: "WINDOWS";
+                                color: Theme.faint;
+                                font-family: "Chivo Mono";
+                                font-size: 11px;
+                                font-weight: 600;
+                                letter-spacing: 0.08rem;
+                            }
+                        }
+                        Rectangle {
+                            height: 1px;
+                            background: Theme.line;
+                        }
+                        ToggleRow {
+                            label: "Abrir con Windows";
+                            note: "Abre minimizada en la bandeja";
+                            checked: AppData.start-with-windows;
+                            toggled(value) => {
+                                AppData.set-start-with-windows(value);
+                            }
+                        }
+                        Rectangle {
+                            height: 1px;
+                            background: Theme.line;
+                        }
+                        ToggleRow {
+                            label: "Cerrar la ventana la deja en la bandeja";
+                            checked: AppData.minimize-to-tray;
+                            toggled(value) => {
+                                AppData.set-minimize-to-tray(value);
+                            }
+                        }
+                        Rectangle {
+                            height: 1px;
+                            background: Theme.line;
+                        }
+                        ToggleRow {
+                            label: "Evitar que el PC se suspenda mientras alguien ve algo";
+                            note: "Solo mientras hay alguien en «Viendo ahora»; el resto del tiempo manda tu plan de energía.";
+                            checked: AppData.keep-awake;
+                            toggled(value) => {
+                                AppData.set-keep-awake(value);
+                            }
+                        }
+                    }
+                }
+
+                Rectangle {
+                    horizontal-stretch: 1;
+                    vertical-stretch: 1;
+                    background: Theme.surface;
+                    border-radius: 8px;
+                    border-width: 1px;
+                    border-color: Theme.line;
+
+                    VerticalLayout {
+                        x: 0;
+                        y: 0;
+                        width: 100%;
+                        height: 100%;
+                        spacing: 0px;
+
+                        HorizontalLayout {
+                            height: 40px;
+                            padding-left: 16px;
+                            padding-right: 16px;
+                            cross-axis-alignment: center;
+
+                            Text {
+                                text: "ACERCA DE";
+                            color: Theme.faint;
+                            font-family: "Chivo Mono";
+                            font-size: 11px;
+                            font-weight: 600;
+                            letter-spacing: 0.08rem;
+                        }
+                    }
+                    Rectangle {
+                        height: 1px;
+                        background: Theme.line;
+                    }
+
+                    VerticalLayout {
+                        vertical-stretch: 0;
+                        padding-left: 16px;
+                        padding-right: 16px;
+                        padding-top: 14px;
+                        padding-bottom: 14px;
+                        spacing: 12px;
+
+                        HorizontalLayout {
+                            spacing: 10px;
+
+                            Text {
+                                width: 92px;
+                                text: "Aplicación";
+                                color: Theme.faint;
+                                font-family: "Chivo Mono";
+                                font-size: 11px;
+                            }
+                            Text {
+                                horizontal-stretch: 1;
+                                text: "VibeDLNA nativa · Rust + Slint";
+                                color: Theme.ink;
+                                font-family: "Chivo";
+                                font-size: 13px;
+                            }
+                        }
+                        HorizontalLayout {
+                            spacing: 10px;
+
+                            Text {
+                                width: 92px;
+                                text: "Versión";
+                                color: Theme.faint;
+                                font-family: "Chivo Mono";
+                                font-size: 11px;
+                            }
+                            Text {
+                                horizontal-stretch: 1;
+                                text: AppData.version;
+                                color: Theme.ink;
+                                font-family: "Chivo Mono";
+                                font-size: 12px;
+                            }
+                        }
+                        HorizontalLayout {
+                            spacing: 10px;
+
+                            Text {
+                                width: 92px;
+                                text: "Datos";
+                                color: Theme.faint;
+                                font-family: "Chivo Mono";
+                                font-size: 11px;
+                            }
+                            Text {
+                                horizontal-stretch: 1;
+                                text: AppData.options-data-dir;
+                                color: Theme.ink;
+                                font-family: "Chivo Mono";
+                                font-size: 11px;
+                                wrap: word-wrap;
+                            }
+                        }
+                        Rectangle {
+                            height: 1px;
+                            background: Theme.line;
+                        }
+                        Text {
+                            text: "Bandeja, inicio, energía, actualizador e instalador ya funcionan. Release v0.1.0 publicada; quedan PC limpio y firma. WinForms sigue operativa.";
+                            color: Theme.muted;
+                            font-family: "Chivo";
+                            font-size: 12px;
+                            wrap: word-wrap;
+                        }
+                    }
+                    Rectangle {
+                        vertical-stretch: 1;
+                    }
+                }
+            }
+            }
+        }
+    }
+}
+
+// Botón de la barra de navegación que abre la paleta de comandos.
+component CommandTrigger inherits Rectangle {
+    callback clicked;
+
+    height: 28px;
+    width: 252px;
+    border-radius: 4px;
+    border-width: keys.has-focus ? 2px : 1px;
+    border-color: keys.has-focus ? Theme.focus : (touch.has-hover ? Theme.line-strong : Theme.line);
+    background: touch.has-hover ? Theme.surface : transparent;
+    accessible-role: button;
+    accessible-label: "Buscar o ejecutar";
+    accessible-description: "Abre el menú de comandos. Atajo: Ctrl+K.";
+    accessible-action-default => {
+        root.clicked();
+    }
+
+    HorizontalLayout {
+        x: 0;
+        y: 0;
+        width: 100%;
+        height: 100%;
+        padding-left: 9px;
+        padding-right: 6px;
+        spacing: 7px;
+        cross-axis-alignment: center;
+
+        Image {
+            source: @image-url("../assets/search.svg");
+            colorize: Theme.muted;
+            width: 13px;
+            height: 13px;
+        }
+        Text {
+            text: "Buscar o ejecutar";
+            color: Theme.muted;
+            font-family: "Chivo";
+            font-size: 12px;
+            horizontal-stretch: 1;
+            vertical-alignment: center;
+            overflow: elide;
+        }
+        Rectangle {
+            width: 40px;
+            height: 20px;
+            border-radius: 3px;
+            border-width: 1px;
+            border-color: Theme.line;
+            background: Theme.bg;
+
+            Text {
+                x: 0;
+                y: 0;
+                width: 100%;
+                height: 100%;
+                text: "Ctrl K";
+                color: Theme.faint;
+                font-family: "Chivo Mono";
+                font-size: 10px;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+        }
+    }
+
+    keys := FocusScope {
+        x: 0;
+        y: 0;
+        width: 100%;
+        height: 100%;
+        key-pressed(event) => {
+            if (event.text == Key.Return || event.text == Key.Space) {
+                root.clicked();
+                return accept;
+            }
+            reject
+        }
+    }
+
+    touch := TouchArea {
+        x: 0;
+        y: 0;
+        width: 100%;
+        height: 100%;
+        mouse-cursor: pointer;
+        clicked => {
+            keys.focus();
+            root.clicked();
+        }
+    }
+}
+
+// Fila de resultado de la paleta: título a la izquierda, grupo en mono a la
+// derecha y barra naranja cuando está seleccionada.
+component PaletteRowView inherits Rectangle {
+    in property <string> title;
+    in property <string> group;
+    in property <bool> selected;
+    callback choose();
+
+    height: 40px;
+    accessible-role: button;
+    accessible-label: "\{root.title}, \{root.group}";
+    accessible-action-default => {
+        root.choose();
+    }
+
+    Rectangle {
+        x: 2px;
+        y: 2px;
+        width: parent.width - 4px;
+        height: parent.height - 4px;
+        border-radius: 7px;
+        background: root.selected || touch.has-hover ? Theme.bg : transparent;
+    }
+    if root.selected : Rectangle {
+        x: 3px;
+        y: 10px;
+        width: 3px;
+        height: 20px;
+        border-radius: 2px;
+        background: Theme.signal;
+    }
+    HorizontalLayout {
+        x: 16px;
+        y: 0;
+        width: parent.width - 32px;
+        height: 100%;
+        spacing: 12px;
+        cross-axis-alignment: center;
+
+        Text {
+            text: root.title;
+            color: Theme.ink;
+            font-family: "Chivo";
+            font-size: 14px;
+            font-weight: root.selected ? 700 : 500;
+            horizontal-stretch: 1;
+            vertical-alignment: center;
+            overflow: elide;
+        }
+        Text {
+            text: root.group;
+            color: Theme.muted;
+            font-family: "Chivo Mono";
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.06rem;
+            vertical-alignment: center;
+        }
+    }
+    touch := TouchArea {
+        x: 0;
+        y: 0;
+        width: 100%;
+        height: 100%;
+        mouse-cursor: pointer;
+        clicked => {
+            root.choose();
+        }
+    }
+}
+
+// Paleta modal de secciones y acciones: ocupa la ventana, centra una tarjeta
+// de 640 px y atrapa el teclado mientras está abierta.
+component CommandPaletteOverlay inherits Rectangle {
+    background: Theme.bg;
+
+    TouchArea {
+        x: 0;
+        y: 0;
+        width: 100%;
+        height: 100%;
+        clicked => {
+            AppData.close-palette();
+        }
+    }
+
+    palette-panel := Rectangle {
+        x: (parent.width - self.width) / 2;
+        y: (parent.height - self.height) / 2 - 16px;
+        width: 640px;
+        height: palette-content.preferred-height;
+        border-radius: 12px;
+        border-width: 1px;
+        border-color: Theme.line;
+        background: Theme.surface;
+        accessible-role: groupbox;
+        accessible-label: "Menú de comandos";
+
+        // Absorbe los clics dentro de la tarjeta para que no lleguen al fondo.
+        TouchArea {
+            x: 0;
+            y: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        palette-scope := FocusScope {
+            x: 0;
+            y: 0;
+            width: 100%;
+            height: 100%;
+            forward-focus: palette-search;
+            init => {
+                self.focus();
+            }
+            capture-key-pressed(event) => {
+                if (event.text == Key.DownArrow) {
+                    AppData.move-palette(1);
+                    return accept;
+                }
+                if (event.text == Key.UpArrow) {
+                    AppData.move-palette(-1);
+                    return accept;
+                }
+                if (event.text == Key.PageDown) {
+                    AppData.move-palette(5);
+                    return accept;
+                }
+                if (event.text == Key.PageUp) {
+                    AppData.move-palette(-5);
+                    return accept;
+                }
+                if (event.text == Key.Return) {
+                    AppData.choose-palette(AppData.palette-selected);
+                    return accept;
+                }
+                if (event.text == Key.Tab || event.text == Key.Backtab) {
+                    return accept;
+                }
+                reject
+            }
+
+            palette-content := VerticalLayout {
+                x: 0;
+                y: 0;
+                width: 100%;
+                padding: 10px;
+                spacing: 4px;
+
+                Rectangle {
+                    height: 54px;
+                    background: transparent;
+                    accessible-role: search;
+                    accessible-label: "Buscar comandos";
+
+                    search-touch := TouchArea {
+                        x: 0;
+                        y: 0;
+                        width: 100%;
+                        height: 100%;
+                        mouse-cursor: text;
+                        clicked => {
+                            palette-search.focus();
+                        }
+                    }
+                    Image {
+                        x: 14px;
+                        y: 19px;
+                        width: 16px;
+                        height: 16px;
+                        source: @image-url("../assets/search.svg");
+                        colorize: palette-search.has-focus ? Theme.ink : Theme.muted;
+                    }
+                    palette-search := TextInput {
+                        x: 42px;
+                        y: 10px;
+                        width: parent.width - 58px;
+                        height: 34px;
+                        text <=> AppData.palette-query;
+                        color: Theme.ink;
+                        font-family: "Chivo";
+                        font-size: 16px;
+                        vertical-alignment: center;
+                        single-line: true;
+                        selection-background-color: Theme.signal;
+                        selection-foreground-color: Theme.signal-ink;
+                        accessible-label: "Buscar comandos";
+                        accessible-description: AppData.palette-summary;
+                        edited => {
+                            AppData.update-palette-query(self.text);
+                        }
+                    }
+                    if AppData.palette-query == "" : Text {
+                        x: 42px;
+                        y: 0;
+                        width: parent.width - 58px;
+                        height: 100%;
+                        text: "Buscar una sección o acción…";
+                        color: Theme.faint;
+                        font-family: "Chivo";
+                        font-size: 16px;
+                        vertical-alignment: center;
+                        overflow: elide;
+                    }
+                    Rectangle {
+                        x: 10px;
+                        y: parent.height - 2px;
+                        width: parent.width - 20px;
+                        height: palette-search.has-focus ? 2px : 1px;
+                        background: palette-search.has-focus ? Theme.signal : Theme.line;
+                    }
+                }
+
+                if AppData.palette-rows.length == 0 : Rectangle {
+                    height: 126px;
+                    background: transparent;
+
+                    VerticalLayout {
+                        x: 24px;
+                        y: 30px;
+                        width: parent.width - 48px;
+                        height: 66px;
+                        spacing: 8px;
+
+                        Text {
+                            text: AppData.palette-empty-title;
+                            color: Theme.ink;
+                            font-family: "Chivo";
+                            font-size: 14px;
+                            font-weight: 700;
+                            overflow: elide;
+                        }
+                        Text {
+                            text: "Prueba con «carpetas», «servidor» o «tema».";
+                            color: Theme.muted;
+                            font-family: "Chivo";
+                            font-size: 12px;
+                            overflow: elide;
+                        }
+                    }
+                }
+                if AppData.palette-rows.length > 0 : VerticalLayout {
+                    spacing: 0px;
+                    accessible-role: list;
+                    accessible-label: "Resultados de comandos";
+
+                    for row in AppData.palette-rows : PaletteRowView {
+                        title: row.title;
+                        group: row.group;
+                        selected: row.selected;
+                        choose => {
+                            AppData.choose-palette(row.index);
+                        }
+                    }
+                }
+
+                HorizontalLayout {
+                    height: 34px;
+                    padding-left: 8px;
+                    padding-right: 8px;
+                    spacing: 8px;
+                    cross-axis-alignment: center;
+
+                    Text {
+                        text: "FLECHAS ELEGIR · ENTER EJECUTAR · ESC CERRAR";
+                        color: Theme.muted;
+                        font-family: "Chivo Mono";
+                        font-size: 10px;
+                        letter-spacing: 0.04rem;
+                        horizontal-stretch: 1;
+                        vertical-alignment: center;
+                        overflow: elide;
+                    }
+                    Text {
+                        text: AppData.palette-count;
+                        color: Theme.faint;
+                        font-family: "Chivo Mono";
+                        font-size: 10px;
+                        font-weight: 600;
+                        letter-spacing: 0.06rem;
+                        vertical-alignment: center;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Icono y menú de la bandeja del sistema. Es un componente raíz aparte porque
+// Slint no comparte globals entre una ventana y la bandeja.
+export component VibeTray inherits SystemTrayIcon {
+    in property <bool> server-active: false;
+
+    callback show-window();
+    callback toggle-server();
+    callback exit-app();
+
+    icon: @image-url("../assets/app-icon.svg");
+    tooltip: server-active ? "VibeDLNA · compartiendo" : "VibeDLNA · detenido";
+    title: "VibeDLNA";
+
+    clicked => {
+        root.show-window();
+    }
+
+    Menu {
+        MenuItem {
+            title: "Mostrar";
+            activated => {
+                root.show-window();
+            }
+        }
+        MenuItem {
+            title: root.server-active ? "Detener servidor" : "Iniciar servidor";
+            activated => {
+                root.toggle-server();
+            }
+        }
+        MenuSeparator { }
+        MenuItem {
+            title: "Salir";
+            activated => {
+                root.exit-app();
+            }
+        }
+    }
+}
+
+export component AppWindow inherits Window {
+    title: "VibeDLNA — Fase 2";
+    preferred-width: 1180px;
+    preferred-height: 690px;
+    min-width: 1080px;
+    min-height: 690px;
+    icon: @image-url("../assets/app-icon.svg");
+    background: Theme.bg;
+    default-font-family: "Chivo";
+    default-font-size: 14px;
+    default-font-weight: 400;
+    forward-focus: root-scope;
+    public function restore-focus() {
+        if (AppData.current-section == 0) {
+            inicio-tab.take-focus();
+        } else if (AppData.current-section == 3) {
+            carpetas-tab.take-focus();
+        } else if (AppData.current-section == 1) {
+            reproductores-tab.take-focus();
+        } else if (AppData.current-section == 2) {
+            actividad-tab.take-focus();
+        } else {
+            opciones-tab.take-focus();
+        }
+    }
+
+    root-scope := FocusScope {
+        x: 0;
+        y: 0;
+        width: 100%;
+        height: 100%;
+        capture-key-pressed(event) => {
+            if (!event.repeat && event.modifiers.control && (event.text == "k" || event.text == "K")) {
+                if (AppData.palette-open) {
+                    AppData.close-palette();
+                } else {
+                    AppData.open-palette();
+                }
+                return accept;
+            }
+            if (AppData.palette-open && event.text == Key.Escape) {
+                AppData.close-palette();
+                return accept;
+            }
+            reject
+        }
+
+    VerticalLayout {
+        x: 0;
+        y: 0;
+        width: 100%;
+        height: 100%;
+        spacing: 0px;
+
+        // ── Cabecera ────────────────────────────────────────────────────────
+        Rectangle {
+            height: 64px;
+            background: Theme.surface;
+
+            HorizontalLayout {
+                x: 0;
+                y: 0;
+                width: 100%;
+                height: 100%;
+                padding-left: 28px;
+                padding-right: 24px;
+                spacing: 12px;
+                cross-axis-alignment: center;
+
+                HorizontalLayout {
+                    spacing: 10px;
+                    cross-axis-alignment: center;
+
+                    Image {
+                        source: @image-url("../assets/symbol.svg");
+                        colorize: Theme.ink;
+                        width: 32px;
+                        height: 32px;
+                    }
+                    Text {
+                        text: "VibeDLNA";
+                        color: Theme.ink;
+                        font-family: "Chivo";
+                        font-size: 23px;
+                        font-weight: 800;
+                        letter-spacing: -0.01rem;
+                        vertical-alignment: center;
+                    }
+                    Rectangle {
+                        width: 46px;
+                        height: 22px;
+                        border-radius: 4px;
+                        border-width: 1px;
+                        border-color: Theme.line;
+                        background: Theme.bg;
+
+                        Text {
+                            x: 0;
+                            y: 0;
+                            width: 100%;
+                            height: 100%;
+                            text: AppData.version;
+                            color: Theme.muted;
+                            font-family: "Chivo Mono";
+                            font-size: 10px;
+                            horizontal-alignment: center;
+                            vertical-alignment: center;
+                        }
+                    }
+                    Rectangle {
+                        width: 1px;
+                        height: 24px;
+                        background: Theme.line;
+                    }
+                    VerticalLayout {
+                        spacing: 0px;
+                        alignment: center;
+
+                        Text {
+                            text: "EMISORA · BIBLIOTECA LOCAL";
+                            color: Theme.faint;
+                            font-family: "Chivo Mono";
+                            font-size: 11px;
+                            font-weight: 500;
+                            letter-spacing: 0.06rem;
+                        }
+                        Text {
+                            text: AppData.device-name;
+                            color: Theme.muted;
+                            font-family: "Chivo Mono";
+                            font-size: 11px;
+                            overflow: elide;
+                        }
+                    }
+                }
+
+                Rectangle {
+                    horizontal-stretch: 1;
+                }
+
+                Rectangle {
+                    width: 196px;
+                    height: 28px;
+                    border-radius: 4px;
+                    border-width: 1px;
+                    border-color: Theme.line;
+                    background: transparent;
+
+                    HorizontalLayout {
+                        x: 0;
+                        y: 0;
+                        width: 100%;
+                        height: 100%;
+                        padding-left: 10px;
+                        padding-right: 8px;
+                        spacing: 7px;
+                        cross-axis-alignment: center;
+
+                        Rectangle {
+                            width: 6px;
+                            height: 6px;
+                            border-radius: 3px;
+                            background: AppData.server-active ? Theme.good : Theme.signal;
+                        }
+                        Text {
+                            text: AppData.server-label;
+                            color: Theme.muted;
+                            font-family: "Chivo Mono";
+                            font-size: 11px;
+                            font-weight: 600;
+                            letter-spacing: 0.04rem;
+                            vertical-alignment: center;
+                        }
+                    }
+                }
+
+                ActionButton {
+                    width: 140px;
+                    height: 32px;
+                    label: "CAMBIAR TEMA";
+                    primary: false;
+                    clicked => {
+                        AppData.toggle-theme();
+                    }
+                }
+            }
+        }
+
+        Rectangle {
+            height: 1px;
+            background: Theme.line;
+        }
+
+        // ── Navegación principal ────────────────────────────────────────────
+        Rectangle {
+            height: 42px;
+            background: Theme.bg;
+
+            nav-scope := FocusScope {
+                x: 0;
+                y: 0;
+                width: 100%;
+                height: 100%;
+                capture-key-pressed(event) => {
+                    if (event.text == Key.RightArrow) {
+                        if (AppData.current-section == 0) {
+                            AppData.select-section(3);
+                            carpetas-tab.take-focus();
+                        } else if (AppData.current-section == 3) {
+                            AppData.select-section(1);
+                            reproductores-tab.take-focus();
+                        } else if (AppData.current-section == 1) {
+                            AppData.select-section(2);
+                            actividad-tab.take-focus();
+                        } else if (AppData.current-section == 2) {
+                            AppData.select-section(4);
+                            opciones-tab.take-focus();
+                        } else {
+                            opciones-tab.take-focus();
+                        }
+                        return accept;
+                    }
+                    if (event.text == Key.LeftArrow) {
+                        if (AppData.current-section == 4) {
+                            AppData.select-section(2);
+                            actividad-tab.take-focus();
+                        } else if (AppData.current-section == 2) {
+                            AppData.select-section(1);
+                            reproductores-tab.take-focus();
+                        } else if (AppData.current-section == 1) {
+                            AppData.select-section(3);
+                            carpetas-tab.take-focus();
+                        } else if (AppData.current-section == 3) {
+                            AppData.select-section(0);
+                            inicio-tab.take-focus();
+                        } else {
+                            inicio-tab.take-focus();
+                        }
+                        return accept;
+                    }
+                    if (event.text == Key.Home) {
+                        AppData.select-section(0);
+                        inicio-tab.take-focus();
+                        return accept;
+                    }
+                    if (event.text == Key.End) {
+                        AppData.select-section(4);
+                        opciones-tab.take-focus();
+                        return accept;
+                    }
+                    reject
+                }
+
+            HorizontalLayout {
+                x: 0;
+                y: 0;
+                width: 100%;
+                height: 100%;
+                padding-left: 28px;
+                padding-right: 24px;
+                spacing: 2px;
+
+                inicio-tab := NavTab {
+                    label: "INICIO";
+                    active: AppData.current-section == 0;
+                    clicked => {
+                        AppData.select-section(0);
+                    }
+                }
+                carpetas-tab := NavTab {
+                    label: "CARPETAS";
+                    active: AppData.current-section == 3;
+                    clicked => {
+                        AppData.select-section(3);
+                    }
+                }
+                reproductores-tab := NavTab {
+                    label: "REPRODUCTORES";
+                    active: AppData.current-section == 1;
+                    clicked => {
+                        AppData.select-section(1);
+                    }
+                }
+                actividad-tab := NavTab {
+                    label: "ACTIVIDAD";
+                    active: AppData.current-section == 2;
+                    clicked => {
+                        AppData.select-section(2);
+                    }
+                }
+                opciones-tab := NavTab {
+                    label: "OPCIONES";
+                    active: AppData.current-section == 4;
+                    clicked => {
+                        AppData.select-section(4);
+                    }
+                }
+                Rectangle {
+                    horizontal-stretch: 1;
+                }
+                CommandTrigger {
+                    clicked => {
+                        AppData.open-palette();
+                    }
+                }
+            }
+            }
+
+            Rectangle {
+                y: parent.height - 1px;
+                width: 100%;
+                height: 1px;
+                background: Theme.line;
+            }
+        }
+
+        if AppData.current-section == 0 : VerticalLayout {
+            vertical-stretch: 1;
+            spacing: 0px;
+
+        // ── Banda naranja de emisión ────────────────────────────────────────
+        Rectangle {
+            height: 144px;
+            background: Theme.signal;
+
+            HorizontalLayout {
+                x: 0;
+                y: 0;
+                width: 100%;
+                height: 100%;
+                padding-left: 28px;
+                padding-right: 28px;
+                padding-top: 14px;
+                padding-bottom: 14px;
+                spacing: 24px;
+
+                VerticalLayout {
+                    horizontal-stretch: 1;
+                    spacing: 4px;
+                    alignment: center;
+
+                    Text {
+                        text: "BIBLIOTECA NATIVA · SERVIDOR DLNA";
+                        color: Theme.signal-ink;
+                        font-family: "Chivo Mono";
+                        font-size: 11px;
+                        font-weight: 600;
+                        letter-spacing: 0.08rem;
+                    }
+                    Text {
+                        text: AppData.hero-title;
+                        color: Theme.signal-ink;
+                        font-family: "Chivo";
+                        font-size: 46px;
+                        font-weight: 800;
+                        letter-spacing: -0.025rem;
+                        overflow: elide;
+                    }
+                    Text {
+                        text: AppData.hero-detail;
+                        color: Theme.signal-ink;
+                        font-family: "Chivo";
+                        font-size: 13px;
+                        wrap: word-wrap;
+                    }
+                }
+
+                VerticalLayout {
+                    width: 210px;
+                    spacing: 7px;
+                    alignment: center;
+
+                    ActionButton {
+                        width: 210px;
+                        height: 40px;
+                        label: AppData.server-active ? "DETENER SERVIDOR" : "INICIAR SERVIDOR";
+                        enabled: AppData.server-active || AppData.server-can-start;
+                        primary: true;
+                        clicked => {
+                            AppData.toggle-server();
+                        }
+                    }
+                    ActionButton {
+                        width: 210px;
+                        height: 32px;
+                        label: AppData.scanning ? "LEYENDO…" : "REESCANEAR";
+                        enabled: !AppData.scanning;
+                        primary: false;
+                        signal-ghost: true;
+                        clicked => {
+                            AppData.rescan();
+                        }
+                    }
+                    Text {
+                        text: AppData.action-hint;
+                        color: Theme.signal-ink;
+                        font-family: "Chivo Mono";
+                        font-size: 11px;
+                        font-weight: 500;
+                        letter-spacing: 0.02rem;
+                        horizontal-alignment: center;
+                        overflow: elide;
+                    }
+                }
+            }
+        }
+
+        // ── Bahía de instrumentos ───────────────────────────────────────────
+        Rectangle {
+            height: 82px;
+            background: Theme.bay;
+
+            HorizontalLayout {
+                x: 0;
+                y: 0;
+                width: 100%;
+                height: 100%;
+                padding-left: 28px;
+                padding-right: 24px;
+                padding-top: 10px;
+                padding-bottom: 10px;
+                spacing: 0px;
+
+                VerticalLayout {
+                    width: 236px;
+                    spacing: 3px;
+                    alignment: center;
+
+                    Text {
+                        text: "LECTURAS DE LA BIBLIOTECA";
+                        color: Theme.bay-muted;
+                        font-family: "Chivo Mono";
+                        font-size: 11px;
+                        font-weight: 600;
+                        letter-spacing: 0.08rem;
+                    }
+                    Text {
+                        text: AppData.bay-note;
+                        color: Theme.bay-ink;
+                        opacity: 0.92;
+                        font-family: "Chivo";
+                        font-size: 12px;
+                        wrap: word-wrap;
+                    }
+                }
+
+                Rectangle {
+                    width: 1px;
+                    height: 100%;
+                    background: Theme.bay-line;
+                }
+                BayReadout {
+                    horizontal-stretch: 1;
+                    label: "CARPETAS";
+                    value: AppData.shared-folders;
+                }
+                Rectangle {
+                    width: 1px;
+                    height: 100%;
+                    background: Theme.bay-line;
+                }
+                BayReadout {
+                    horizontal-stretch: 1;
+                    label: "VIDEOS";
+                    value: AppData.videos;
+                }
+                Rectangle {
+                    width: 1px;
+                    height: 100%;
+                    background: Theme.bay-line;
+                }
+                BayReadout {
+                    horizontal-stretch: 1;
+                    label: "AUDIOS";
+                    value: AppData.audio;
+                }
+                Rectangle {
+                    width: 1px;
+                    height: 100%;
+                    background: Theme.bay-line;
+                }
+                BayReadout {
+                    horizontal-stretch: 1;
+                    label: "IMÁGENES";
+                    value: AppData.images;
+                }
+            }
+        }
+
+        // ── Biblioteca y marcha de la migración ─────────────────────────────
+        HorizontalLayout {
+            vertical-stretch: 1;
+            padding-left: 28px;
+            padding-right: 28px;
+            padding-top: 10px;
+            padding-bottom: 8px;
+            spacing: 16px;
+
+            Rectangle {
+                horizontal-stretch: 1;
+                background: Theme.surface;
+                border-radius: 8px;
+                border-width: 1px;
+                border-color: Theme.line;
+                clip: true;
+
+                VerticalLayout {
+                    x: 0;
+                    y: 0;
+                    width: 100%;
+                    height: 100%;
+                    padding-left: 16px;
+                    padding-right: 16px;
+                    padding-top: 14px;
+                    padding-bottom: 12px;
+                    spacing: 8px;
+
+                    HorizontalLayout {
+                        height: 16px;
+                        spacing: 8px;
+                        cross-axis-alignment: center;
+
+                        Text {
+                            text: "CARPETAS DE LA BIBLIOTECA";
+                            color: Theme.faint;
+                            font-family: "Chivo Mono";
+                            font-size: 11px;
+                            font-weight: 600;
+                            letter-spacing: 0.08rem;
+                            vertical-alignment: center;
+                        }
+                        Rectangle {
+                            horizontal-stretch: 1;
+                        }
+                        Text {
+                            text: "\{AppData.shared-folders} COMPARTIDAS";
+                            color: Theme.muted;
+                            font-family: "Chivo Mono";
+                            font-size: 11px;
+                            font-weight: 600;
+                            letter-spacing: 0.06rem;
+                            vertical-alignment: center;
+                        }
+                    }
+
+                    if AppData.folder-rows.length == 0 : EmptyLibrary {
+                        vertical-stretch: 1;
+                    }
+
+                    if AppData.folder-rows.length > 0 : VerticalLayout {
+                        spacing: 0px;
+                        for item in AppData.folder-rows : FolderRowView {
+                            entry: item;
+                        }
+                    }
+
+                    Rectangle {
+                        vertical-stretch: 1;
+                    }
+
+                    Text {
+                        text: AppData.library-note;
+                        color: Theme.faint;
+                        font-family: "Chivo Mono";
+                        font-size: 11px;
+                        wrap: word-wrap;
+                    }
+                }
+            }
+
+            Rectangle {
+                width: 384px;
+                background: Theme.surface;
+                border-radius: 8px;
+                border-width: 1px;
+                border-color: Theme.line;
+
+                VerticalLayout {
+                    x: 0;
+                    y: 0;
+                    width: 100%;
+                    height: 100%;
+                    padding-left: 16px;
+                    padding-right: 16px;
+                    padding-top: 14px;
+                    padding-bottom: 12px;
+                    spacing: 2px;
+
+                    Text {
+                        text: "MARCHA DE LA MIGRACIÓN";
+                        color: Theme.faint;
+                        font-family: "Chivo Mono";
+                        font-size: 11px;
+                        font-weight: 600;
+                        letter-spacing: 0.08rem;
+                    }
+                    Text {
+                        text: "Fase 5 · release 0.1.0 publicada";
+                        color: Theme.ink;
+                        font-family: "Chivo";
+                        font-size: 14px;
+                        font-weight: 600;
+                    }
+                    Rectangle {
+                        height: 6px;
+                    }
+
+                    StepRow {
+                        number: 1;
+                        title: "Marca Emisora";
+                        detail: "Símbolo, icono y tipografía Chivo";
+                        done: true;
+                    }
+                    StepRow {
+                        number: 2;
+                        title: "Núcleo y shell nativo";
+                        detail: "Escaneo real, ajustes e IDs · núcleo probado";
+                        done: true;
+                    }
+                    StepRow {
+                        number: 3;
+                        title: "Servidor DLNA/UPnP";
+                        detail: "SSDP, medios, miniaturas, metadatos y actividad";
+                        wrap-detail: true;
+                        current: true;
+                    }
+                    StepRow {
+                        number: 4;
+                        title: "Interfaz nativa";
+                        detail: "Cinco secciones y ajustes persistentes";
+                        current: true;
+                    }
+                    StepRow {
+                        number: 5;
+                        title: "Tareas de Windows";
+                        detail: "Quedan PC limpio y firma";
+                    }
+
+                    Rectangle {
+                        vertical-stretch: 1;
+                    }
+                    Text {
+                        text: "WinForms sigue operativa hasta la paridad.";
+                        color: Theme.faint;
+                        font-family: "Chivo Mono";
+                        font-size: 11px;
+                        wrap: word-wrap;
+                    }
+                }
+            }
+        }
+        }
+
+        if AppData.current-section == 1 : ReproductoresPage {
+            vertical-stretch: 1;
+        }
+        if AppData.current-section == 2 : ActividadPage {
+            vertical-stretch: 1;
+        }
+        if AppData.current-section == 3 : CarpetasPage {
+            vertical-stretch: 1;
+        }
+        if AppData.current-section == 4 : OpcionesPage {
+            vertical-stretch: 1;
+        }
+
+// ── Pie ─────────────────────────────────────────────────────────────
+        Rectangle {
+            height: 32px;
+            background: Theme.surface;
+
+            Rectangle {
+                y: 0;
+                width: 100%;
+                height: 1px;
+                background: Theme.line;
+            }
+
+            HorizontalLayout {
+                x: 0;
+                y: 0;
+                width: 100%;
+                height: 100%;
+                padding-left: 28px;
+                padding-right: 28px;
+                spacing: 16px;
+                cross-axis-alignment: center;
+
+                Text {
+                    text: AppData.data-note;
+                    color: Theme.faint;
+                    font-family: "Chivo Mono";
+                    font-size: 11px;
+                    overflow: elide;
+                    horizontal-stretch: 1;
+                    vertical-alignment: center;
+                }
+                Text {
+                    text: "DLNA/UPnP · UUID Y PUERTO 8210 SE CONSERVAN";
+                    color: Theme.faint;
+                    font-family: "Chivo Mono";
+                    font-size: 11px;
+                    font-weight: 500;
+                    letter-spacing: 0.04rem;
+                    vertical-alignment: center;
+                }
+            }
+        }
+    }
+    if AppData.palette-open : CommandPaletteOverlay {
+        x: 0;
+        y: 0;
+        width: 100%;
+        height: 100%;
+    }
+    }
+}

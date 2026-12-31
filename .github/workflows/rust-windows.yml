@@ -1,0 +1,90 @@
+name: Build VibeDLNA nativo (Rust)
+
+# Compila, prueba y empaqueta la app nativa en Windows x64 con Rust GNU y
+# WinLibs, y sube los artefactos del workflow. La release v0.1.0 se publica
+# desde los artefactos ya verificados; este workflow no crea la release.
+# Los tags v0.* son de la app nativa; WinForms usa v1.* y superiores.
+# Licencia del proyecto: GPL-3.0-only (LICENSE en la raiz).
+
+on:
+  push:
+    branches: [main]
+    tags: ['v0.*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-rust:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      WINLIBS_VERSION: 16.2.0posix-23.1.3-14.0.0-ucrt-r3
+      WINLIBS_URL: https://github.com/brechtsanders/winlibs_mingw/releases/download/16.2.0posix-23.1.3-14.0.0-ucrt-r3/winlibs-x86_64-posix-seh-gcc-16.2.0-llvm-23.1.3-mingw-w64ucrt-14.0.0-r3.zip
+      WINLIBS_SHA256: 1f04e482797dc5f71fe2875cf2b743bfb9f5fd1de0955fdd3118438c0432ba5f
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Rust GNU
+        shell: pwsh
+        run: |
+          rustup toolchain install stable-x86_64-pc-windows-gnu --profile minimal --no-self-update
+          rustup override set stable-x86_64-pc-windows-gnu
+          cargo --version
+          rustc --version
+
+      - name: Cache WinLibs
+        id: winlibs-cache
+        uses: actions/cache@v4
+        with:
+          path: C:\WinLibs
+          key: winlibs-${{ env.WINLIBS_VERSION }}
+
+      - name: Download WinLibs
+        if: steps.winlibs-cache.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $ProgressPreference = 'SilentlyContinue'
+          $zip = Join-Path $env:RUNNER_TEMP 'winlibs.zip'
+          Invoke-WebRequest -Uri $env:WINLIBS_URL -OutFile $zip
+          $hash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($hash -ne $env:WINLIBS_SHA256) {
+            throw "SHA-256 de WinLibs inesperado: $hash"
+          }
+          New-Item -ItemType Directory -Force -Path 'C:\WinLibs' | Out-Null
+          Expand-Archive -LiteralPath $zip -DestinationPath 'C:\WinLibs' -Force
+          Remove-Item -LiteralPath $zip -Force
+
+      - name: Configure MinGW
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dlltool = Get-ChildItem -LiteralPath 'C:\WinLibs' -Recurse -Filter 'dlltool.exe' -ErrorAction SilentlyContinue |
+            Select-Object -First 1
+          if (-not $dlltool) {
+            throw 'No se encontro dlltool.exe en C:\WinLibs.'
+          }
+          "VIBEDLNA_MINGW_BIN=$($dlltool.DirectoryName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          Write-Host "MinGW bin: $($dlltool.DirectoryName)"
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: choco install innosetup --yes --no-progress
+
+      - name: Test and package
+        shell: pwsh
+        working-directory: rust
+        run: .\scripts\package-release.ps1
+
+      - name: Upload native artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: VibeDLNA-rs-windows
+          path: artifacts/rust-release/*
+          if-no-files-found: error

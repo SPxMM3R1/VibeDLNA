@@ -1,0 +1,364 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/chivo";
+@import "@fontsource/chivo-mono/400.css";
+@import "@fontsource/chivo-mono/500.css";
+@import "@fontsource/chivo-mono/600.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Chivo Variable", "Segoe UI Variable Text", "Segoe UI", sans-serif;
+  --font-heading: "Chivo Variable", "Segoe UI Variable Display", "Segoe UI", sans-serif;
+  --font-mono: "Chivo Mono", "Cascadia Mono", Consolas, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-text: var(--brand-text);
+  --color-brand-soft: var(--brand-soft);
+  --color-link: var(--link);
+  --color-link-soft: var(--link-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-well: var(--well);
+  --color-well-2: var(--well-2);
+  --color-well-foreground: var(--well-foreground);
+  --color-well-muted: var(--well-muted);
+  --color-well-line: var(--well-line);
+  --color-well-brand: var(--well-brand);
+  --color-well-link: var(--well-link);
+  --color-well-warning: var(--well-warning);
+
+  --radius-sm: 0.1875rem;
+  --radius-md: 0.3125rem;
+  --radius-lg: 0.4375rem;
+  --radius-xl: 0.625rem;
+  --radius-2xl: 0.75rem;
+  --radius-3xl: 0.875rem;
+}
+
+:root {
+  color-scheme: light;
+  --background: #e4e6df;
+  --foreground: #121512;
+  --card: #f2f3ed;
+  --card-foreground: #121512;
+  --popover: #fafaf6;
+  --popover-foreground: #121512;
+  --primary: #bd3b17;
+  --primary-foreground: #fff8f2;
+  --secondary: #e2e4dd;
+  --secondary-foreground: #121512;
+  --muted: #dcdfd7;
+  --muted-foreground: #545b53;
+  --accent: #d9dcd4;
+  --accent-foreground: #121512;
+  --destructive: #b42318;
+  --destructive-foreground: #fff8f5;
+  --border: #c4c8be;
+  --input: #767e75;
+  --ring: #d8441a;
+
+  --brand: #f05a2f;
+  --brand-foreground: #17130f;
+  --brand-text: #a83813;
+  --brand-soft: rgba(240, 90, 47, 0.13);
+  --link: #126a45;
+  --link-soft: rgba(18, 106, 69, 0.11);
+  --warning: #7e5408;
+  --warning-soft: rgba(126, 84, 8, 0.12);
+
+  --well: #090b0a;
+  --well-2: #111412;
+  --well-foreground: #ecefe8;
+  --well-muted: #9aa49b;
+  --well-line: #2a302b;
+  --well-brand: #ff5c35;
+  --well-link: #86e0a8;
+  --well-warning: #f2c05a;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0d0f0e;
+  --foreground: #edeee7;
+  --card: #151816;
+  --card-foreground: #edeee7;
+  --popover: #1b1f1c;
+  --popover-foreground: #edeee7;
+  --primary: #ff5c35;
+  --primary-foreground: #180c07;
+  --secondary: #20241f;
+  --secondary-foreground: #edeee7;
+  --muted: #1e221e;
+  --muted-foreground: #a6aca3;
+  --accent: #242923;
+  --accent-foreground: #f0f1ea;
+  --destructive: #ff6b5e;
+  --destructive-foreground: #1a0907;
+  --border: #2b312c;
+  --input: #6e7870;
+  --ring: #ff7a57;
+
+  --brand: #ff5c35;
+  --brand-foreground: #180c07;
+  --brand-text: #ff8a6b;
+  --brand-soft: rgba(255, 92, 53, 0.14);
+  --link: #86e0a8;
+  --link-soft: rgba(134, 224, 168, 0.12);
+  --warning: #f2b84b;
+  --warning-soft: rgba(242, 184, 75, 0.13);
+
+  --well: #080a09;
+  --well-2: #101311;
+  --well-foreground: #ecefe8;
+  --well-muted: #9aa49b;
+  --well-line: #2b322c;
+  --well-brand: #ff5c35;
+  --well-link: #86e0a8;
+  --well-warning: #f2c05a;
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    background: var(--background);
+    color: var(--foreground);
+    font-feature-settings: "kern" 1;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  input:focus-visible,
+  textarea:focus-visible {
+    outline-offset: 1px;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--brand) 34%, transparent);
+    color: var(--foreground);
+  }
+
+  input,
+  textarea {
+    caret-color: var(--brand-text);
+  }
+
+  ::placeholder {
+    color: var(--muted-foreground);
+    opacity: 1;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background: var(--border);
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--muted-foreground);
+    background-clip: content-box;
+  }
+}
+
+@layer utilities {
+  .micro {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .focus-ink:focus-visible {
+    outline-color: var(--brand-foreground);
+  }
+
+  .focus-paper:focus-visible {
+    outline-color: var(--well-foreground);
+  }
+
+}
+
+@keyframes signal-run-x {
+  from {
+    left: -18%;
+  }
+  to {
+    left: 100%;
+  }
+}
+
+@keyframes signal-run-y {
+  from {
+    top: -18%;
+  }
+  to {
+    top: 100%;
+  }
+}
+
+@keyframes tally-breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.signal-runner-x {
+  animation: signal-run-x 2.5s linear infinite;
+}
+
+.signal-runner-y {
+  animation: signal-run-y 2.5s linear infinite;
+}
+
+.tally-live {
+  animation: tally-breathe 2.6s ease-in-out infinite;
+}
+
+/* Sonner: avisos con el mismo chasis que el resto de la consola */
+[data-sonner-toaster] {
+  --width: 360px;
+  font-family: var(--font-sans);
+}
+
+[data-sonner-toaster] [data-sonner-toast] {
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  font-family: var(--font-sans);
+  box-shadow: 0 18px 42px rgb(0 0 0 / 0.32);
+  padding: 12px 14px;
+}
+
+[data-sonner-toaster] [data-sonner-toast] [data-title] {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+[data-sonner-toaster] [data-sonner-toast] [data-description] {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-button] {
+  border-radius: 4px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  height: 28px;
+  padding-inline: 10px;
+}
+
+[data-sonner-toaster] [data-sonner-toast] [data-close-button] {
+  border-radius: 4px;
+  border-color: var(--border);
+  background: var(--popover);
+  color: var(--muted-foreground);
+}
+
+/* cmdk: el foco visible lo lleva el marco del buscador */
+[cmdk-input] {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

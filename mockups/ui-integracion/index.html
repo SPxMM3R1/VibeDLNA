@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VibeDLNA · Mockup de UI</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-home" viewBox="0 0 16 16"><path d="M2 7.2 8 2l6 5.2V14H2Z"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 16 16"><path d="M1.5 4.5h4L7 6h7.5v7.5h-13Z"/></symbol>
+      <symbol id="i-tv" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="9" rx=".5"/><path d="M5 14h6"/></symbol>
+      <symbol id="i-activity" viewBox="0 0 16 16"><path d="M1 8h3l2-5 4 10 2-5h3"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"/></symbol>
+      <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.2"/><path d="m10.2 10.2 3.4 3.4"/></symbol>
+      <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.9 6.3a8 8 0 1 0 10.2 0"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.6"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3.1 3.1l1.2 1.2M11.7 11.7l1.2 1.2M3.1 12.9l1.2-1.2M11.7 4.3l1.2-1.2"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 16 16"><path d="M13.2 9.4A5.6 5.6 0 0 1 6.6 2.8a5.6 5.6 0 1 0 6.6 6.6Z"/></symbol>
+      <symbol id="i-min" viewBox="0 0 16 16"><path d="M3 8h10"/></symbol>
+      <symbol id="i-max" viewBox="0 0 16 16"><rect x="3.5" y="3.5" width="9" height="9"/></symbol>
+      <symbol id="i-close" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></symbol>
+      <symbol id="i-film" viewBox="0 0 16 16"><rect x="1.5" y="3" width="13" height="10"/><path d="M5 3v10M11 3v10"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="site" id="top">
+    <header class="masthead">
+      <img class="logo" src="assets/logo.png" alt="">
+      <span class="name">VibeDLNA</span>
+      <span class="tag">Mockup interactivo</span>
+      <a class="ref" href="https://www.youtube.com/watch?v=zsCGS-Yzjnw" target="_blank" rel="noreferrer">Referencia · Griffin Wooldridge, «UI Libraries for Claude Code (Ban the AI Look)» ↗</a>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>La interfaz que integra las tres capas del video.</h1>
+        <p class="lede">Fundamentos de foco y teclado, especialistas para las interacciones clave y la misma identidad sobria de VibeDLNA. Todo en WinForms, sin librerías web añadidas.</p>
+        <div class="demo-controls" aria-label="Controles de la demostración">
+          <button class="cta primary" id="openPaletteBtn" type="button">Abrir comandos <kbd>Ctrl K</kbd></button>
+          <button class="cta" id="toggleThemeBtn" type="button">Cambiar tema</button>
+          <button class="cta" id="showToastBtn" type="button">Mostrar aviso</button>
+        </div>
+        <p class="hint">Prueba también dentro de la ventana: <kbd>Ctrl K</kbd> abre la paleta; escribe <strong>«car»</strong>, <strong>«servidor»</strong> o <strong>«tema»</strong>; muévete con <kbd>↑</kbd> <kbd>↓</kbd> y ejecuta con <kbd>Enter</kbd>. <kbd>Esc</kbd> cierra. Los datos son de ejemplo.</p>
+      </div>
+
+      <ol class="layer-index" aria-label="Las tres capas integradas">
+        <li>
+          <span class="idx">01</span>
+          <div>
+            <strong>Fundamentos</strong>
+            <p>Foco visible, teclado y estados reales en botones, interruptores, filtros, navegación y campos.</p>
+          </div>
+        </li>
+        <li>
+          <span class="idx">02</span>
+          <div>
+            <strong>Especialistas</strong>
+            <p>Paleta de comandos, avisos que respetan tu lectura y cifras que se interpolan.</p>
+          </div>
+        </li>
+        <li>
+          <span class="idx">03</span>
+          <div>
+            <strong>Identidad</strong>
+            <p>La paleta tinta y magenta, sin gradientes ni efectos; un solo protagonista por pantalla.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="stage-section" aria-label="Mockup interactivo de VibeDLNA">
+      <div class="stage-label">
+        <span>Ventana de la app · 1180 × 720</span>
+        <span>Recreación interactiva · capturas reales más abajo</span>
+      </div>
+
+      <div class="stage-wrap" id="stageWrap">
+        <div class="stage" id="stage">
+          <div class="app-window" id="app" data-theme="dark" data-running="true" aria-label="Mockup de VibeDLNA">
+            <header class="titlebar">
+              <div class="brand">
+                <img id="appLogo" src="assets/logo.png" alt="">
+                <span class="brand-name">VibeDLNA</span>
+                <span class="version">1.1.1</span>
+              </div>
+              <button class="trigger" id="triggerBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Buscar o ejecutar. Atajo Ctrl K">
+                <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+                <span>Buscar o ejecutar</span>
+                <span class="shortcut">Ctrl K</span>
+              </button>
+              <div class="title-right">
+                <button class="theme-btn" id="titleThemeBtn" type="button" aria-label="Cambiar a tema claro">
+                  <svg class="ico" aria-hidden="true"><use id="themeIconUse" href="#i-sun"/></svg>
+                  <span id="themeLabel">Claro</span>
+                </button>
+                <span class="win-btn" aria-hidden="true"><svg class="ico"><use href="#i-min"/></svg></span>
+                <span class="win-btn" aria-hidden="true"><svg class="ico"><use href="#i-max"/></svg></span>
+                <span class="win-btn close" aria-hidden="true"><svg class="ico"><use href="#i-close"/></svg></span>
+              </div>
+            </header>
+
+            <div class="app-body">
+              <nav class="rail" id="rail" aria-label="Secciones">
+                <button class="nav-item is-active" type="button" data-page="inicio" aria-current="page">
+                  <svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span>Inicio</span>
+                </button>
+                <button class="nav-item" type="button" data-page="carpetas">
+                  <svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg><span>Carpetas</span><span class="count">1</span>
+                </button>
+                <button class="nav-item" type="button" data-page="reproductores">
+                  <svg class="ico" aria-hidden="true"><use href="#i-tv"/></svg><span>Reproductores</span><span class="count">1</span>
+                </button>
+                <button class="nav-item" type="button" data-page="actividad">
+                  <svg class="ico" aria-hidden="true"><use href="#i-activity"/></svg><span>Actividad</span>
+                </button>
+                <button class="nav-item" type="button" data-page="opciones">
+                  <svg class="ico" aria-hidden="true"><use href="#i-gear"/></svg><span>Opciones</span>
+                </button>
+                <p class="rail-foot">Todo se queda en tu red local.</p>
+              </nav>
+
+              <main class="content" id="content">
+                <!-- Inicio -->
+                <section class="page is-active" data-page="inicio" aria-label="Inicio">
+                  <header class="page-head">
+                    <h1>Inicio</h1>
+                    <p>Lo que tu PC está compartiendo y quién lo está viendo.</p>
+                  </header>
+
+                  <div class="hero-card">
+                    <button class="power on" id="powerBtn" type="button" aria-label="Detener servidor" aria-pressed="true">
+                      <span class="halo"></span>
+                      <span class="power-body"><svg class="ico power-ico" aria-hidden="true"><use href="#i-power"/></svg></span>
+                    </button>
+                    <div class="hero-copy">
+                      <h2 id="heroTitle">Compartiendo en la red</h2>
+                      <p id="heroSub">Las TVs de la casa ven «VibeDLNA - Sala» como servidor DLNA.</p>
+                      <div class="hero-meta">
+                        <span class="status"><i class="dot"></i><span id="heroStatus">Anunciando cada 60 s</span></span>
+                        <code class="address">http://192.168.1.20:8210/description.xml</code>
+                        <button class="link-btn" id="copyAddressBtn" type="button">Copiar</button>
+                      </div>
+                    </div>
+                    <button class="app-btn rescan" id="rescanBtn" type="button">Reescanear</button>
+                  </div>
+
+                  <div class="stats" id="stats" aria-label="Resumen de la biblioteca">
+                    <div class="stat"><strong data-target="3">3</strong><span>videos</span></div>
+                    <div class="stat"><strong data-target="2">2</strong><span>canciones</span></div>
+                    <div class="stat"><strong data-target="3">3</strong><span>imágenes</span></div>
+                    <div class="stat">
+                      <strong data-target="6">6</strong>
+                      <span id="thumbsCaption">de 8 miniaturas listas</span>
+                      <div class="meter" id="thumbMeter"><i></i></div>
+                    </div>
+                  </div>
+
+                  <div class="section-heading"><h3>Viendo ahora</h3></div>
+                  <div class="empty-card" id="watchingEmpty">Nadie está viendo nada ahora.</div>
+
+                  <div class="section-heading">
+                    <h3>Últimos movimientos</h3>
+                    <button class="link-btn" type="button" data-goto="actividad">Ver todo</button>
+                  </div>
+                  <div class="log-card" id="homeLog">
+                    <div class="log-row"><span class="time">13:44:20</span><span class="kind play">Reproduce</span><span class="msg">Hisense 65A6 reproduce Dune: Parte dos (2160p HEVC)</span></div>
+                    <div class="log-row"><span class="time">13:44:12</span><span class="kind nav">Navega</span><span class="msg">Hisense 65A6 abrió D:\Multimedia\Películas (8 de 642)</span></div>
+                  </div>
+                </section>
+
+                <!-- Carpetas -->
+                <section class="page" data-page="carpetas" aria-label="Carpetas" hidden>
+                  <header class="page-head">
+                    <h1>Carpetas</h1>
+                    <p>Cada carpeta aparece como una entrada en la TV. Quitar una no cambia las demás ni su avance.</p>
+                  </header>
+
+                  <div class="section-heading">
+                    <h3>Compartidas</h3>
+                    <button class="app-btn primary" type="button" data-toast="Carpeta agregada">Agregar carpeta</button>
+                  </div>
+                  <div class="list-card">
+                    <div class="folder-row">
+                      <span class="row-icon"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg></span>
+                      <div class="row-main">
+                        <div class="row-title">D:\Multimedia</div>
+                        <div class="row-meta">3 videos · 2 canciones · 3 imágenes · 256 KB</div>
+                      </div>
+                      <span class="chip ok">Lista</span>
+                      <button class="app-btn ghost-danger" type="button" data-toast="Carpeta quitada">Quitar</button>
+                    </div>
+                  </div>
+
+                  <div class="section-heading"><h3>Qué se comparte</h3></div>
+                  <div class="stack">
+                    <div class="setting-row">
+                      <div class="setting-copy">
+                        <div class="setting-title">Video</div>
+                        <div class="setting-note">mkv, mp4, m4v, avi, ts, webm · sin convertir: la TV debe poder reproducirlos</div>
+                      </div>
+                      <button class="switch" type="button" role="switch" aria-checked="true" data-media="video" aria-label="Compartir video"></button>
+                    </div>
+                    <div class="setting-row">
+                      <div class="setting-copy">
+                        <div class="setting-title">Música</div>
+                        <div class="setting-note">mp3, flac, m4a, ogg, wav</div>
+                      </div>
+                      <button class="switch" type="button" role="switch" aria-checked="true" data-media="audio" aria-label="Compartir música"></button>
+                    </div>
+                    <div class="setting-row">
+                      <div class="setting-copy">
+                        <div class="setting-title">Imágenes</div>
+                        <div class="setting-note">jpg, png, webp</div>
+                      </div>
+                      <button class="switch" type="button" role="switch" aria-checked="true" data-media="image" aria-label="Compartir imágenes"></button>
+                    </div>
+                    <div class="setting-row">
+                      <div class="setting-copy">
+                        <div class="setting-title">Detectar cambios solo</div>
+                        <div class="setting-note">Un archivo nuevo aparece en la TV sin reescanear</div>
+                      </div>
+                      <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Detectar cambios automáticamente"></button>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- Reproductores -->
+                <section class="page" data-page="reproductores" aria-label="Reproductores" hidden>
+                  <header class="page-head">
+                    <h1>Reproductores</h1>
+                    <p>Equipos que pidieron algo a este servidor. Se reconocen por su identidad, no por el nombre.</p>
+                  </header>
+
+                  <div class="section-heading"><h3>Vistos en la red</h3></div>
+                  <div class="list-card">
+                    <div class="record-row">
+                      <span class="row-icon"><svg class="ico" aria-hidden="true"><use href="#i-tv"/></svg></span>
+                      <div class="row-main">
+                        <div class="row-title">Hisense 65A6</div>
+                        <div class="row-meta">TV · VibeDLNA Player · 192.168.1.42</div>
+                      </div>
+                      <div class="record-aside"><span class="chip neutral">hace 4 min</span></div>
+                    </div>
+                  </div>
+
+                  <div class="section-heading"><h3>Seguir viendo</h3><span class="section-note">lo guarda cada reproductor</span></div>
+                  <div class="list-card">
+                    <div class="record-row has-progress">
+                      <span class="row-icon"><svg class="ico" aria-hidden="true"><use href="#i-film"/></svg></span>
+                      <div class="row-main">
+                        <div class="row-title">Dune: Parte dos</div>
+                        <div class="row-meta">D:\Multimedia\Películas · en Hisense 65A6</div>
+                        <div class="progress" aria-hidden="true"><i style="width:42%"></i></div>
+                      </div>
+                      <div class="record-aside"><span class="chip neutral">42 %</span></div>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- Actividad -->
+                <section class="page" data-page="actividad" aria-label="Actividad" hidden>
+                  <header class="page-head">
+                    <h1>Actividad</h1>
+                    <p>Registro de esta sesión. El completo queda en %APPDATA%\VibeDLNA\VibeDLNA.log.</p>
+                  </header>
+
+                  <div class="filter-bar" role="group" aria-label="Filtros de actividad">
+                    <button class="pill" type="button" data-filter="all" aria-pressed="true">Todo</button>
+                    <button class="pill" type="button" data-filter="play" aria-pressed="false">Reproducción</button>
+                    <button class="pill" type="button" data-filter="nav" aria-pressed="false">Navegación</button>
+                    <button class="pill" type="button" data-filter="sys" aria-pressed="false">Servidor</button>
+                    <button class="pill" type="button" data-filter="err" aria-pressed="false">Errores</button>
+                    <input class="field" id="activitySearch" type="search" placeholder="Buscar en el registro" aria-label="Buscar en el registro" autocomplete="off">
+                  </div>
+
+                  <div class="log-card" id="activityLog">
+                    <div class="log-row" data-kind="play"><span class="time">13:44:20</span><span class="kind play">Reproducción</span><span class="msg">Hisense 65A6 reproduce Dune: Parte dos (2160p HEVC · E-AC3 5.1)</span></div>
+                    <div class="log-row" data-kind="nav"><span class="time">13:44:12</span><span class="kind nav">Navegación</span><span class="msg">Hisense 65A6 abrió D:\Multimedia\Películas (8 de 642)</span></div>
+                    <div class="log-row" data-kind="sys"><span class="time">13:42:10</span><span class="kind sys">Servidor</span><span class="msg">Anuncio DLNA enviado en la red local.</span></div>
+                    <div class="log-row" data-kind="sys"><span class="time">13:42:10</span><span class="kind sys">Servidor</span><span class="msg">Servidor iniciado en http://192.168.1.20:8210/description.xml</span></div>
+                    <div class="log-row" data-kind="sys"><span class="time">13:42:09</span><span class="kind sys">Servidor</span><span class="msg">Iniciando el servidor con 1 carpeta(s)…</span></div>
+                    <div class="log-row" data-kind="sys"><span class="time">13:42:08</span><span class="kind sys">Servidor</span><span class="msg">App lista.</span></div>
+                  </div>
+                  <div class="empty-card" id="activityEmpty" hidden>Nada coincide con el filtro.</div>
+                </section>
+
+                <!-- Opciones -->
+                <section class="page" data-page="opciones" aria-label="Opciones" hidden>
+                  <header class="page-head">
+                    <h1>Opciones</h1>
+                    <p>Se guardan solas al cambiarlas.</p>
+                  </header>
+
+                  <div class="section-heading"><h3>Servidor</h3></div>
+                  <div class="stack">
+                    <div class="setting-row">
+                      <div class="setting-copy">
+                        <div class="setting-title">Nombre en la TV</div>
+                        <div class="setting-note">Cambiarlo no hace perder el avance: la TV reconoce el servidor por su identidad</div>
+                      </div>
+                      <input class="field" id="deviceName" type="text" value="VibeDLNA - Sala" aria-label="Nombre en la TV" autocomplete="off">
+                    </div>
+                    <div class="setting-row">
+                      <div class="setting-copy">
+                        <div class="setting-title">Dirección</div>
+                        <div class="setting-note">Puerto fijo 8210 · red local</div>
+                      </div>
+                      <span class="code-inline">192.168.1.20:8210</span>
+                    </div>
+                    <div class="setting-row">
+                      <div class="setting-copy"><div class="setting-title">Compartir al abrir la app</div></div>
+                      <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Compartir al abrir la app"></button>
+                    </div>
+                  </div>
+
+                  <div class="section-heading"><h3>Windows</h3></div>
+                  <div class="stack">
+                    <div class="setting-row">
+                      <div class="setting-copy">
+                        <div class="setting-title">Abrir con Windows</div>
+                        <div class="setting-note">Abre minimizada en la bandeja</div>
+                      </div>
+                      <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Abrir con Windows"></button>
+                    </div>
+                    <div class="setting-row">
+                      <div class="setting-copy"><div class="setting-title">Cerrar la ventana la deja en la bandeja</div></div>
+                      <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Cerrar la ventana la deja en la bandeja"></button>
+                    </div>
+                    <div class="setting-row">
+                      <div class="setting-copy">
+                        <div class="setting-title">Evitar que el PC se suspenda mientras alguien ve algo</div>
+                        <div class="setting-note">Solo mientras hay alguien en «Viendo ahora»; el resto del tiempo manda tu plan de energía.</div>
+                      </div>
+                      <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Evitar que el PC se suspenda mientras alguien ve algo"></button>
+                    </div>
+                  </div>
+
+                  <div class="section-heading"><h3>Actualizaciones</h3></div>
+                  <div class="stack">
+                    <div class="setting-row">
+                      <div class="setting-copy">
+                        <div class="setting-title">VibeDLNA 1.1.1</div>
+                        <div class="setting-note" id="updateNote">Revisado hoy a las 13:42 · estás al día</div>
+                      </div>
+                      <button class="app-btn" id="checkUpdatesBtn" type="button">Buscar ahora</button>
+                    </div>
+                  </div>
+                </section>
+              </main>
+
+              <div class="palette" id="palette" hidden>
+                <div class="palette-panel" id="palettePanel" role="dialog" aria-modal="true" aria-label="Menú de comandos">
+                  <div class="search-row">
+                    <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+                    <input id="paletteInput" type="text" role="combobox" aria-expanded="true" aria-controls="paletteResults" aria-autocomplete="list" aria-label="Buscar comandos" placeholder="Buscar una sección o acción…" autocomplete="off" spellcheck="false">
+                  </div>
+                  <div class="palette-divider" aria-hidden="true"></div>
+                  <div class="palette-results" id="paletteResults" role="listbox" aria-label="Comandos"></div>
+                  <div class="palette-footer">
+                    <span>↑↓ navegar&nbsp;&nbsp;&nbsp; Enter ejecutar&nbsp;&nbsp;&nbsp; Esc cerrar</span>
+                    <span id="paletteCount">11 comandos</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="toast" id="toast" role="status" aria-live="polite" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="under-stage">
+        <span><strong>Tres piezas nuevas:</strong> paleta de comandos, avisos con pausa y cifras animadas.</span>
+        <span><strong>Foco y teclado:</strong> prueba Tab, flechas, Enter y Esc.</span>
+      </div>
+    </section>
+
+    <section class="layers" aria-labelledby="layers-title">
+      <div class="layers-head">
+        <h2 id="layers-title">Las tres capas, aplicadas</h2>
+        <p>El video propone dejar de construir cada componente desde cero. En un escritorio WinForms eso se traduce en una base propia y piezas especializadas, no en instalar React.</p>
+      </div>
+      <div class="layer-grid">
+        <article class="layer-card">
+          <span class="layer-num">01</span>
+          <h3>Fundamentos</h3>
+          <p>Lo que el video llama comportamiento: teclado, foco y accesibilidad. En VibeDLNA vive en controles propios reutilizables, no en cada pantalla.</p>
+          <ul>
+            <li>Foco visible en botones, interruptores, filtros, riel y campos.</li>
+            <li>Riel con flechas, Inicio/Fin y Enter/Espacio.</li>
+            <li>«Quitar» es un botón real, tabulable y anunciado como «Quitar: ruta».</li>
+            <li>Campos claros en ambos temas, sin el negro nativo de Windows.</li>
+          </ul>
+        </article>
+        <article class="layer-card">
+          <span class="layer-num">02</span>
+          <h3>Especialistas</h3>
+          <p>Piezas que merecen hacerse bien. El video nombra toasts, drawers, menús de comandos y números animados; aquí se cubren los que la app necesita.</p>
+          <ul>
+            <li>Paleta Ctrl+K: búsqueda sin acentos, ranking, flechas y Enter.</li>
+            <li>Avisos: 2,6 s, pausa con el puntero y clic para descartar.</li>
+            <li>Cifras que se interpolan en 360 ms y respetan reducir movimiento.</li>
+            <li>Sin drawer: la app no tiene ese caso y no se fuerza.</li>
+          </ul>
+        </article>
+        <article class="layer-card">
+          <span class="layer-num">03</span>
+          <h3>Identidad</h3>
+          <p>El video avisa del «look IA» de usar los mismos componentes por defecto. VibeDLNA conserva su paleta, tipografía y superficies planas.</p>
+          <ul>
+            <li>Tinta azulada y acento magenta; radios de 5 a 14 px.</li>
+            <li>Un protagonista: el botón de encendido en Inicio.</li>
+            <li>A nivel app, la paleta de comandos es el único gesto extra.</li>
+            <li>El resto, a trabajar: sin brillos ni animaciones decorativas.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="real-shots" aria-labelledby="shots-title">
+      <div class="shots-head">
+        <h2 id="shots-title">Capturas de la app real</h2>
+        <p>No es solo el mockup: estas son capturas de la ventana WinForms ejecutándose en el entorno aislado de desarrollo, con la paleta, el foco y los campos reales. La implementación añade 6 pruebas (118 en total).</p>
+      </div>
+      <div class="shots-grid">
+        <figure>
+          <img src="assets/app-inicio-oscuro.png" width="1180" height="720" alt="Captura real de Inicio activo en tema oscuro">
+          <figcaption><span class="cap-title"><span class="n">01</span>Inicio activo · tema oscuro</span><span class="cap-sub">El botón de encendido como protagonista; las cifras llegan interpoladas.</span></figcaption>
+        </figure>
+        <figure>
+          <img src="assets/app-paleta-oscuro.png" width="1180" height="720" alt="Captura real de la paleta de comandos completa en tema oscuro">
+          <figcaption><span class="cap-title"><span class="n">02</span>Paleta completa · tema oscuro</span><span class="cap-sub">Once comandos, buscador fijo arriba y pie con atajos.</span></figcaption>
+        </figure>
+        <figure>
+          <img src="assets/app-paleta-car-oscuro.png" width="1180" height="720" alt="Captura real de la paleta filtrada por car en tema oscuro">
+          <figcaption><span class="cap-title"><span class="n">03</span>Filtro «car» · tema oscuro</span><span class="cap-sub">Carpetas y Agregar carpeta; la tarjeta se acorta sin mover el buscador.</span></figcaption>
+        </figure>
+        <figure>
+          <img src="assets/app-paleta-servidor-claro.png" width="1180" height="720" alt="Captura real de la paleta filtrada por servidor en tema claro">
+          <figcaption><span class="cap-title"><span class="n">04</span>Filtro «servidor» · tema claro</span><span class="cap-sub">La misma paleta con los tokens claros; el foco se apoya en el subrayado magenta.</span></figcaption>
+        </figure>
+        <figure>
+          <img src="assets/app-carpetas-foco-claro.png" width="1180" height="720" alt="Captura real de Carpetas con el foco en el botón Quitar en tema claro">
+          <figcaption><span class="cap-title"><span class="n">05</span>Foco en «Quitar» · tema claro</span><span class="cap-sub">Un ActionButton real: se tabula, se activa con Enter y se anuncia con su fila.</span></figcaption>
+        </figure>
+        <figure>
+          <img src="assets/app-actividad-claro.png" width="1180" height="720" alt="Captura real de Actividad en tema claro, con campo de búsqueda legible">
+          <figcaption><span class="cap-title"><span class="n">06</span>Actividad · tema claro</span><span class="cap-sub">Buscador y filtros legibles; los campos nativos negros quedaron atrás.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <footer class="site-foot">
+      <p>Mockup interactivo basado en la implementación real en WinForms. La paleta abierta en la ventana de arriba y las capturas de la app son estados reales; los datos de ejemplo son sintéticos. Sin commit ni release.</p>
+      <p>Referencia: <a href="https://www.youtube.com/watch?v=zsCGS-Yzjnw" target="_blank" rel="noreferrer">Griffin Wooldridge — UI Libraries for Claude Code (Ban the AI Look)</a> (7 nov 2026). Implementación en <code>MainForm.cs</code>, <code>CommandPalette.cs</code>, <code>UiControls.cs</code>, <code>UiLayout.cs</code> y <code>VibeDLNA.Tests/InteraccionTests.cs</code>.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

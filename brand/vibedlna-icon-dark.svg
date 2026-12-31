@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512" fill="none" role="img" aria-label="VibeDLNA">
+  <title>VibeDLNA</title>
+  <rect width="64" height="64" rx="15" fill="#17130F"/>
+  <g transform="translate(6.92 7.11) scale(0.78)" color="#F05A2F">
+  <path d="M9 22 24 54 39 23" stroke="currentColor" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="9" cy="22" r="4.6" fill="currentColor"/>
+  <circle cx="39" cy="23" r="4.6" fill="currentColor"/>
+  <path d="M46.7 13.8A12 12 0 0 1 50.8 25.1" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M51.2 8.4A19 19 0 0 1 57.7 26.3" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/>
+  </g>
+</svg>

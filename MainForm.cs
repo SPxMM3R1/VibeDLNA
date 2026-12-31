@@ -57,6 +57,8 @@ internal sealed class MainForm : Form, IAppActions
     private readonly List<ActivityEntry> _log = new();
     private readonly NavRail _rail = new();
     private readonly Toast _toast = new();
+    private readonly CommandTrigger _commandTrigger = new();
+    private readonly CommandPalette _commandPalette = new();
 
     private AppSettings _settings = new();
     private bool _startHidden;
@@ -87,6 +89,7 @@ internal sealed class MainForm : Form, IAppActions
     private Rectangle _closeRect;
     private TitleButton? _hoverButton;
     private TitleButton? _pressedButton;
+    private Control? _paletteReturnFocus;
 
     public MainForm(bool requestedStartMinimized)
     {
@@ -112,7 +115,7 @@ internal sealed class MainForm : Form, IAppActions
         Font = Ui.Sans(13);
         SetStyle(ControlStyles.OptimizedDoubleBuffer | ControlStyles.AllPaintingInWmPaint | ControlStyles.ResizeRedraw, true);
 
-        SetAppIcons(active: false);
+        SetAppIcons();
 
         _trayShowItem = new ToolStripMenuItem("Mostrar", null, (_, _) => ShowFromTray());
         _trayStartStopItem = new ToolStripMenuItem("Iniciar servidor", null, async (_, _) => await ToggleServerAsync());
@@ -144,6 +147,7 @@ internal sealed class MainForm : Form, IAppActions
         Load += async (_, _) => await OnLoadedAsync();
         Shown += (_, _) => HideIfStartupRequested();
         FormClosing += async (_, e) => await OnFormClosingAsync(e);
+        Deactivate += (_, _) => CloseCommandPaletteIfOpen();
         _timer.Tick += async (_, _) =>
         {
             Render();
@@ -243,11 +247,11 @@ internal sealed class MainForm : Form, IAppActions
             graphics.DrawLine(line, 0, titleHeight - 1, ClientSize.Width, titleHeight - 1);
         }
 
-        var logo = Ui.S(18);
-        AppIcon.DrawLogo(graphics, new Rectangle(Ui.S(14), (titleHeight - logo) / 2, logo, logo), _server is { IsRunning: true });
+        var logo = Ui.S(22);
+        AppIcon.DrawMark(graphics, new Rectangle(Ui.S(13), (titleHeight - logo) / 2, logo, logo), Ui.Ink);
 
         var nameFont = Ui.Sans(12.5f, FontStyle.Bold);
-        var nameX = Ui.S(14) + logo + Ui.S(10);
+        var nameX = Ui.S(13) + logo + Ui.S(8);
         var nameWidth = Ui.TextWidth("VibeDLNA", nameFont);
         Ui.Text(graphics, "VibeDLNA", nameFont, Ui.Ink, new Rectangle(nameX, 0, nameWidth + Ui.S(4), titleHeight), Ui.LeftMiddle);
         Ui.Text(
@@ -315,15 +319,24 @@ internal sealed class MainForm : Form, IAppActions
 
     private void BuildUi()
     {
+        Controls.Add(_commandTrigger);
+        _commandTrigger.Click += (_, _) => OpenCommandPalette();
+        _commandTrigger.TabIndex = 0;
         Controls.Add(_rail);
         _rail.Selected += (_, section) => Navigate(section);
+        _rail.TabIndex = 1;
         Controls.Add(_toast);
+        _toast.TabIndex = 2;
+        Controls.Add(_commandPalette);
+        _commandPalette.TabIndex = 3;
+        _commandPalette.Closed += chosen => OnCommandPaletteClosed(chosen);
         BuildPages();
     }
 
     /// <summary>Crea las páginas con la escala actual. Al cambiar el DPI se vuelven a crear.</summary>
     private void BuildPages()
     {
+        CloseCommandPaletteIfOpen();
         if (_pages is not null)
         {
             foreach (var page in _pages.All)
@@ -344,6 +357,12 @@ internal sealed class MainForm : Form, IAppActions
             Controls.Add(page);
         }
 
+        var pageIndex = 4;
+        foreach (var page in _pages.All)
+        {
+            page.TabIndex = pageIndex++;
+        }
+
         Navigate(_rail.Current);
         LayoutChrome();
     }
@@ -357,6 +376,16 @@ internal sealed class MainForm : Form, IAppActions
         var railWidth = Ui.S(208);
 
         _rail.SetBounds(inset, top, railWidth, Math.Max(0, height - top - inset));
+        _commandTrigger.SetBounds(
+            inset + Ui.S(150),
+            Math.Max(Ui.S(4), (top - Ui.S(30)) / 2),
+            Ui.S(214),
+            Math.Min(Ui.S(30), Math.Max(Ui.S(20), top - Ui.S(8))));
+        _commandPalette.SetBounds(
+            inset,
+            top,
+            Math.Max(0, width - inset * 2),
+            Math.Max(0, height - top - inset));
         _contentRect = new Rectangle(
             inset + railWidth,
             top,
@@ -389,11 +418,7 @@ internal sealed class MainForm : Form, IAppActions
             return;
         }
 
-        _pages.Inicio.Visible = section == AppSection.Inicio;
-        _pages.Carpetas.Visible = section == AppSection.Carpetas;
-        _pages.Reproductores.Visible = section == AppSection.Reproductores;
-        _pages.Actividad.Visible = section == AppSection.Actividad;
-        _pages.Opciones.Visible = section == AppSection.Opciones;
+        ApplyPageVisibility(section);
 
         if (section == AppSection.Opciones && !_updateChecked)
         {
@@ -402,6 +427,172 @@ internal sealed class MainForm : Form, IAppActions
         }
 
         Render();
+        if (_rail.Visible)
+        {
+            var focused = FindFocusedControl(this);
+            if (focused is null || !focused.Visible || _rail.ContainsFocus)
+            {
+                _rail.FocusCurrent();
+            }
+        }
+    }
+
+    private void ApplyPageVisibility(AppSection section)
+    {
+        if (_pages is null)
+        {
+            return;
+        }
+
+        _pages.Inicio.Visible = section == AppSection.Inicio;
+        _pages.Carpetas.Visible = section == AppSection.Carpetas;
+        _pages.Reproductores.Visible = section == AppSection.Reproductores;
+        _pages.Actividad.Visible = section == AppSection.Actividad;
+        _pages.Opciones.Visible = section == AppSection.Opciones;
+    }
+
+    protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+    {
+        if (keyData == (Keys.Control | Keys.K))
+        {
+            if (_commandPalette.IsOpen)
+            {
+                CloseCommandPaletteIfOpen();
+            }
+            else
+            {
+                OpenCommandPalette();
+            }
+
+            return true;
+        }
+
+        if (keyData == Keys.Escape && _commandPalette.IsOpen)
+        {
+            CloseCommandPaletteIfOpen();
+            return true;
+        }
+
+        return base.ProcessCmdKey(ref msg, keyData);
+    }
+
+    private void OpenCommandPalette()
+    {
+        if (_pages is null)
+        {
+            return;
+        }
+
+        if (_commandPalette.IsOpen)
+        {
+            _commandPalette.FocusSearch();
+            return;
+        }
+
+        _paletteReturnFocus = FindFocusedControl(this) ?? _commandTrigger;
+        _toast.Dismiss();
+        _rail.Visible = false;
+        foreach (var page in _pages.All)
+        {
+            page.Visible = false;
+        }
+
+        _commandPalette.Open(CommandCatalog.Build(_server is { IsRunning: true }, _palette.IsDark));
+    }
+
+    private void CloseCommandPaletteIfOpen()
+    {
+        if (_commandPalette.IsOpen)
+        {
+            _commandPalette.Dismiss();
+        }
+    }
+
+    private void OnCommandPaletteClosed(CommandItem? chosen)
+    {
+        _rail.Visible = true;
+        ApplyPageVisibility(_rail.Current);
+        var returnFocus = _paletteReturnFocus;
+        _paletteReturnFocus = null;
+        if (returnFocus is { Visible: true, CanFocus: true })
+        {
+            returnFocus.Focus();
+        }
+        else
+        {
+            _rail.FocusCurrent();
+        }
+
+        if (chosen is null)
+        {
+            return;
+        }
+
+        RunCommand(chosen.Id);
+        if (chosen.Id.StartsWith("nav.", StringComparison.Ordinal) || chosen.Id == "app.updates")
+        {
+            _rail.FocusCurrent();
+        }
+    }
+
+    private void RunCommand(string id)
+    {
+        switch (id)
+        {
+            case "nav.inicio":
+                Navigate(AppSection.Inicio);
+                break;
+            case "nav.carpetas":
+                Navigate(AppSection.Carpetas);
+                break;
+            case "nav.reproductores":
+                Navigate(AppSection.Reproductores);
+                break;
+            case "nav.actividad":
+                Navigate(AppSection.Actividad);
+                break;
+            case "nav.opciones":
+                Navigate(AppSection.Opciones);
+                break;
+            case "server.toggle":
+                ((IAppActions)this).ToggleServer();
+                break;
+            case "server.copy":
+                ((IAppActions)this).CopyAddress();
+                break;
+            case "server.rescan":
+                ((IAppActions)this).Rescan();
+                break;
+            case "folders.add":
+                ((IAppActions)this).AddFolder();
+                break;
+            case "app.theme":
+                ToggleTheme();
+                break;
+            case "app.updates":
+                Navigate(AppSection.Opciones);
+                CheckForUpdates();
+                break;
+        }
+    }
+
+    private static Control? FindFocusedControl(Control root)
+    {
+        if (!root.ContainsFocus)
+        {
+            return null;
+        }
+
+        foreach (Control child in root.Controls)
+        {
+            var focused = FindFocusedControl(child);
+            if (focused is not null)
+            {
+                return focused;
+            }
+        }
+
+        return root;
     }
 
     private void Render()
@@ -557,6 +748,7 @@ internal sealed class MainForm : Form, IAppActions
 
     private async Task OnFormClosingAsync(FormClosingEventArgs e)
     {
+        CloseCommandPaletteIfOpen();
         if (!_isExiting && _settings.MinimizeToTray && e.CloseReason == CloseReason.UserClosing)
         {
             e.Cancel = true;
@@ -578,6 +770,7 @@ internal sealed class MainForm : Form, IAppActions
 
     private void HideToTray()
     {
+        CloseCommandPaletteIfOpen();
         Hide();
         _notifyIcon.Visible = true;
         AddLog("La app quedó en el área de notificación.");
@@ -628,7 +821,6 @@ internal sealed class MainForm : Form, IAppActions
             _server.Message += (_, message) => BeginInvoke(() => AddLog(message));
             await _server.StartAsync();
             RefreshLocalAddress();
-            SetAppIcons(active: true);
             AddLog($"Servidor iniciado en {_server.DescriptionUrl}");
             AddLog("Si Windows pregunta por permiso de red, permite el acceso en red privada.");
         }
@@ -636,7 +828,6 @@ internal sealed class MainForm : Form, IAppActions
         {
             _server?.Dispose();
             _server = null;
-            SetAppIcons(active: false);
             AddLog($"Error al iniciar: {ex.Message}");
             ShowDialog($"No se pudo iniciar el servidor:\n\n{ex.Message}", MessageBoxIcon.Error);
         }
@@ -665,7 +856,6 @@ internal sealed class MainForm : Form, IAppActions
         {
             server.Dispose();
             _idleViewing = new ViewingActivity(SettingsService.AppDataFolder);
-            SetAppIcons(active: false);
             AddLog("Servidor detenido.");
             _serverBusy = false;
             Render();
@@ -714,6 +904,9 @@ internal sealed class MainForm : Form, IAppActions
     {
         switch (control)
         {
+            case UiTextBox field:
+                field.ApplyTheme();
+                return;
             case TextBox box:
                 box.BackColor = Ui.Window;
                 box.ForeColor = Ui.Ink;
@@ -749,10 +942,10 @@ internal sealed class MainForm : Form, IAppActions
         }
     }
 
-    private void SetAppIcons(bool active)
+    private void SetAppIcons()
     {
-        var nextWindowIcon = AppIcon.CreateIcon(64, active);
-        var nextTrayIcon = AppIcon.CreateIcon(32, active);
+        var nextWindowIcon = AppIcon.CreateIcon(64);
+        var nextTrayIcon = AppIcon.CreateIcon(32);
 
         var oldWindowIcon = _windowIcon;
         var oldTrayIcon = _trayIcon;
@@ -834,6 +1027,7 @@ internal sealed class MainForm : Form, IAppActions
 
     private void ToggleTheme()
     {
+        CloseCommandPaletteIfOpen();
         _themeMode = _palette.IsDark ? AppThemeMode.Light : AppThemeMode.Dark;
         _settings.ThemeMode = _themeMode.ToString();
         ApplyCurrentTheme();
@@ -1033,6 +1227,12 @@ internal sealed class MainForm : Form, IAppActions
 
         if (point.Y < TitleHeight() && ButtonAt(point) is null)
         {
+            if (_commandTrigger.Bounds.Contains(point))
+            {
+                SetHoverButton(null);
+                return HtClient;
+            }
+
             // Sobre la barra y fuera de los botones: arrastrar y doble clic para maximizar.
             SetHoverButton(null);
             return HtCaption;
@@ -1068,6 +1268,7 @@ internal sealed class MainForm : Form, IAppActions
 
     private void ActivateTitleButton(TitleButton button)
     {
+        CloseCommandPaletteIfOpen();
         switch (button)
         {
             case TitleButton.Theme:

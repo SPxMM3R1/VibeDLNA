@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace FolderDlnaServer;
 
 /// <summary>Bloque de página con alto calculado según el ancho disponible.</summary>
@@ -238,6 +240,7 @@ internal sealed class SettingRow : PaintedControl, IAutoHeight
     {
         _label = label;
         _note = note ?? string.Empty;
+        ApplyAccessibleText();
         Invalidate();
         Parent?.PerformLayout();
     }
@@ -254,6 +257,7 @@ internal sealed class SettingRow : PaintedControl, IAutoHeight
 
         _accessory = accessory;
         Controls.Add(accessory);
+        ApplyAccessibleText();
         PositionAccessory();
     }
 
@@ -317,20 +321,117 @@ internal sealed class SettingRow : PaintedControl, IAutoHeight
 
         _accessory.Location = new Point(Width - Ui.S(18) - _accessory.Width, (Height - _accessory.Height) / 2);
     }
+
+    /// <summary>Los campos e interruptores heredan el nombre de la fila que los describe.</summary>
+    private void ApplyAccessibleText()
+    {
+        if (_accessory is ToggleSwitch toggle)
+        {
+            toggle.AccessibleName = _label;
+            if (_note.Length > 0)
+            {
+                toggle.AccessibleDescription = _note;
+            }
+        }
+        else if (_accessory is UiTextBox field)
+        {
+            field.SetAccessibility(_label, _note.Length > 0 ? _note : null);
+        }
+    }
 }
 
 /// <summary>Tarjeta de cuatro cifras (videos, canciones, imágenes y miniaturas con su barra).</summary>
 internal sealed class StatsCard : Card, IAutoHeight
 {
-    private readonly string[] _values = { "—", "—", "—", "—" };
+    private const int AnimationMs = 360;
+
+    private readonly string[] _display = { "—", "—", "—", "—" };
+    private readonly string[] _targets = { "—", "—", "—", "—" };
     private readonly string[] _captions = { "videos", "canciones", "imágenes", "miniaturas" };
+    private readonly bool[] _animating = new bool[4];
+    private readonly double[] _from = new double[4];
+    private readonly double[] _to = new double[4];
+    private readonly double[] _current = new double[4];
+    private readonly System.Windows.Forms.Timer _timer = new() { Interval = 15 };
+    private long _animationStarted;
     private double? _meter;
+
+    public StatsCard()
+    {
+        _timer.Tick += (_, _) => Animate();
+    }
 
     public void Set(string[] values, string[] captions, double? meter)
     {
-        Array.Copy(values, _values, 4);
+        var targetsChanged = !_targets.SequenceEqual(values);
+        var captionsChanged = !_captions.SequenceEqual(captions);
+        var meterChanged = _meter != meter;
+        if (!targetsChanged && !captionsChanged && !meterChanged)
+        {
+            return;
+        }
+
         Array.Copy(captions, _captions, 4);
         _meter = meter;
+        if (!targetsChanged)
+        {
+            Invalidate();
+            return;
+        }
+
+        for (var index = 0; index < 4; index++)
+        {
+            if (string.Equals(_targets[index], values[index], StringComparison.Ordinal))
+            {
+                continue;
+            }
+
+            if (TryParseCount(values[index], out var target))
+            {
+                var start = _animating[index]
+                    ? _current[index]
+                    : TryParseCount(_display[index], out var shown) ? shown : 0d;
+                _from[index] = start;
+                _to[index] = target;
+                _current[index] = start;
+                _animating[index] = Ui.MotionEnabled && Math.Abs(target - start) > 0.001;
+                if (_animating[index])
+                {
+                    _display[index] = ViewFormat.Thousands((long)Math.Round(start));
+                }
+                else
+                {
+                    _current[index] = target;
+                    _display[index] = values[index];
+                }
+            }
+            else
+            {
+                _animating[index] = false;
+                _display[index] = values[index];
+            }
+
+            _targets[index] = values[index];
+        }
+
+        if (_animating.Any(active => active))
+        {
+            _animationStarted = Environment.TickCount64;
+            for (var index = 0; index < 4; index++)
+            {
+                if (_animating[index])
+                {
+                    _from[index] = _current[index];
+                }
+            }
+
+            _timer.Start();
+        }
+        else
+        {
+            _timer.Stop();
+        }
+
         Invalidate();
     }
 
@@ -354,7 +455,7 @@ internal sealed class StatsCard : Card, IAutoHeight
             var innerWidth = (int)cellWidth - Ui.S(40);
             Ui.Text(
                 graphics,
-                _values[index],
+                _display[index],
                 Ui.Display(24),
                 Ui.Ink,
                 new Rectangle(inner, Ui.S(16), innerWidth, Ui.S(30)),
@@ -378,6 +479,62 @@ internal sealed class StatsCard : Card, IAutoHeight
                 }
             }
         }
+    }
+
+    private void Animate()
+    {
+        var progress = Math.Clamp((Environment.TickCount64 - _animationStarted) / (double)AnimationMs, 0d, 1d);
+        var eased = Ui.EaseOutCubic(progress);
+        var stillAnimating = false;
+        for (var index = 0; index < 4; index++)
+        {
+            if (!_animating[index])
+            {
+                continue;
+            }
+
+            if (progress >= 1d)
+            {
+                _current[index] = _to[index];
+                _display[index] = _targets[index];
+                _animating[index] = false;
+                continue;
+            }
+
+            _current[index] = _from[index] + (_to[index] - _from[index]) * eased;
+            _display[index] = ViewFormat.Thousands((long)Math.Round(_current[index]));
+            stillAnimating = true;
+        }
+
+        if (!stillAnimating)
+        {
+            _timer.Stop();
+        }
+
+        Invalidate();
+    }
+
+    private static bool TryParseCount(string value, out double count)
+    {
+        var digits = value.Replace(".", string.Empty, StringComparison.Ordinal).Trim();
+        if (digits.Length == 0 || !digits.All(char.IsDigit))
+        {
+            count = 0;
+            return false;
+        }
+
+        return double.TryParse(digits, NumberStyles.None, CultureInfo.InvariantCulture, out count)
+            && count is >= 0 and <= 1_000_000_000;
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            _timer.Dispose();
+        }
+
+        base.Dispose(disposing);
     }
 }
 
@@ -527,7 +684,11 @@ internal sealed class HeroCard : Card, IAutoHeight
         Rectangle Copy);
 }
 
-/// <summary>Riel izquierdo con las cinco secciones. La elegida lleva barra magenta de 3 px.</summary>
+/// <summary>
+/// Riel izquierdo con las cinco secciones. Cada sección es un botón de pestaña real: recibe foco,
+/// responde a flechas, Inicio/Fin y Enter/Espacio, y anuncia su estado al lector de pantalla.
+/// La elegida lleva barra magenta de 3 px.
+/// </summary>
 internal sealed class NavRail : PaintedControl
 {
     private static readonly (AppSection Section, string Label, UiIcon Icon)[] Items =
@@ -539,66 +700,91 @@ internal sealed class NavRail : PaintedControl
         (AppSection.Opciones, "Opciones", UiIcon.Gear)
     };
 
-    private readonly Dictionary<AppSection, int?> _counts = new();
-    private readonly Dictionary<AppSection, Rectangle> _bounds = new();
-    private AppSection? _hover;
+    private readonly List<NavItem> _items = new();
+    private AppSection _current = AppSection.Inicio;
 
     public NavRail()
     {
-        Cursor = Cursors.Hand;
+        SetStyle(ControlStyles.Selectable, false);
+        BackColor = Ui.Window;
+        TabStop = false;
+        AccessibleRole = AccessibleRole.PageTabList;
+        AccessibleName = "Secciones";
+        foreach (var item in Items)
+        {
+            var nav = new NavItem(this, item.Section, item.Label, item.Icon);
+            _items.Add(nav);
+            Controls.Add(nav);
+        }
+
+        Current = AppSection.Inicio;
     }
 
-    public AppSection Current { get; set; } = AppSection.Inicio;
+    public AppSection Current
+    {
+        get => _current;
+        set
+        {
+            _current = value;
+            foreach (var item in _items)
+            {
+                item.SetSelected(item.Section == value);
+            }
+
+            Invalidate();
+        }
+    }
 
     public event EventHandler<AppSection>? Selected;
 
-    public void SetCount(AppSection section, int? count)
+    public void SetCount(AppSection section, int? count) =>
+        _items.FirstOrDefault(item => item.Section == section)?.SetCount(count);
+
+    /// <summary>Devuelve el foco a la sección activa (al cerrar el menú de comandos).</summary>
+    public void FocusCurrent() => _items.FirstOrDefault(item => item.Section == _current)?.Focus();
+
+    internal void ActivateFromItem(NavItem item)
     {
-        if (_counts.TryGetValue(section, out var previous) && previous == count)
+        if (item.Section != _current)
+        {
+            Current = item.Section;
+            Selected?.Invoke(this, item.Section);
+        }
+
+        item.Focus();
+    }
+
+    internal void MoveFrom(NavItem item, int delta, bool toEdge = false)
+    {
+        var index = _items.IndexOf(item);
+        if (index < 0 || _items.Count == 0)
         {
             return;
         }
 
-        _counts[section] = count;
-        Invalidate();
+        var nextIndex = toEdge
+            ? (delta < 0 ? 0 : _items.Count - 1)
+            : Math.Clamp(index + delta, 0, _items.Count - 1);
+        if (nextIndex == index)
+        {
+            item.Focus();
+            return;
+        }
+
+        var next = _items[nextIndex];
+        Current = next.Section;
+        next.Focus();
+        Selected?.Invoke(this, next.Section);
     }
 
     protected override void OnLayout(LayoutEventArgs levent)
     {
         base.OnLayout(levent);
-        _bounds.Clear();
         var y = Ui.S(12);
-        foreach (var item in Items)
+        foreach (var item in _items)
         {
-            _bounds[item.Section] = new Rectangle(Ui.S(8), y, Width - Ui.S(16), Ui.S(36));
+            item.SetBounds(Ui.S(8), y, Width - Ui.S(16), Ui.S(36));
             y += Ui.S(38);
-        }
-    }
-
-    protected override void OnMouseMove(MouseEventArgs e)
-    {
-        base.OnMouseMove(e);
-        var hit = SectionAt(e.Location);
-        if (hit != _hover)
-        {
-            _hover = hit;
-            Invalidate();
-        }
-    }
-
-    protected override void OnMouseLeave(EventArgs e)
-    {
-        base.OnMouseLeave(e);
-        _hover = null;
-        Invalidate();
-    }
-
-    protected override void OnMouseClick(MouseEventArgs e)
-    {
-        base.OnMouseClick(e);
-        if (SectionAt(e.Location) is { } section)
-        {
-            Selected?.Invoke(this, section);
         }
     }
 
@@ -611,51 +797,6 @@ internal sealed class NavRail : PaintedControl
             graphics.DrawLine(line, Width - 1, 0, Width - 1, Height);
         }
 
-        foreach (var item in Items)
-        {
-            if (!_bounds.TryGetValue(item.Section, out var rect))
-            {
-                continue;
-            }
-
-            var selected = item.Section == Current;
-            if (selected)
-            {
-                Ui.FillRounded(graphics, Ui.Surface, rect, Ui.S(6));
-                Ui.FillRounded(graphics, Ui.Accent, new Rectangle(rect.X, rect.Y + Ui.S(10), Ui.S(3), rect.Height - Ui.S(20)), Ui.S(2));
-            }
-            else if (_hover == item.Section)
-            {
-                Ui.FillRounded(graphics, Ui.Hover, rect, Ui.S(6));
-            }
-
-            var color = selected ? Ui.Ink : Ui.Ink2;
-            var glyph = Ui.S(16);
-            Ui.Icon(
-                graphics,
-                item.Icon,
-                new Rectangle(rect.X + Ui.S(12), rect.Y + (rect.Height - glyph) / 2, glyph, glyph),
-                color);
-            Ui.Text(
-                graphics,
-                item.Label,
-                Ui.Sans(13.5f, selected ? FontStyle.Bold : FontStyle.Regular),
-                color,
-                new Rectangle(rect.X + Ui.S(40), rect.Y, rect.Width - Ui.S(40) - Ui.S(36), rect.Height),
-                Ui.LeftMiddle);
-
-            if (_counts.TryGetValue(item.Section, out var count) && count is { } value)
-            {
-                Ui.Text(
-                    graphics,
-                    ViewFormat.Thousands(value),
-                    Ui.Sans(11.5f),
-                    Ui.Ink3,
-                    new Rectangle(rect.Right - Ui.S(36), rect.Y, Ui.S(24), rect.Height),
-                    TextFormatFlags.Right | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.NoPadding);
-            }
-        }
-
         Ui.Text(
             graphics,
             "Todo se queda en tu red local.",
@@ -665,16 +806,198 @@ internal sealed class NavRail : PaintedControl
             TextFormatFlags.Left | TextFormatFlags.Bottom | TextFormatFlags.WordBreak | TextFormatFlags.NoPadding);
     }
 
-    private AppSection? SectionAt(Point point)
+    internal sealed class NavItem : PaintedControl
     {
-        foreach (var pair in _bounds)
+        private readonly NavRail _rail;
+        private readonly UiIcon _icon;
+        private readonly string _label;
+        private bool _hover;
+        private int? _count;
+
+        public NavItem(NavRail rail, AppSection section, string label, UiIcon icon)
         {
-            if (pair.Value.Contains(point))
+            _rail = rail;
+            Section = section;
+            _label = label;
+            _icon = icon;
+            Text = label;
+            Transparent = true;
+            Cursor = Cursors.Hand;
+            TabStop = false;
+            AccessibleRole = AccessibleRole.PageTab;
+            AccessibleName = label;
+        }
+
+        public AppSection Section { get; }
+
+        public bool Selected { get; private set; }
+
+        public void SetSelected(bool selected)
+        {
+            if (Selected == selected)
             {
-                return pair.Key;
+                return;
+            }
+
+            Selected = selected;
+            TabStop = selected;
+            Invalidate();
+            if (IsHandleCreated)
+            {
+                AccessibilityNotifyClients(AccessibleEvents.StateChange, -1);
             }
         }
 
-        return null;
+        public void SetCount(int? count)
+        {
+            if (_count == count)
+            {
+                return;
+            }
+
+            _count = count;
+            AccessibleName = count is { } value ? $"{_label}, {ViewFormat.Thousands(value)}" : _label;
+            Invalidate();
+        }
+
+        protected override void OnMouseEnter(EventArgs e)
+        {
+            base.OnMouseEnter(e);
+            _hover = true;
+            Invalidate();
+        }
+
+        protected override void OnMouseLeave(EventArgs e)
+        {
+            base.OnMouseLeave(e);
+            _hover = false;
+            Invalidate();
+        }
+
+        protected override void OnClick(EventArgs e)
+        {
+            base.OnClick(e);
+            _rail.ActivateFromItem(this);
+        }
+
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            switch (e.KeyCode)
+            {
+                case Keys.Up:
+                    _rail.MoveFrom(this, -1);
+                    e.Handled = true;
+                    e.SuppressKeyPress = true;
+                    break;
+                case Keys.Down:
+                    _rail.MoveFrom(this, 1);
+                    e.Handled = true;
+                    e.SuppressKeyPress = true;
+                    break;
+                case Keys.Home:
+                    _rail.MoveFrom(this, -1, toEdge: true);
+                    e.Handled = true;
+                    e.SuppressKeyPress = true;
+                    break;
+                case Keys.End:
+                    _rail.MoveFrom(this, 1, toEdge: true);
+                    e.Handled = true;
+                    e.SuppressKeyPress = true;
+                    break;
+                case Keys.Enter:
+                case Keys.Space:
+                    _rail.ActivateFromItem(this);
+                    e.Handled = true;
+                    e.SuppressKeyPress = true;
+                    break;
+            }
+
+            if (!e.Handled)
+            {
+                base.OnKeyDown(e);
+            }
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            var graphics = e.Graphics;
+            Ui.Quality(graphics);
+            var rectangle = new RectangleF(0.5f, 0.5f, Width - 1f, Height - 1f);
+            if (Selected)
+            {
+                Ui.FillRounded(graphics, Ui.Surface, rectangle, Ui.S(6));
+                Ui.FillRounded(
+                    graphics,
+                    Ui.Accent,
+                    new RectangleF(0.5f, Ui.S(10), Ui.S(3), Height - Ui.S(20)),
+                    Ui.S(2));
+            }
+            else if (_hover)
+            {
+                Ui.FillRounded(graphics, Ui.Hover, rectangle, Ui.S(6));
+            }
+
+            var color = Selected ? Ui.Ink : Ui.Ink2;
+            var glyph = Ui.S(16);
+            Ui.Icon(
+                graphics,
+                _icon,
+                new Rectangle(Ui.S(12), (Height - glyph) / 2, glyph, glyph),
+                color);
+            Ui.Text(
+                graphics,
+                _label,
+                Ui.Sans(13.5f, Selected ? FontStyle.Bold : FontStyle.Regular),
+                color,
+                new Rectangle(Ui.S(40), 0, Width - Ui.S(40) - Ui.S(36), Height),
+                Ui.LeftMiddle);
+
+            if (_count is { } count)
+            {
+                Ui.Text(
+                    graphics,
+                    ViewFormat.Thousands(count),
+                    Ui.Sans(11.5f),
+                    Ui.Ink3,
+                    new Rectangle(Width - Ui.S(36), 0, Ui.S(24), Height),
+                    TextFormatFlags.Right | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.NoPadding);
+            }
+
+            if (Focused)
+            {
+                Ui.FocusRing(graphics, rectangle, Ui.S(6), Ui.Accent);
+            }
+        }
+
+        protected override AccessibleObject CreateAccessibilityInstance() => new NavItemAccessibleObject(this);
+
+        private sealed class NavItemAccessibleObject : ControlAccessibleObject
+        {
+            private readonly NavItem _owner;
+
+            public NavItemAccessibleObject(NavItem owner)
+                : base(owner)
+            {
+                _owner = owner;
+            }
+
+            public override AccessibleStates State
+            {
+                get
+                {
+                    var state = base.State;
+                    if (_owner.Selected)
+                    {
+                        state |= AccessibleStates.Selected;
+                    }
+
+                    return state;
+                }
+            }
+
+            public override string? DefaultAction => "Seleccionar";
+
+            public override void DoDefaultAction() => _owner._rail.ActivateFromItem(_owner);
+        }
     }
 }

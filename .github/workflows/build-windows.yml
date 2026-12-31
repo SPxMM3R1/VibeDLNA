@@ -1,9 +1,12 @@
 name: Build VibeDLNA
 
+# La app nativa usa sus propios tags v0.* y su propio workflow (rust-windows.yml).
+# WinForms conserva los tags v1.* y superiores; asi un tag v0.* no crea una
+# release de WinForms.
 on:
   push:
     branches: [main]
-    tags: ['v*']
+    tags-ignore: ['v0.*']
   pull_request:
     branches: [main]
   workflow_dispatch:

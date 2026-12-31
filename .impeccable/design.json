@@ -1,0 +1,1068 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-31T15:49:42-03:00",
+  "title": "Design System: VibeDLNA · Bahía de señal",
+  "extensions": {
+    "themes": [
+      {
+        "name": "Día · Esmalte",
+        "mode": "light",
+        "background": "#e4e6df",
+        "panel": "#f2f3ed",
+        "ink": "#121512",
+        "signal": "#f05a2f",
+        "primaryFill": "#bd3b17"
+      },
+      {
+        "name": "Noche · Grafito",
+        "mode": "dark",
+        "background": "#0d0f0e",
+        "panel": "#151816",
+        "ink": "#edeee7",
+        "signal": "#ff5c35",
+        "primaryFill": "#ff5c35"
+      },
+      {
+        "name": "Pozo de instrumentos",
+        "mode": "constant",
+        "background": "#090b0a",
+        "raised": "#111412",
+        "ink": "#ecefe8",
+        "muted": "#9aa49b",
+        "line": "#2a302b"
+      }
+    ],
+    "colorMeta": {
+      "signal-light": {
+        "role": "primary",
+        "displayName": "Señal naranja · día",
+        "canonical": "#f05a2f",
+        "tonalRamp": [
+          "#3a1408",
+          "#5d2110",
+          "#832f16",
+          "#a83e1d",
+          "#cc4d23",
+          "#f05a2f",
+          "#f57d5b",
+          "#f9ad96"
+        ]
+      },
+      "signal-dark": {
+        "role": "primary",
+        "displayName": "Señal naranja · noche",
+        "canonical": "#ff5c35",
+        "tonalRamp": [
+          "#3d1408",
+          "#632010",
+          "#8a2c16",
+          "#b73a1e",
+          "#e24a27",
+          "#ff5c35",
+          "#ff7f60",
+          "#ffb4a0"
+        ]
+      },
+      "primer-light": {
+        "role": "primary",
+        "displayName": "Primer oscuro",
+        "canonical": "#bd3b17",
+        "tonalRamp": [
+          "#311007",
+          "#521a0b",
+          "#74250e",
+          "#963011",
+          "#bd3b17",
+          "#df5a33",
+          "#ee8b6f",
+          "#f9c5b6"
+        ]
+      },
+      "primer-dark": {
+        "role": "primary",
+        "displayName": "Primer de noche",
+        "canonical": "#ff5c35"
+      },
+      "enamel-light": {
+        "role": "neutral",
+        "displayName": "Esmalte",
+        "canonical": "#f2f3ed",
+        "tonalRamp": [
+          "#2b2d26",
+          "#4e5148",
+          "#717469",
+          "#94978b",
+          "#b7baad",
+          "#d3d5cb",
+          "#e6e8df",
+          "#f2f3ed"
+        ]
+      },
+      "canvas-light": {
+        "role": "neutral",
+        "displayName": "Lienzo",
+        "canonical": "#e4e6df",
+        "tonalRamp": [
+          "#2a2c26",
+          "#4d5047",
+          "#70736a",
+          "#93968c",
+          "#b6b9ae",
+          "#ced1c7",
+          "#daddd5",
+          "#e4e6df"
+        ]
+      },
+      "ink-light": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#121512"
+      },
+      "graphite-dark": {
+        "role": "neutral",
+        "displayName": "Grafito",
+        "canonical": "#151816",
+        "tonalRamp": [
+          "#090a09",
+          "#111312",
+          "#1a1d1b",
+          "#242826",
+          "#313633",
+          "#454b47",
+          "#626964",
+          "#8e948f"
+        ]
+      },
+      "room-dark": {
+        "role": "neutral",
+        "displayName": "Habitación",
+        "canonical": "#0d0f0e",
+        "tonalRamp": [
+          "#050606",
+          "#0a0c0b",
+          "#111413",
+          "#191d1b",
+          "#232826",
+          "#313733",
+          "#49504b",
+          "#6c736e"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Tinta clara",
+        "canonical": "#edeee7"
+      },
+      "well": {
+        "role": "neutral",
+        "displayName": "Pozo",
+        "canonical": "#090b0a",
+        "tonalRamp": [
+          "#030404",
+          "#090b0a",
+          "#131715",
+          "#202523",
+          "#303733",
+          "#454d48",
+          "#606963",
+          "#858e88"
+        ]
+      },
+      "link-light": {
+        "role": "secondary",
+        "displayName": "Enlace · día",
+        "canonical": "#126a45",
+        "tonalRamp": [
+          "#092b1d",
+          "#0d3f2a",
+          "#115537",
+          "#156c45",
+          "#1b8757",
+          "#31a472",
+          "#5bc497",
+          "#97e0be"
+        ]
+      },
+      "link-dark": {
+        "role": "secondary",
+        "displayName": "Enlace · noche",
+        "canonical": "#86e0a8",
+        "tonalRamp": [
+          "#123425",
+          "#1c5039",
+          "#276e4f",
+          "#348f66",
+          "#45b07f",
+          "#62cf99",
+          "#86e0a8",
+          "#b6efce"
+        ]
+      },
+      "warning-light": {
+        "role": "tertiary",
+        "displayName": "Ámbar de aviso",
+        "canonical": "#7e5408",
+        "tonalRamp": [
+          "#2e1e03",
+          "#493006",
+          "#654109",
+          "#805309",
+          "#9d680e",
+          "#bc8219",
+          "#dba23e",
+          "#f2c477"
+        ]
+      },
+      "danger-light": {
+        "role": "tertiary",
+        "displayName": "Rojo de baja",
+        "canonical": "#b42318",
+        "tonalRamp": [
+          "#360a07",
+          "#55110c",
+          "#781811",
+          "#9b1e16",
+          "#be241b",
+          "#dd3c32",
+          "#ee6c63",
+          "#f7a8a2"
+        ]
+      },
+      "input-light": {
+        "role": "neutral",
+        "displayName": "Borde de campo · día",
+        "canonical": "#767e75"
+      },
+      "input-dark": {
+        "role": "neutral",
+        "displayName": "Borde de campo · noche",
+        "canonical": "#6e7870"
+      }
+    },
+    "typographyMeta": {
+      "display-hero": {
+        "displayName": "Cartel de estado",
+        "purpose": "Titular de Inicio; pasos 32/38/58/70/78 px según ancho."
+      },
+      "display-page": {
+        "displayName": "Título de sección",
+        "purpose": "Títulos de Carpetas, Reproductores, Actividad y Opciones; 44/58 px."
+      },
+      "body": {
+        "displayName": "Cuerpo",
+        "purpose": "Descripciones y textos de lectura; 13.5–14.5 px."
+      },
+      "body-small": {
+        "displayName": "Cuerpo pequeño",
+        "purpose": "Notas, resúmenes, rutas y registro; suelo de 12 px."
+      },
+      "panel-title": {
+        "displayName": "Título de raíl",
+        "purpose": "Etiquetas de módulo y microetiquetas de puerto; mayúsculas de 11 px."
+      },
+      "control-label": {
+        "displayName": "Etiqueta de tecla",
+        "purpose": "Botones, pestañas, chips y estados; mayúsculas de 11–12 px."
+      },
+      "data": {
+        "displayName": "Dato",
+        "purpose": "Rutas, horas, direcciones y mensajes de registro en Chivo Mono."
+      },
+      "readout": {
+        "displayName": "Lectura",
+        "purpose": "Cifras de biblioteca, 34 px, con NumberFlow."
+      }
+    },
+    "shadows": [
+      {
+        "name": "pozo",
+        "value": "inset 0 2px 5px rgb(0 0 0 / 0.5)",
+        "purpose": "Pista de interruptores y ventanas de instrumento."
+      },
+      {
+        "name": "tecla",
+        "value": "inset 0 1px 0 rgb(255 255 255 / 0.18)",
+        "purpose": "Botones primarios y llave de emisión."
+      },
+      {
+        "name": "dialogo",
+        "value": "0 28px 70px rgb(0 0 0 / 0.48)",
+        "purpose": "Diálogos y paleta de comandos."
+      },
+      {
+        "name": "aviso",
+        "value": "0 18px 42px rgb(0 0 0 / 0.32)",
+        "purpose": "Avisos de Sonner."
+      },
+      {
+        "name": "tooltip",
+        "value": "0 10px 26px rgb(0 0 0 / 0.28)",
+        "purpose": "Ayuda contextual."
+      }
+    ],
+    "motion": [
+      {
+        "name": "estado",
+        "value": "150–200 ms ease-out",
+        "purpose": "Hover, foco y cambio de estado de controles y tokens."
+      },
+      {
+        "name": "apagado",
+        "value": "300 ms",
+        "purpose": "Cambio de banda de emisión y color de la bahía."
+      },
+      {
+        "name": "progreso",
+        "value": "700 ms ease-out",
+        "purpose": "Avance de reproducción con transform: scaleX()."
+      },
+      {
+        "name": "pulso",
+        "value": "2.5 s linear infinite",
+        "purpose": "Pulso claro que recorre el cable de señal."
+      },
+      {
+        "name": "latido",
+        "value": "2.6 s ease-in-out infinite",
+        "purpose": "LED de emisión y enlace activo."
+      },
+      {
+        "name": "capa",
+        "value": "150 ms",
+        "purpose": "Entrada y salida de diálogos, paleta y tooltips."
+      },
+      {
+        "name": "reducir",
+        "value": "@media (prefers-reduced-motion: reduce)",
+        "purpose": "Anima en 0.01 ms, oculta BorderBeam y detiene pulsos y latidos."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "360px",
+        "purpose": "Se muestra la etiqueta de versión y el titular de Inicio crece un paso."
+      },
+      {
+        "name": "sm",
+        "value": "640px",
+        "purpose": "Márgenes de 28 px, tipografías y controles de escritorio."
+      },
+      {
+        "name": "md",
+        "value": "768px",
+        "purpose": "Rejillas de dos columnas en páginas; la ruta de señal sigue en columna."
+      },
+      {
+        "name": "lg",
+        "value": "1024px",
+        "purpose": "Titular de Inicio a 70 px; rejillas de escritorio."
+      },
+      {
+        "name": "route",
+        "value": "1160px",
+        "purpose": "La ruta PC → VibeDLNA → TV pasa a fila horizontal."
+      },
+      {
+        "name": "desktop",
+        "value": "1280px",
+        "purpose": "Cabecera de una fila, sticky, con canales e iconos."
+      }
+    ],
+    "brand": {
+      "name": "Emisora",
+      "createdAt": "2026-12-30",
+      "concept": "Una V que es un cable de parcheo entre dos terminales; del terminal derecho salen dos arcos de emisión. El PC entra por un extremo y la señal sale hacia la TV por el otro.",
+      "wordmark": "VibeDLNA en Chivo Variable 800, caja baja, tracking -0.022em; en cabecera 19 px.",
+      "geometry": {
+        "grid": "64 × 64",
+        "cable": "M9 22 24 54 39 23; trazo 7.2; extremos redondos",
+        "terminals": "círculos r=4.6 en (9,22) y (39,23)",
+        "arcs": "radios 12 y 19 centrados en (39,23); trazo 4.4; de -50° a +10°"
+      },
+      "colors": {
+        "signal": "#F05A2F",
+        "ink": "#17130F",
+        "cream": "#F2F3ED",
+        "graphite": "#151816"
+      },
+      "rules": [
+        "Símbolo monocromo: hereda el color del contexto (crema sobre grafito, tinta sobre esmalte, tinta sobre naranja).",
+        "Sin caja en la interfaz; el icono de app y el favicon usan caja naranja con símbolo en tinta.",
+        "Área de respeto: alto de un terminal. Mínimos: símbolo 20 px, bloque horizontal 150 px, icono 16 px.",
+        "No añadir contorno, sombra, degradado, rotación ni estiramiento; no reescribir la palabra en mayúsculas sostenidas."
+      ],
+      "files": {
+        "sheet": "brand/vibedlna-brand-sheet.png",
+        "symbol": [
+          "brand/vibedlna-symbol.svg",
+          "brand/vibedlna-symbol-cream.svg",
+          "brand/vibedlna-symbol-orange.svg"
+        ],
+        "icon": [
+          "brand/vibedlna-icon.svg",
+          "brand/vibedlna-icon-dark.svg",
+          "brand/vibedlna-icon-square.svg",
+          "brand/vibedlna-icon-16.png … vibedlna-icon-512.png",
+          "brand/vibedlna-icon.ico",
+          "brand/vibedlna-icon-rounded-512.png"
+        ],
+        "lockups": [
+          "brand/vibedlna-lockup-light-bg.svg",
+          "brand/vibedlna-lockup-dark-bg.svg",
+          "brand/vibedlna-lockup-signal-bg.svg",
+          "brand/vibedlna-lockup-light-bg.png",
+          "brand/vibedlna-lockup-dark-bg.png",
+          "brand/vibedlna-lockup-signal-bg.png"
+        ],
+        "web": [
+          "web-prototype/src/components/brand.tsx",
+          "web-prototype/public/favicon.svg",
+          "web-prototype/public/favicon-32.png",
+          "web-prototype/public/apple-touch-icon.png"
+        ],
+        "winforms": [
+          "Assets/VibeDLNA.ico",
+          "AppIcon.cs",
+          "MainForm.cs"
+        ],
+        "native": [
+          "rust/vibedlna-app/assets/app.ico",
+          "rust/vibedlna-app/assets/app-icon.svg",
+          "rust/vibedlna-app/assets/symbol.svg",
+          "rust/vibedlna-app/assets/app.rc"
+        ]
+      },
+      "status": "Integrado en el prototipo web, en la app WinForms y en la app nativa Rust+Slint (fases 1-2: icono del ejecutable, ventana, barra de titulo, carpeta brand y capturas). El mockup anterior conserva el icono antiguo."
+    },
+    "nativeRust": {
+      "phase": 2,
+      "status": "Fase 1 completada; fase 2 en curso (validacion real pendiente); fase 3 con las cinco pantallas, paleta de comandos (Ctrl+K) con los 11 comandos de WinForms, navegacion por teclado con Tab/Mayus+Tab validada, barra de desplazamiento arrastrable y tema del sistema en vivo cuando el ajuste es System; fase 4 casi cerrada con las tareas de Windows, el actualizador y el portapapeles; fase 5 con la release nativa v0.1.0 publicada el 31-12-2026 como app aparte (GPL-3.0-only, sin firmar; LICENSE en ZIP e instalador; workflow de Rust con tags v0.* separados de WinForms), ZIP portable, instalador Inno Setup y workflow de CI. Faltan Windows 10/PC limpio, certificado de firma real, actualizacion real desde una release posterior, teclado fisico y lector de pantalla (Tab/Mayus+Tab validados), selector System en la UI, pruebas manuales de bandeja, portapapeles, dialogo nativo y nombre; validacion SMB/TV y del inicio de sesion real. WinForms 1.1.1 sigue operativa.",
+      "docs": [
+        "MIGRACION_RUST.md",
+        "rust/README.md",
+        "rust/screenshots/README.md",
+        "ESTADO_MIGRACION_RUST.md",
+        "LICENSE"
+      ],
+      "ui": "rust/vibedlna-app/ui/app.slint",
+      "tokens": "export global Theme (light/dark; bahia oscura en ambos temas)",
+      "screenshots": [
+        "rust/screenshots/fase-2-biblioteca-oscuro.png",
+        "rust/screenshots/fase-2-biblioteca-claro.png",
+        "rust/screenshots/fase-2-sin-carpetas.png",
+        "rust/screenshots/fase-2-ventana-titulo.png",
+        "rust/screenshots/fase-3-actividad-oscuro.png",
+        "rust/screenshots/fase-3-actividad-claro.png",
+        "rust/screenshots/fase-3-reproductores-oscuro.png",
+        "rust/screenshots/fase-3-reproductores-claro.png",
+        "rust/screenshots/fase-3-carpetas-oscuro.png",
+        "rust/screenshots/fase-3-carpetas-claro.png",
+        "rust/screenshots/fase-3-opciones-oscuro.png",
+        "rust/screenshots/fase-3-opciones-claro.png",
+        "rust/screenshots/fase-3-paleta-oscuro.png",
+        "rust/screenshots/fase-3-paleta-claro.png"
+      ],
+      "verification": {
+        "rustTests": {
+          "passed": 188,
+          "failed": 0,
+          "coreUnit": 104,
+          "httpIntegration": 21,
+          "app": 63,
+          "ignored": 4,
+          "ignoredNote": "ssdp_runtime real, shell_thumbnail real y shell_metadata (WAV real + archivo opcional); las cuatro ejecutadas aparte con --ignored en las rondas 3-4 y superadas; no se repitieron en las rondas 5-11"
+        },
+        "releaseBuild": "ok",
+        "releaseBytes": 16290304,
+        "releaseRuntime": "GNU static runtime; Windows system DLLs only (30, including winhttp.dll); objdump shows no MinGW DLLs; release 16,312,320 bytes (31-12-2026 15:41:31), --version 0.1.0; FileVersion/ProductVersion 0.1.0 and FileDescription 'VibeDLNA nativo (Rust + Slint)' generated by build.rs from Cargo.toml; workspace license GPL-3.0-only. Release v0.1.0 published 31-12-2026 as a separate app coexisting with WinForms 1.1.1. FINAL artifacts are UNSIGNED (NotSigned): portable ZIP 8,181,287 bytes, SHA-256 8d1d4b9b8bba9ddbd277e7fff45735debe225fa8c4ddda50d3296769c8f70ba4; Inno Setup installer 7,857,050 bytes, SHA-256 31350190612cc88522a8ab10721cbc9a5bd3ac46d98173444d5b558d1282d865; exe SHA-256 e69aff5fb0d79043015490de7363c0653da465a60c7e323f5f6569c374221a80; LICENSE 35,149 bytes, SHA-256 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986. The installer shows the GPL license and installs LICENSE. Optional Authenticode signing was tested only with a temporary self-signed cert (removed) and the final artifacts were rebuilt unsigned.",
+        "interaction": [
+          "theme toggle persists to settings",
+          "Enter on focused theme button toggles again (Win32 key messages, off-screen)",
+          "rescan picks up new file (12->13 items, 6->7 videos)",
+          "WinForms settings import once with WinForms normalization parity (legacy prefixes, MediaFolder order, share fallback); legacy untouched",
+          "UTF-8 BOM accepted for native and legacy JSON",
+          "UUID repair persisted, including missing uuid field; atomic temp+rename save",
+          "root read_dir failure classified as SIN ACCESO; reparse dirs skipped, reparse files (OneDrive) counted",
+          "--media deduplicated",
+          "empty state creates new config",
+          "round 11 palette (11 commands): server.copy via Ctrl+K + 'copiar' wrote the exact description URL to the isolated QA clipboard file (real clipboard untouched); app.updates via palette navigated to Opciones and checked the mock release (hay v0.2.0 disponible)",
+          "round 11 updater auto-check on first Opciones entry (release copy, VIBEDLNA_RS_QA_UPDATE_AUTOCHECK=1): mock v0.2.0 -> Actualizar -> download followed 302, SHA-256/size, ZIP extraction, hidden PowerShell swap, 20,480-byte GUI test executable copied and relaunched (marker 'restarted'), port freed, workdir removed",
+          "round 11 updater check against real GitHub HTTPS API: latest v1.1.1 has only WinForms assets -> 'Hay v1.1.1, pero no contiene un paquete compatible.' and no install offered; mock 404 -> 'No hay una release publicada'; real GitHub check repeated from the release via palette app.updates"
+        ],
+        "notVerified": [
+          "physical keyboard and screen reader (Tab/Shift+Tab traversal and Space/Return activation were validated with Win32 key messages and focus-ring captures in Opciones; a physical keyboard and a screen reader were not used)",
+          "interactive tray menu actions (Mostrar, Iniciar/Detener servidor, Salir) and left-click on the tray icon (tray creation, close-to-tray, --minimized hiding and clean exit were verified; the icon/menu itself is not automated)",
+          "Windows MessageBoxW shown for a duplicate instance (suppressed in QA/dev/--minimized; duplicate launches in QA used --minimized)",
+          "start-with-Windows tested only against a redirected test registry key, not a real Windows sign-in; real HKCU Run key (both Rust and WinForms values) was verified untouched",
+          "keep-awake measured only through log transitions and API return values, not actual PC sleep/suspension; 2 s polling (up to ~2 s lag)",
+          "native folder picker IFileOpenDialog (compiles and uses COM STA; not opened in QA because it is a visible modal); manual cancel and UNC/long paths untested",
+          "typing a new device name in Nombre en la TV (validation unit-tested; WM_CHAR does not reach winit for that field; APLICAR unchanged tested)",
+          "typing in the Activity search field (filter logic and focus verified; palette typing WAS exercised with key messages)",
+          "real Windows ACL denying root listing (error classification tested)",
+          "Android player/TV interoperability (local HTTP/SSDP tests and simulated Player UA only)",
+          "software renderer on-screen presentation; OSD NORMAL on this PC's OpenGL windows is environmental",
+          "thumbnails for all 29 formats/codecs (BMP/JPEG/PNG/MP4 verified on this PC; audio and unsupported handlers have no artwork by design)",
+          "technical metadata for all 29 formats (WAV PCM and MP4 H.264/AAC verified on this PC; other codecs covered by pure vectors only)",
+          "auto-rescan against a real SMB/UNC share, reparse roots, or large continuous copies; folder-waiting auto-start against a real USB/network drive; dead UNC path blocking behaviour",
+          "settings.json save retry after transient sharing violation (app reports error, reverts memory and preserves old file, but does not retry)",
+          "Carpetas page with --media override: shows saved folders plus note while server keeps serving --media for the session",
+          "palette: hover does not move selection; Tab/Backtab trapped but untested physically; background timers keep running; closes only via Esc/Ctrl+K/backdrop/command, not deactivation; 11 rows fit at 690 px with content-driven height, no internal scroll if catalog grows",
+          "real clipboard copy to the Windows clipboard (QA redirected copy to a file); actual OS clipboard read-back not exercised",
+          "real update from a newer published native GitHub release (v0.1.0 is now the latest native release; real API check, mock 302 with the real packaged ZIP as v0.2.0, SHA-256, safe ZIP extraction, swap and relaunch of the real release offscreen were verified); updater launching VibeDLNA-rs-Setup-*.exe not exercised",
+          "interactive Inno Setup wizard and code signing; silent install/uninstall, silent reinstall while the app is running (installer closes it and does not relaunch), installed LICENSE hash, shortcuts, installed run and cleanup were verified",
+          "Windows 10/clean-PC run, GitHub Actions execution of rust-windows.yml and a real update from a newer native GitHub release (GPL-3.0-only license decided and first native GitHub release v0.1.0 published 31-12-2026)",
+          "trusted Authenticode certificate and signing in CI (optional signing path tested with a temporary self-signed cert + DigiCert timestamp; final artifacts are unsigned)",
+          "updater failure for an unwritable target directory (covered by can_write_directory in code, not E2E); updater launching VibeDLNA-rs-Setup-*.exe still untested",
+          "scrollbar touch drag, click on the track to jump, and drag E2E in Actividad/Carpetas (share the same ScrollThumb component); 12 px hit area overlaps the right edge of each list",
+          "live system theme against the real HKCU Personalize key (E2E used redirected VIBEDLNA_RS_QA_THEME_KEY); up to 2 s refresh lag; no System selector in the UI (System only via settings.json); fallback to dark if registry read fails"
+        ],
+        "e2eServer": [
+          "release: window off-screen, SSDP off, autoStartServer false; HTTP down before click",
+          "release: real click INICIAR SERVIDOR -> description.xml 200 with configured UDN; Browse 200 with Peliculas | Musica | Series",
+          "release: click DETENER SERVIDOR -> port closed; WM_CLOSE exits cleanly",
+          "debug: autoStartServer true -> description/Browse 200 and port released on close",
+          "round 3 release: real Windows Shell thumbnails for a QA JPEG 640x360, PNG 400x400 and H.264/AAC MP4 (320x180); three JPGs cached and served with immutable headers; Range ignored (200 full); unknown checksum 404; albumArtURI in DIDL for photos; clean close and port released",
+          "round 3 release: auto-rescan with autoScan true, initial Browse R:0 = uno / UpdateID 1; creating dos.mp4 changed to dos | uno / UpdateID 2, stable at 2 after 900 ms; clean close",
+          "round 3 release: INICIAR SERVIDOR -> description 200 / Browse 200 with three roots; DETENER SERVIDOR -> port closed; WM_CLOSE clean",
+          "round 3 debug: same thumbnail, auto-rescan and toggle flows passed off-screen with isolated --data-dir cache",
+          "round 4 debug: real MP4 H.264/AAC mono (1 s) -> index DurationTicks=10000000 and Technical (640x360, 205056 bps, 30000 milli-fps, H264, AAC tag, 1 channel); Browse R:1 emitted duration 0:00:01.000, resolution 640x360, bitrate 25632, nrAudioChannels 1, dc:description H.264 / AAC 1.0 and albumArtURI; photos had no technical attributes and two albumArtURI; clean close",
+          "round 4 opt-in: Shell metadata WAV 0.45 s stereo -> 4500000 ticks + 2 channels; MP4 fixture -> 10000000 ticks, 640x360, 205056 bps, H264/AAC 1 channel; nonexistent path -> default",
+          "round 4 release: real MP4 metadata end-to-end (index DurationTicks=10000000; DIDL duration 0:00:01.000, resolution 640x360, bitrate 25632, nrAudioChannels 1, dc:description H.264 / AAC 1.0, albumArtURI); thumbnails JPEG/PNG/MP4 still served; auto-rescan UpdateID 1->2; start/stop buttons; clean close",
+          "round 5 debug: Player UA Browse R:0 + GET Range bytes=14000-28142 of clip-real.mp4 -> 206 (14143 bytes); clean WM_CLOSE; seguir-viendo.json has PlayerId 4f1ca92e, Percent 49.7, PositionMs 497, DurationMs 1000, updated UTC; reproductores.json has Key player|4f1ca92e, Kind VibeDlnaPlayer, Name VibeDLNA Player / Hisense 65A6, Ip 127.0.0.1; both JSON in the isolated data dir and UTF-8",
+          "round 5 release: same activity E2E on the final artifact artifacts/rust-fase2/vibedlna.exe (14828032 bytes, rebuilt after the step-3 UI change); clean close and both JSON files persisted",
+          "round 5: step-3 detail string present in the release binary (UTF-8); three fase-2 client captures regenerated from the QA framebuffer with the wrapped detail; title crop unchanged",
+          "round 6 debug: autoStartServer true with a single configured folder missing -> no HTTP; creating the folder with clip-real.mp4 auto-started the server (description 200); Browse('0') listed USB and inside aparece; removing the folder emptied the root; recreating it with vuelve.mp4 listed USB + vuelve; WM_CLOSE clean and port free",
+          "round 6 release: same folders/auto-start E2E on artifact artifacts/rust-fase2/vibedlna.exe (14852608 bytes); identical output; activity E2E repeated on the release (49.7 %, two JSON files)",
+          "round 6 debug regressions: start/stop buttons, activity, new-file auto-rescan UpdateID 1->2 stable, and real metadata E2E all passed",
+          "round 7 release: app_r7_log.ps1 (isolated --data-dir, port 18217, SSDP off) with a pre-existing 1584000-byte VibeDLNA.log -> first message rotated it to VibeDLNA.previous.log (1584000 bytes); new log 8 lines / 618 bytes, all matching 'yyyy-MM-dd HH:mm:ss  message', containing App lista, Iniciando, Servidor iniciado, VLC abrio, Hisense abrio, reproduce clip-real (360p H.264), 416, Servidor detenido; activity JSON in data dir; clean close and port released",
+          "round 7 release regressions: app_r2_toggle (new button coordinate y=149), app_r5_activity, app_r6_folders, app_r4_metadata all passed",
+          "round 7 QA build snapshots (real framebuffer, off-screen): Inicio dark/light/empty regenerated with nav bar and adjusted heights; Actividad and Reproductores dark/light captured with real QA library and real HTTP activity (Browse x2, Range GET, 416, mtime-touch auto-rescan); visual review both themes",
+          "round 7 QA build interaction: real Win32 click on 'Errores' pill -> 1 of 7 rows, count '1 DE 7'; Reproductores with autoStartServer=false -> saved players/resume shown, no 'Viendo', status 'SERVIDOR DETENIDO - ULTIMOS DATOS GUARDADOS'; 15 players / 14 resume entries -> compact rows, visible scrollbar, no overflow",
+          "round 8 debug+release: Carpetas/Opciones E2E (release starts at Inicio, clicks CARPETAS): images off -> protocol without image/ and 0 Fotos children; remove Fotos -> root only Peliculas and log; last share type protected; autoScan off/on with UpdateID 1->1 vs 1->2 and rescan log; autoStart saves without restart; APLICAR with unchanged name; locked settings.json -> error logged, disk/memory unchanged, no restart, retry after unlock persists and restarts; clean close and port released",
+          "round 8 release regressions: app_r7_log (8 lines/618 B, rotation of 1,584,000 B, format and phrases OK), app_r2_toggle, app_r4_metadata, app_r5_activity, app_r6_folders",
+          "round 9 debug+release palette E2E (off-screen, hidden console, Win32 clicks and WM_KEYDOWN/UP key messages): nav trigger + click row Detener servidor stops HTTP; Ctrl+K + PageDown + Enter starts server; palette + Down + Enter -> Carpetas and QUITAR Fotos; Escape + 3 Right arrows -> Opciones autoStart toggle; type 'detener' + Enter filters and stops server; backdrop click closes without action; clean WM_CLOSE and port released",
+          "round 9 release regressions: app_r7_log (rotation, 8 lines/618 B), app_r2_toggle, app_r4_metadata, app_r5_activity, app_r6_folders and app_r8_release_settings all passed",
+          "round 9 Activity filter arrows: click Todo + 3 Right arrows -> Servidor active, 3 server rows compact at top (QA snapshot)",
+          "round 10 release startup E2E: single instance with shared --data-dir (second launch with --minimized exits 0, first stays alive and serving), clean close releases mutex and port, third launch starts; real clicks on Opciones toggle Abrir con Windows -> settings true + redirected registry value '\"<exe>\" --minimized' under value VibeDLNA-rs, relaunch reads registry (one click turns it off and deletes value); real Rust and WinForms Run values untouched",
+          "round 10 release tray E2E (QA_TRAY=1, offscreen): WM_CLOSE hides window while process and HTTP stay alive and log records 'La app quedo en el area de notificacion.'; --minimized starts with no visible window but HTTP alive; minimizeToTray=false closes cleanly (exit 0, port free) with tray active",
+          "round 10 release keep-awake E2E: listen with Player UA + Range (206) enables ES protection and logs 'PC despierto...'; stopping server releases it and logs 'El PC vuelve a seguir el plan de energ...'; Opciones toggle saves keepAwake=false",
+          "round 10 release regressions: palette/keys E2E, app_r8_release_settings, app_r7_log (8 lines/618 B rotation), app_r2_toggle, app_r4_metadata, app_r5_activity, app_r6_folders all passed",
+          "round 11 QA and release copy: mock Python release server with 302 redirect and SHA-256; app.updates and server.copy checked; install replaced only a copy in D:\\VibeDLNA-QA, relaunched test GUI marker, freed port 8210 and cleaned %TEMP%\\VibeDLNA-rs-Update",
+          "round 11 release: auto-check when clicking OPCIONES with VIBEDLNA_RS_QA_UPDATE_AUTOCHECK=1, mock install; palette app.updates and server.copy against real GitHub via a release copy; window offscreen",
+          "round 12: package-release.ps1 validated version and generated ZIP/installer/hashes; version mismatch rejected; portable ZIP extracted and run; silent installer install/run/uninstall clean (WinForms untouched); real packaged ZIP used as mock updater release relaunched the real release offscreen; workflow YAML valid, WinLibs URL+SHA-256 checked",
+          "round 13: 8 updater failure scenarios passed (3 check + 5 install) with expected messages, app alive, target exe hash/mtime unchanged, no relaunch and clean update temp; optional Authenticode signing verified on copies with a temporary self-signed cert and DigiCert timestamp, then cert removed and final unsigned artifacts rebuilt",
+          "round 14: scrollbar drag with mouse in both Reproductores panes (before/after captures; top went from Sala 13 to Sala 6, thumbs at end); live system theme dark baseline -> light capture via test registry key, 1->0 round trip, explicit Light stops sync, real Windows preference untouched; release/package/installer/self-update rebuilt and re-verified with new final ZIP",
+          "round 15: Tab/Shift+Tab traversal with Win32 messages on the real window (Opciones): theme button, keepAwake, minimizeToTray, startWithWindows (redirected test key), Buscar ahora (unreachable API) and autoStartServer; focus-ring QA captures; no code or artifact changes"
+        ],
+        "updaterAndClipboard": {
+          "check": "updater.rs: WinHTTP (proxy automatico, WINHTTP_FLAG_SECURE, redirect policy ALWAYS, timeouts 10/15/30/30 s), GitHub latest release JSON parsed with serde_json; Version parse mirrors .NET TryParseVersion (optional v, '-' suffix stripped, 2-4 numeric components)",
+          "assetPolicy": "only native assets accepted: VibeDLNA-rs-windows.zip, VibeDLNA-rs-Setup-*.exe, vibedlna.exe; WinForms VibeDLNA-windows.zip / VibeDLNA-Setup-*.exe intentionally rejected; production URLs must be HTTPS on github.com/api.github.com/objects.githubusercontent.com/release-assets.githubusercontent.com",
+          "messages": "No hay una release publicada todavia. | No se pudo consultar GitHub en este momento. | La release mas reciente de GitHub no tiene una version valida. | VibeDLNA esta actualizada (vX). | Hay vX, pero no contiene un paquete compatible. | Hay una actualizacion disponible: vX. | Actualizacion iniciada. VibeDLNA se reiniciara en unos segundos. | No se pudo iniciar el actualizador. | El paquete descargado no coincide con el tamano publicado. | La verificacion SHA-256 del paquete fallo. | El ZIP no contiene vibedlna.exe. | El formato del paquete no es compatible.",
+          "install": "download to %TEMP%\\VibeDLNA-rs-Update\\<unique>; verify declared size and SHA-256; own ZIP reader (central directory, stored/deflate, CRC32, path traversal/drive/absolute rejection, duplicate create_new, 256 MiB per entry, 512 MiB total, no ZIP64); find shortest-path vibedlna.exe; writable target probe; hidden PowerShell apply-update.ps1 waits up to 90 s, retries copy 30x, relaunches target, removes workdir; app calls quit_event_loop after 'started' so main stops server and exits; direct .exe portable supported, VibeDLNA-rs-Setup-*.exe launched as installer (unexercised)",
+          "clipboard": "platform::copy_text_to_clipboard: OpenClipboard (10 x 20 ms retries), EmptyClipboard, GlobalAlloc(GMEM_MOVEABLE)/GlobalLock, SetClipboardData(CF_UNICODETEXT), CloseClipboard; command copies server.description_url() or http://<local ip>:8210/description.xml when stopped; logs 'Direccion copiada.' and updates options note if Opciones is visible (no global toast); VIBEDLNA_RS_QA_CLIPBOARD_FILE redirects write to a file for QA",
+          "qaEnv": [
+            "VIBEDLNA_RS_UPDATE_API_URL=http://127.0.0.1:<port>/releases/latest (mock only; loopback HTTP allowed only when API override is loopback HTTP)",
+            "VIBEDLNA_RS_QA_UPDATE_AUTOCHECK=1 (forces auto-check in QA; otherwise QA skips it)",
+            "VIBEDLNA_RS_QA_CLIPBOARD_FILE=<file> (isolates clipboard copy in QA)"
+          ],
+          "limits": "no native GitHub release exists yet, so no real end-to-end update from GitHub; tested with real API check + real WinForms-release rejection + mock release/302/install/relaunch with a test GUI exe; installer asset path unexercised; real clipboard not read/written in QA; swap script does not preserve launch arguments; updater ZIP has no ZIP64; failure after replacement starts leaves original process exited (same as WinForms)",
+          "failures": "Round 13: 8 local-mock failure scenarios verified (invalid tag, API 500, invalid JSON, wrong SHA-256, wrong size, ZIP without vibedlna.exe, invalid ZIP, asset 500); see verification.updaterFailures."
+        },
+        "packaging": {
+          "script": "rust/scripts/package-release.ps1: reads [workspace.package].version from Cargo.toml, optional -Version must match, fmt --check, test --workspace, build release, verifies --version and VersionInfo, stages LEEME.txt (from packaging/LEEME.txt @VERSION@), TERCEROS.txt, OFL-Chivo.txt, OFL-ChivoMono.txt, creates Compress-Archive ZIP, compiles Inno Setup (fails if missing unless -SkipInstaller), writes .sha256 files and SHA256SUMS.txt (ASCII, lowercase)",
+          "installer": "rust/installer/VibeDLNA-rs.iss: Inno Setup 6.7.3, Spanish.isl, AppId {C7E4B0F2-4D5A-4E8B-9A3C-1F6D2B7E9C44}, AppName 'VibeDLNA nativo', DefaultDirName {localappdata}\\Programs\\VibeDLNA-rs, own Start Menu group, optional desktop task unchecked, x64compatible, lowest privileges, icon assets/app.ico, CloseApplications=yes, LicenseFile=LICENSE (shows GPLv3 before install), files exe + LICENSE + LEEME + TERCEROS + OFL texts; deliberately separate from the WinForms installer while both coexist",
+          "artifacts": "artifacts/rust-release/ (gitignored, published as release v0.1.0 assets): vibedlna.exe 16,312,320 B; LICENSE 35,149 B; LEEME.txt 1,868 B; TERCEROS.txt 1,445 B; OFL-Chivo.txt; OFL-ChivoMono.txt; VibeDLNA-rs-windows.zip 8,181,287 B + .sha256; VibeDLNA-rs-Setup-0.1.0.exe 7,857,050 B + .sha256; SHA256SUMS.txt (656 B, 8 entries, all verified). Final files unsigned (NotSigned).",
+          "e2e": "portable ZIP extracted and run offscreen (HTTP 200, clean close); silent install into D:\\VibeDLNA-QA\\installed-app (files/hash, uninstall registry entry VibeDLNA nativo 0.1.0, Start Menu shortcuts, installed run HTTP 200, clean close), silent uninstall removed files, shortcuts and registry; WinForms install, uninstall entry and Run value untouched; self-update served the real packaged ZIP as release v0.2.0 through redirect 302 and replaced/relaunched a release copy offscreen (PID 30292 -> 15384, left=-4000, new mtime, HTTP active, workdir clean, clean close); round 16: silent reinstall over the running installed app (installer closes it, replaces the exe, exits 0 in 2.6 s, no relaunch, HTTP down; silent uninstall cleans up); final artifacts re-passed portable, silent install/uninstall, self-update with the real ZIP, live system theme and Tab/Shift+Tab E2E; round 17 (GPL-3.0-only release): final rebuild; ZIP contains vibedlna.exe, LICENSE (35,149 B), LEEME.txt, TERCEROS.txt and OFL texts; silent install leaves LICENSE with SHA-256 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986; portable, silent install/uninstall, real-ZIP self-update and reinstall-while-running E2E re-passed; 5 of 14 screenshots regenerated (Inicio dark/light/empty, Opciones dark/light) for the new release texts and visually reviewed; release v0.1.0 published from these verified artifacts.",
+          "ci": "`.github/workflows/rust-windows.yml`: on push main and tags v0.*, PR main, workflow_dispatch; permissions contents: read; rustup GNU toolchain; actions/cache for C:\\WinLibs; WinLibs 16.2.0 zip URL with pinned SHA-256; VIBEDLNA_MINGW_BIN via GITHUB_ENV; choco innosetup; rust/scripts/package-release.ps1; uploads artifacts/rust-release/* as VibeDLNA-rs-windows. It does not create tags or releases. `.github/workflows/build-windows.yml` (WinForms) uses tags-ignore v0.* so a native tag cannot publish a WinForms release. The v0.1.0 release is published from the locally verified artifacts.",
+          "limits": "release v0.1.0 under GPL-3.0-only (LICENSE in ZIP and installer; installer shows license page); final artifacts unsigned and no trusted code-signing certificate yet, so the signing path was only verified with a self-signed cert (untrusted chain); silent install/uninstall, installed LICENSE hash and silent reinstall while the installed app is running tested (installer closes the app, replaces files, does not relaunch; about 2.5 s), not interactive wizard, not updater launching installer asset; real update from a newer published native release and Windows 10/PC clean untested; GitHub Actions execution of rust-windows.yml handled at publication; WinForms and native installers coexist with separate AppIds and dirs; updater failure path for unwritable target directory not E2E-tested (can_write_directory).",
+          "signing": "package-release.ps1 -SigningCertificateThumbprint <thumb> [-AllowUntrustedSigningCertificate]: finds a CodeSigning cert with private key in Cert:\\CurrentUser\\My or Cert:\\LocalMachine\\My; Set-AuthenticodeSignature with SHA-256 and DigiCert timestamp signs artifacts/rust-release/vibedlna.exe before the ZIP and the Inno Setup installer after ISCC; hashes/SHA256SUMS computed after signing; status must be Valid unless -AllowUntrustedSigningCertificate is given (test only). Tested with temporary self-signed CN=VibeDLNA Build Self-Signed Test: exe 16,297,496 B, installer 7,842,936 B and the exe inside the ZIP were signed and timestamped; Status UnknownError due to untrusted self-signed root (expected); certificate removed and final artifacts rebuilt unsigned."
+        },
+        "updaterFailures": {
+          "script": "app_r13_updater_failures.ps1 + r13_make_fixtures.py + r13_mock_server.py (dynamic Python mock on 127.0.0.1:18311, 8 scenarios, release copy in D:\\VibeDLNA-QA\\fails-app)",
+          "checkScenarios": "badtag -> 'La release mas reciente de GitHub no tiene una version valida.'; servererror HTTP 500 and badjson -> 'No se pudo consultar GitHub en este momento.'; app stays alive and serving, no download started",
+          "installScenarios": "badsha (correct size, wrong digest) -> SHA-256 failure; badsize -> size mismatch; missingexe (valid ZIP without vibedlna.exe) -> 'El ZIP no contiene vibedlna.exe.'; badzip (not a zip with matching digest) and asset500 -> 'No se pudo descargar o preparar la actualizacion.'; in all five the app stayed alive and serving, no relaunch, test exe hash and mtime unchanged, no other vibedlna process, temp update dir clean",
+          "limits": "mock local; not a real published release; no E2E for unwritable target directory"
+        },
+        "scrollAndTheme": {
+          "scroll": "ScrollThumb 12 px hit area / 3 px thumb; drag + wheel; content-y <=> Flickable in Players, Resume, Activity, Folders; E2E app_r14_scroll.ps1 with 15 players and 14 resume entries; before/after QA captures; lists moved from Sala 13 to Sala 6 at top and thumbs to bottom.",
+          "theme": "refresh_system_theme on 2 s timer while settings.theme == System; platform::system_prefers_dark reads AppsUseLightTheme (QA override VIBEDLNA_RS_QA_THEME_KEY); logs Tema del sistema: claro/oscuro.; explicit toggle stops sync; E2E app_r14_theme.ps1: dark baseline, live dark->light visual capture, 1->0 round trip, explicit Light saved and later test-key changes ignored, real Windows key unchanged, test key removed.",
+          "limits": "scroll drag tested only with mouse in Reproductores (same component elsewhere); no touch drag or track click; theme has up to ~2 s lag, falls back to dark on read failure, no System selector in UI, E2E used a redirected test key; static screenshots unchanged (idle thumb looks identical)."
+        },
+        "keyboardTraversal": {
+          "order": "Slint window tree order: theme button -> nav tabs -> palette trigger -> page controls (measured in Opciones: name input, APLICAR, autoStartServer, Buscar ahora, startWithWindows, minimizeToTray, keepAwake; wrap-around at both ends).",
+          "activation": "Space/Return on ActionButton, ToggleSwitch, NavTab and CommandTrigger; text inputs receive Space as text; palette rows with arrows+Enter.",
+          "verified": "app_r15_keyboard.ps1: Tab + Space theme dark->light; Tab+Shift+Tab+Space light->dark; Shift+Tab from no focus sequence keepAwake=true, minimizeToTray=false, startWithWindows=true (+ test registry '\"<exe>\" --minimized'), Buscar ahora (check log + unreachable-API error), autoStartServer=false; Tab x11 + Space autoStartServer=false. Focus-ring QA captures r15-focus-theme.png and r15-focus-toggle.png.",
+          "limits": "Win32 key messages, not physical keyboard; screen reader untested; palette traps Tab/Shift+Tab; order not configurable and only Opciones exercised in E2E (other sections share the same components)."
+        },
+        "reinstallWhileRunning": "round 16: silent install into D:\\VibeDLNA-QA\\installed-running-app, installed release started offscreen with isolated QA data and HTTP 200 (PID 5624); second installer run with /VERYSILENT /SUPPRESSMSGBOXES /NORESTART exited 0 in 2.6 s, the old app process was gone, no vibedlna process or relaunch remained, installed exe hash matched the package, HTTP was down, and the following silent uninstall removed files and directory; installer closes the running app and does not relaunch it. Log: %TEMP%\\vibedlna-rust-qa\\vibedlna-r16-install-running.log",
+        "publication": "Release normal v0.1.0 publicada el 31-12-2026 en https://github.com/SPxMM3R1/VibeDLNA/releases/tag/v0.1.0 como app aparte que convive con WinForms 1.1.1; GPL-3.0-only (LICENSE en la raiz, en el ZIP y en el instalador); sin firma Authenticode; assets = todos los archivos de artifacts/rust-release (instalador, ZIP, exe, LICENSE, LEEME, TERCEROS, textos OFL, .sha256 y SHA256SUMS.txt con 8 entradas). Tag v0.1.0 en el commit de publicacion; workflow de Rust solo en tags v0.* y build-windows.yml con tags-ignore v0.* para no crear una release WinForms. Publicacion desde artefactos locales verificados; el workflow de Rust sube sus propios artefactos."
+      },
+      "renderer": "Slint 1.19.1 default winit+OpenGL; software renderer verified via in-app snapshot. OpenGL windows on this PC show an environment NVIDIA OSD NORMAL; not part of the UI and absent from framebuffer snapshots.",
+      "license": "GPL-3.0-only (LICENSE en la raiz); Slint 1.19.1 en modalidad GPLv3; textos OFL de Chivo y Chivo Mono; la release v0.1.0 se publica sin firma Authenticode.",
+      "accessibility": "Contraste WCAG calculado; texto funcional >= 11 px (solo insignia de version a 10 px); foco interior de 2 px; focus-action crema; texto sobre naranja al 100%; EN CURSO con Theme.danger; layout minimo 1080x690 verificado.",
+      "screenshotsNote": "Round 17 (2026-12-31): 14 images; 5 regenerated after the UI text update for the release: Inicio (oscuro, claro, vacio) now shows 'Fase 5 · release 0.1.0 publicada' and step 5 'Quedan PC limpio y firma'; Opciones (oscuro, claro) shows the new Acerca de note ('Release v0.1.0 publicada; quedan PC limpio y firma'). All 5 visually reviewed. Carpetas, Reproductores, Actividad, paleta and the title-bar crop are unchanged from earlier rounds. All captures come from the real app framebuffer (winit), off-screen; QA fixture deleted afterwards; real %APPDATA%/%LOCALAPPDATA%, Windows theme preference and real Run key untouched.",
+      "phase2Server": {
+        "status": "servidor, miniaturas/calentamiento Windows Shell, metadatos tecnicos, actividad 1.1.0, auto-rescan robusto y registro VibeDLNA.log implementados; pantallas de Inicio, Reproductores y Actividad conectadas a datos reales; faltan Carpetas/Opciones, validacion SMB real, interruptor de autoScan y validacion TV",
+        "modules": [
+          "catalog.rs",
+          "dlna_xml.rs",
+          "http.rs",
+          "ssdp.rs",
+          "dlna_server.rs"
+        ],
+        "routes": [
+          "/",
+          "/description.xml",
+          "/rootDesc.xml",
+          "/ContentDirectory/scpd.xml",
+          "/ConnectionManager/scpd.xml",
+          "/ContentDirectory/control",
+          "/ConnectionManager/control",
+          "/media/<id>/<nombre>"
+        ],
+        "ssdp": "alive cada 60 s, byebye, M-SEARCH; prueba de humo real opt-in superada (5 respuestas, stop)",
+        "pending": [
+          "pantallas de Carpetas y Opciones (selector de carpetas, tipos compartidos, interruptor de autoScan, autoarranque, tema de sistema)",
+          "teclado completo (flechas, arrastre de la barra) y busqueda escrita con teclado real",
+          "auto-rescan en SMB/UNC real, raices reparse y copias grandes",
+          "prueba con Player Android/TV (descubrimiento, Browse paginado, reproduccion, seek, reanudacion, miniaturas, metadatos, actividad, UpdateID)"
+        ],
+        "decisions": [
+          "IDs numericos = indice actual (como WinForms)",
+          "orden Rust por minusculas Unicode vs colacion cultural .NET (pendiente fijar)",
+          "directorios reparse omitidos en Browse (divergencia de seguridad)",
+          "errores Browse 500+501 y accion desconocida 200+401 como WinForms",
+          "actividad: JSON propios en la carpeta de datos Rust (seguir-viendo.json, reproductores.json), PascalCase, fechas UTC Z, sin importar los de WinForms",
+          "auto-rescan: supervisor con linea base sincrona y armado antes del escaneo inicial; raices ausentes vigiladas; sondeo de red cada 10 s; la app espera carpetas cada 1 s y autoarranca (WinForms cada 5 s y reinicia el servidor al aparecer todas)"
+        ],
+        "ui": {
+          "window": "VibeDLNA - Fase 2",
+          "chip": [
+            "SERVIDOR EN LÍNEA",
+            "SERVIDOR DETENIDO",
+            "SIN SERVIDOR"
+          ],
+          "primaryAction": [
+            "INICIAR SERVIDOR",
+            "DETENER SERVIDOR"
+          ],
+          "secondaryAction": "REESCANEAR (signal-ghost)",
+          "heroStates": [
+            "BIBLIOTECA AL AIRE",
+            "BIBLIOTECA LISTA",
+            "SIN CARPETAS TODAVÍA"
+          ],
+          "qaSsdpOff": "VIBEDLNA_RS_QA_NO_SSDP=1",
+          "portConflict": "Rust app and WinForms must not use port 8210 simultaneously",
+          "step3Detail": "SSDP, medios, miniaturas, metadatos y actividad (paso 3 en dos líneas con StepRow.wrap-detail)",
+          "waitingForFolders": "sin pantalla nueva: mientras falta la carpeta se mantiene el escaneo/estado existente; al aparecer arranca el servidor y se anuncia el escaneo"
+        },
+        "thumbnails": {
+          "provider": "IShellItemImageFactory (Shell 640x360, THUMBNAILONLY|BIGGERSIZEOK), GDI BGRA->RGB, center crop 16:9, bicubic to 320x180, JPEG quality 86",
+          "cache": "%LOCALAPPDATA%\\VibeDLNA-rs\\ThumbnailCache (VibeDLNA-rs-dev in dev; <data-dir>\\ThumbnailCache with --data-dir; VIBEDLNA_RS_CACHE_DIR override)",
+          "index": "index.json PascalCase array Path/Length/LastWriteUtcTicks/Checksum, atomic tmp+rename; no WinForms cache sharing",
+          "hash": "SHA-256 of full content, 64 lowercase hex, 128 KiB buffer; reuses JPG by content",
+          "warmup": "2 workers, skips unshared kinds, symlinks and reparse dirs; max 500-char failure notice per path; stopped and joined on rescan/close",
+          "didl": "upnp:albumArtURI absolute base/thumbnail/<hash>.jpg only when index current and JPG non-empty; containers never get artwork",
+          "http": "GET/HEAD /thumbnail/<64 hex>.jpg (case-insensitive .jpg, query ignored, Range ignored -> 200 full); image/jpeg; Cache-Control public, max-age=31536000, immutable; Content-Disposition inline filename=thumbnail.jpg; Last-Modified; no ETag/Accept-Ranges; 404 text/plain Not found",
+          "verified": "ignored Shell test (BMP -> 320x180 JPEG, quadrants/colors) passed; app E2E generated real thumbnails for JPEG, PNG and MP4 and served them"
+        },
+        "autoRescan": {
+          "source": "ChangeWatcher supervisor: preparacion sincrona (presencia, huella y armado nativo) + hilo supervisor; por raiz local existente FindFirstChangeNotificationW (recursive; name/dir/last-write/size)",
+          "debounceMs": 150,
+          "trailingRetry": "up to 20 x 50 ms while rescan_state is throttled (500 ms)",
+          "rootCheckMs": 500,
+          "remotePollMs": 10000,
+          "polling": "UNC paths or mapped drives with GetDriveTypeW == DRIVE_REMOTE (also force_polling in tests); snapshot hash of paths, kind, size and mtime, skipping symlinks and reparse points; no file contents read",
+          "rootLifecycle": "watches all configured roots including missing ones; a root that appears triggers rescan and arms native watching; a root that disappears triggers rescan/removal; a root that returns re-arms. A native worker that exits while the root still exists reports once and falls back to polling",
+          "startup": "DlnaServer::start builds state with an empty library, arms the watcher (synchronous baseline) before the initial scan, queues notifications during initialization, scans, starts video count, then the HTTP thread, warmup and SSDP; clients never see the placeholder library",
+          "callback": "on_library_changed -> Slint event loop -> silent start_scan; pending single refresh if UI was already scanning",
+          "appWaitingForFolders": "should_wait_for_folders: autoStartServer true, configured folders non-empty, none existing at launch -> 1 s Slint Timer; when folders_can_start turns true, start_server_with_ui (same path as the main button) starts the server and announces a scan. Manual stop cancels waiting. If a server is already running, a newly appearing root is added by the watcher rescan without restarting",
+          "appSetting": "autoScan (imported from AutoRescanLibrary, default true); no UI toggle yet",
+          "limitations": [
+            "remote changes may take up to 10 s to notify; each poll walks the tree (cost on large SMB shares)",
+            "no real SMB/UNC, reparse-root or large-copy validation; polling verified with force_polling on local folders",
+            "a change that appears and reverts between two polls is not seen",
+            "UNC/mapped-drive classification is computed when the watcher is built",
+            "folder waiting and is_dir checks in startup/button are synchronous on the UI thread; a dead UNC path can block until the Windows timeout",
+            "no autoScan toggle in the UI"
+          ],
+          "verified": "6 watcher unit tests (snapshot hash, UNC detection, polling root lifecycle, stable baseline, native appear/disappear/reappear with re-arm, fast stop); 2 HTTP integration tests (folder appearing after start; root removed and re-admitted); 1 app unit test; debug and release app E2E with missing folder -> auto-start, remove -> empty root, recreate -> new content; regressions for buttons, activity, rescan and metadata"
+        },
+        "metadata": {
+          "fields": "duration ticks (System.Media.Duration), Width/Height, TotalBitrateBits, FrameRateMilli, VideoFourCc, VideoCompression, AudioFormat, AudioChannels",
+          "didl": "res@duration H:MM:SS.mmm, res@resolution WxH, res@bitrate bits/8 bytes/s, res@nrAudioChannels, dc:description with codecs and 1.0/2.0/5.1/7.1 layout; attributes omitted when unknown; images have no technical attributes",
+          "index": "DurationTicks (-1 not probed, 0 unknown, >0 ticks) and Technical (PascalCase) added; old round-3 index entries are completed on next warmup",
+          "provider": "WindowsMediaProbe: one IPropertyStore per file (GPS_DEFAULT), strict VT_UI4/VT_UI8/VT_LPWSTR reads, PropVariantClear guard, COM MTA per call; never panics",
+          "when": "only inside ThumbnailCache::get_or_create during warmup, before thumbnail generation; technical deduped by checksum; images skip probe; Browse and HTTP never probe",
+          "verified": "6 pure media_description tests, 4 cache metadata tests, 2 windows_media unit tests, 1 new HTTP DIDL metadata test and real Shell WAV/MP4 tests; app E2E emitted H.264/AAC 1.0 with duration/resolution/bitrate/channels",
+          "limitations": [
+            "only System.Video.TotalBitrate is read (not System.Audio.Bitrate), parity with WinForms",
+            "PCM WAV has no codec name so dc:description is omitted",
+            "only WAV PCM and MP4 H.264/AAC verified with real files",
+            "duration > long.MaxValue treated as unknown",
+            "same length+mtime is not re-probed"
+          ]
+        },
+        "activity": {
+          "modules": [
+            "client_identity.rs",
+            "viewing.rs",
+            "activity_log.rs"
+          ],
+          "clientIdentity": "Player anchor regex VibeDLNA-Player/<ver> (<modelo>; <nombre>; id=<8 hex>) with id lowercased; VLC/Kodi case-insensitive prefix; otherwise Desconocido named by IP; key player|<id> or <Kind>|<IP>",
+          "rules": {
+            "watchingWindowSeconds": 15,
+            "logGroupWindowSeconds": 60,
+            "continueWatching": "only VibeDlnaPlayer; per player id + file; 7-day retention; <=95%; max 50; percent rounded to 0.1; position truncated to ms from cached duration ticks",
+            "knownPlayers": "30-day retention; saved immediately for a new player, at most every 30 s for updates, and flushed on server stop",
+            "messages": "folder: '<name> abrió <path> (<returned> de <total>)'; video: '<name> reproduce <title> (<quality>)'; 416: '<name> pidió un rango fuera del archivo · <file> (416)'"
+          },
+          "hooks": "ContentDirectory with valid XML notes the client; BrowseDirectChildren at starting index 0 for a non-root folder records the folder message; 416 records its phrase; a served GET of video updates watching/continue/group using cached duration and technical info without probing; HEAD, audio, images and thumbnails only note the client. Nothing is recorded for ConnectionManager, description/SCPD/landing, thumbnails, 404, invalid XML, OPTIONS or SUBSCRIBE.",
+          "persistence": "seguir-viendo.json and reproductores.json in the Rust data dir (%APPDATA%\\VibeDLNA-rs, -dev, or --data-dir); PascalCase schema, UTC RFC3339 Z timestamps, atomic tmp+rename, corrupt files ignored; activity_dir=None keeps memory-only; WinForms JSON neither imported nor touched",
+          "api": "DlnaConfig.activity_dir/activity_clock; DlnaServer::activity_snapshot()/viewing_activity(); ViewingActivity::{snapshot, watching_now, continue_watching, known_players, flush}; ActivityLog kinds/filters/500-entry session log (ported, not wired); app message_log keeps raw phrases in memory",
+          "limitations": [
+            "no Activity UI or VibeDLNA.log yet; ActivityLog and the app message_log are not wired together",
+            "plaintext JSON with IP, model/player id, paths and titles; no encryption; 7/30-day retention",
+            "synchronous JSON writes inside the viewing mutex on the HTTP thread (parity with WinForms); can add latency to every Player video GET",
+            "stop() does not wait for in-flight client requests; a late record can be lost after flush",
+            "with the server stopped the app has no ViewingActivity; showing continue watching/players needs a reader or an app-owned model in phase 3",
+            "folder message omitted if get_metadata fails; player messages use the short name for VibeDlnaPlayer",
+            "not validated with a real Android/TV player"
+          ],
+          "verified": "5 client_identity + 4 activity_log + 10 viewing unit tests; 4 HTTP integration tests (folder+player, watching/continue/416/persistence, persistence across restarts, cached duration/quality without probe); debug and final release E2E persisted Percent 49.7, PositionMs 497, DurationMs 1000 and player|4f1ca92e"
+        }
+      },
+      "phase3Ui": {
+        "status": "release v0.1.0 publicada (31-12-2026, GPL-3.0-only, sin firmar) como app aparte que convive con WinForms 1.1.1; cinco pantallas, Carpetas/Opciones persistentes, paleta Ctrl+K con 11 comandos, navegacion con flechas y Tab/Mayus+Tab validada, barra de desplazamiento arrastrable y tema del sistema en vivo cuando el ajuste es System; fase 4 casi cerrada con instancia unica, bandeja, cierre a bandeja, --minimized, inicio con Windows, mantener despierto, actualizador y portapapeles; fase 5 con ZIP, instalador, LICENSE, workflow de CI de Rust y firma Authenticode opcional. Faltan Windows 10/PC limpio, certificado de firma real, actualizacion real desde una release posterior, teclado fisico y lector de pantalla (Tab/Mayus+Tab validados), selector System en la UI y pruebas manuales de bandeja, portapapeles, dialogo nativo y nombre.",
+        "sections": [
+          "Inicio",
+          "Carpetas",
+          "Reproductores",
+          "Actividad",
+          "Opciones"
+        ],
+        "pendingSections": [
+          "Teclado fisico/Tab/lector",
+          "Portapapeles y actualizador"
+        ],
+        "navigation": "NavTab under the 64 px header, 42 px tall: INICIO / CARPETAS / REPRODUCTORES / ACTIVIDAD / OPCIONES, active tab in Theme.ink with 2 px Theme.signal underline; FocusScope + Space/Return; callbacks select-section. Internal section map fixed for QA: 0 Inicio, 1 Reproductores, 2 Actividad, 3 Carpetas, 4 Opciones. Right-aligned CommandTrigger (252x28 px) with search icon, 'Buscar o ejecutar' and 'Ctrl K' keycap opens the palette. A FocusScope around the nav bar captures Left/Right/Home/End, switches section and moves focus to the target tab; clicking a tab focuses it. Each NavTab exposes take-focus().",
+        "layout": "Inicio keeps full-bleed band + dark bay; band 144 px, bay 82 px, body padding 10/8; pages use 34 px Chivo 800 title, 13 px subtitle, rack panels with 8 px radius and 1 px border. Carpetas: two panels 386/495 px (COMPARTIDAS rows 64 px with LED, name, meta, chip and danger QUITAR; QUE SE COMPARTE with four ToggleRows). Opciones: two panels 610/495 px (SERVIDOR with name field + APLICAR, address and autoStart; ACERCA DE with app, version, data path and pending-Windows-tasks note).",
+        "actividad": {
+          "title": "ACTIVIDAD",
+          "subtitle": "Registro de esta sesión. El completo queda en <activity-log-path>.",
+          "filters": [
+            "Todo",
+            "Reproducción",
+            "Navegación",
+            "Servidor",
+            "Errores"
+          ],
+          "search": "250x32 px field with placeholder 'Buscar en el registro'; filters by message text only, case-insensitive, no accent folding",
+          "rows": "HH:MM:SS (Chivo Mono 11) / kind label (Chivo 11/700: Reproduce Theme.good, Navega Theme.ink, Servidor Theme.muted, Error Theme.danger) / message (Chivo Mono 12, word-wrap); newest first, max 500, separators 1 px",
+          "empty": "Todavía no hay movimientos en esta sesión. | Nada coincide con el filtro.",
+          "count": "SIN MOVIMIENTOS / N MOVIMIENTOS / N DE M",
+          "source": "in-memory ActivitySession fed by every server message and app message; it does not read older VibeDLNA.log content"
+        },
+        "reproductores": {
+          "title": "REPRODUCTORES",
+          "subtitle": "Equipos que pidieron algo a este servidor. Se reconocen por su identidad, no por el nombre.",
+          "status": "EN VIVO · SE ACTUALIZA CADA 2 S (active) | SERVIDOR DETENIDO · ÚLTIMOS DATOS GUARDADOS (inactive)",
+          "panels": [
+            "VISTOS EN LA RED (players, 54 px rows, LED, name, device · uuid short or IP, chip 'Viendo' or 'hace …')",
+            "SEGUIR VIENDO (note 'lo guarda cada reproductor', 58 px rows, title, folder · short player name, integer percent, 128x4 px progress bar)"
+          ],
+          "empty": "Ningún reproductor ha pedido nada todavía. | Nadie ha dejado nada a medio ver.",
+          "source": "DlnaServer::activity_snapshot() while active; load_saved_snapshot(activity dir) (read-only) while stopped; refreshed every 2 s only while visible"
+        },
+        "log": {
+          "file": "<data dir>\\VibeDLNA.log (+ VibeDLNA.previous.log)",
+          "format": "yyyy-MM-dd HH:mm:ss  message (local time via GetLocalTime, two spaces, LF, UTF-8 no BOM)",
+          "rotation": "before a write, if current size >= 1048576 bytes, rename to previous (replacing any previous); errors ignored; write is synchronous under a mutex",
+          "displayPath": "%APPDATA%\\VibeDLNA-rs\\VibeDLNA.log (-dev in dev) unless --data-dir/VIBEDLNA_RS_DATA_DIR, then the real path",
+          "appMessages": "App lista.; config load/import notes; Iniciando el servidor con N carpeta(s)…; Servidor iniciado en …; No se pudo iniciar…; Servidor detenido.; Falta alguna carpeta…; Las carpetas ya están disponibles…; theme/config save errors; all server on_message phrases"
+        },
+        "scroll": "Flickable (wheel and drag on content) + custom draggable ScrollThumb: 12 px hit area with a 3 px visual thumb in the same position as before (Theme.line-strong idle, Theme.ink on hover/pressed), shown only when content overflows. content-y is in-out and two-way bound (<=>) to the Flickable in Reproductores (Vistos en la red and Seguir viendo), Actividad and Carpetas; mouse drag moves the thumb and writes content-y within bounds; wheel over the bar scrolls. E2E: 15 players / 14 resume entries, before/after captures show lists scrolled from Sala 13 to Sala 6 at the top with thumbs at the bottom.",
+        "keyboardLimits": "ActionButton, NavTab, FilterChip, ToggleSwitch, CommandTrigger and palette rows support mouse + Space/Return (or Enter) + visible 2 px focus; palette adds Ctrl+K, arrows, PageUp/PageDown, Escape, Tab trap and typed query; nav tabs and Activity pills support Left/Right/Home/End with focus transfer. Round 15: Tab and Shift+Tab traversal verified with Win32 messages across the real window in Opciones: Tab lands on Cambiar tema (Space toggles dark/light); Tab+Shift+Tab returns to the same control; Shift+Tab from no focus wraps to keep-awake, then minimize-to-tray, start-with-Windows (redirected registry), Buscar ahora (update check) and autoStartServer; Tab x11 + Space reaches autoStartServer. Focus ring captured on the theme button and on a ToggleSwitch. Physical keyboard and screen reader were not tested. Dragging the custom scrollbar is implemented and mouse-tested in both Reproductores panes; touch drag, track click and other lists were not E2E-tested.",
+        "qaEnv": [
+          "VIBEDLNA_RS_QA_SECTION=<0|1|2|3|4> (0 Inicio, 1 Reproductores, 2 Actividad, 3 Carpetas, 4 Opciones)",
+          "VIBEDLNA_RS_QA_SNAPSHOT_DELAY_MS=<100..60000> (default 1800)",
+          "VIBEDLNA_RS_QA_PALETTE=1",
+          "VIBEDLNA_RS_QA_PALETTE_QUERY=<text>",
+          "VIBEDLNA_RS_QA_TRAY=1 (force tray in QA; default suppressed when QA env present)",
+          "VIBEDLNA_RS_NO_TRAY=1",
+          "VIBEDLNA_RS_STARTUP_KEY=<registry subkey under HKCU>",
+          "VIBEDLNA_RS_QA_THEME_KEY=<HKCU subkey>"
+        ],
+        "verified": "round 10: 177 tests (104 core + 21 HTTP + 52 app); QA+release startup E2E (single instance, redirected registry toggle + reload, real Run keys untouched), tray E2E (close-to-tray, --minimized hidden, clean exit with tray active and minimizeToTray=false), keep-awake E2E (enable on Player Range, release on stop, Options toggle), all prior release regressions; 14 screenshots (Inicio and Opciones regenerated); both themes reviewed; all app launches hidden/offscreen (tray icon briefly visible only in tray tests); round 17: publishable app 0.1.0 under GPL-3.0-only, release published 31-12-2026, LICENSE installed by the Inno Setup installer, 14 screenshots with 5 regenerated (Inicio dark/light/empty and Opciones dark/light) for the new release texts, Rust 188 tests, WinForms 118 tests, web lint/build and packaging/self-update/reinstall E2E passed.",
+        "carpetas": {
+          "title": "CARPETAS",
+          "subtitle": "Cada carpeta aparece como una entrada en la TV. Quitar una no cambia las demas ni su avance.",
+          "chips": [
+            "LISTA (Theme.good)",
+            "PARCIAL / SIN ESCANEAR (Theme.muted)",
+            "SIN ACCESO / NO DISPONIBLE (Theme.danger)"
+          ],
+          "rows": "64 px rows: LED, name, path + counts/size from the last LibraryScan, chip, QUITAR (ActionButton danger); Flickable + ScrollThumb; refreshed every 2 s while visible",
+          "toggles": [
+            "Video",
+            "Musica",
+            "Imagenes",
+            "Detectar cambios solo"
+          ],
+          "rules": "cannot turn off the last active share type; adding/removing or switching types restarts the server when active; autoScan restarts the watcher/server when active; after save failure in-memory settings roll back and UI refreshes",
+          "picker": "folder_picker.rs: IFileOpenDialog + FOS_PICKFOLDERS|FOS_FORCEFILESYSTEM|FOS_PATHMUSTEXIST; not opened in automated QA",
+          "notes": "folders-note for inline result; folders-session-note when --media overrides stored folders"
+        },
+        "opciones": {
+          "title": "OPCIONES",
+          "subtitle": "Se guardan solas al cambiarlas.",
+          "server": [
+            "Nombre en la TV: TextInput + APLICAR (trim; empty rejected; unchanged yields 'El nombre no cambio.')",
+            "Direccion: real URL or 'Se muestra al iniciar el servidor' / '—'",
+            "Compartir al abrir la app: ToggleSwitch; SaveOnly, no server restart"
+          ],
+          "updates": [
+            "Section ACTUALIZACIONES below SERVIDOR: 40 px header, divider, row with 'VibeDLNA 0.1.0', status in Chivo 11 wrap and ActionButton 116x32 'Buscar ahora' / 'Actualizar' (primary only when available, disabled while busy)",
+            "Status: 'Sin revisar todavia.' | 'Comprobando actualizaciones en GitHub…' | 'Revisado hoy a las HH:mm · <phrase>' | download/result messages",
+            "First entry into Opciones starts a check once (skipped in QA unless VIBEDLNA_RS_QA_UPDATE_AUTOCHECK=1); button checks or installs according to update-available",
+            "Auto check and install run off the UI thread; on started install app logs, updates status and quits event loop so PowerShell can replace the exe"
+          ],
+          "about": [
+            "Aplicacion: VibeDLNA nativa - Rust + Slint",
+            "Version: 0.1.0",
+            "Datos: real dir with --data-dir/VIBEDLNA_RS_DATA_DIR, else %APPDATA%\\VibeDLNA-rs[-dev]",
+            "note: Bandeja, inicio, energia, actualizador e instalador ya funcionan. Release v0.1.0 publicada; quedan PC limpio y firma. WinForms sigue operativa."
+          ],
+          "rules": "name change restarts the server when active; only deviceName is edited here (port fixed 8210, system theme live sync not implemented); update check and clipboard do not modify settings"
+        },
+        "commandPalette": {
+          "trigger": "CommandTrigger in the nav bar: 252x28 px, Theme.line border, search.svg 13 px, Chivo 12 'Buscar o ejecutar', 40x20 'Ctrl K' keycap; focus ring Theme.focus",
+          "shortcut": "Global Ctrl+K via a root FocusScope capture-key-pressed (ignores auto-repeat); Ctrl+K or Escape closes; root forward-focus to root-scope; closing focuses the active nav tab",
+          "overlay": "Full-window Theme.bg backdrop + 640 px Theme.surface card, radius 12 px, Theme.line border; x centered, y = (height - card height)/2 - 16px, height = content preferred height (11 rows fit at 690 px and stay centered); panel absorbs clicks, backdrop TouchArea closes",
+          "search": "54 px row, 16 px search icon, TextInput 16 px focused on open via forward-focus + init, 2 px Theme.signal underline when focused, placeholder 'Buscar una sección o acción…'; edited -> AppData.update-palette-query",
+          "rows": "40 px rows: title Chivo 14 (700 selected / 500 normal), group Chivo Mono 10 uppercase right, selected/hover background Theme.bg radius 7 px, selected left bar 3x20 px Theme.signal; PaletteRowView accessible-role button",
+          "empty": "126 px block: 'Sin resultados para «query»' or 'No hay comandos disponibles.' plus 'Prueba con «carpetas», «servidor» o «tema».'",
+          "footer": "34 px: 'FLECHAS ELEGIR · ENTER EJECUTAR · ESC CERRAR' (Chivo Mono 10) + count 'N COMANDOS' / 'N DE M COMANDOS' / 'SIN COMANDOS'",
+          "keys": "FocusScope capture: Down/Up = move +-1, PageDown/PageUp = +-5, Enter = choose selected, Tab/Backtab trapped; root handles Ctrl+K/Escape; row click chooses; backdrop click closes",
+          "catalog": "11 commands (WinForms parity): nav.inicio, nav.carpetas, nav.reproductores, nav.actividad, nav.opciones, server.toggle (Iniciar/Detener servidor), server.rescan (Reescanear biblioteca), server.copy (Copiar direccion), folders.add (Anadir carpeta), app.theme (Cambiar a tema claro/oscuro), app.updates (Buscar actualizaciones)",
+          "searchAlgorithm": "port of WinForms CommandSearch: lowercase, Latin diacritics/ligatures stripped, combining marks dropped, whitespace collapsed; AND across tokens; scores 120 exact title / 80 title prefix / 55 title-word prefix / 35 title substring (>=4 chars) / 25 keyword-word prefix / 12 keyword substring (>=4) / 8 group substring; ties by catalog order",
+          "keyboardPolish": "Activity filter pills wrapped in FocusScope capture: Left/Right/Home/End switch filter and focus the target pill; if search-input has focus the capturer rejects so arrows move the caret; Activity content VerticalLayout alignment: start + vertical-stretch 0 keeps rows compact",
+          "qaEnv": [
+            "VIBEDLNA_RS_QA_PALETTE=1",
+            "VIBEDLNA_RS_QA_PALETTE_QUERY=<text>",
+            "VIBEDLNA_RS_QA_PALETTE_QUERY=actualizaciones|copiar (new commands)"
+          ],
+          "limits": "11 commands now match WinForms; hover does not move selection; no internal scroll (11 rows fit at 690 px; a larger catalog would need scroll); Copiar direccion has no global toast (log + options note when visible); app.updates checks GitHub and, if already checked/while busy, the auto-check is coalesced"
+        },
+        "windowsTasks": {
+          "singleInstance": "Windows named mutex per data directory: Local\\VibeDLNA-rs-<hash of lowercase data dir>; second instance exits 0; duplicate message (MessageBoxW 'VibeDLNA ya está abierto. Revisa el área de notificación.') only outside QA/dev/--minimized",
+          "tray": "Slint SystemTrayIcon (native Shell_NotifyIcon) component VibeTray: app-icon.svg, tooltip 'VibeDLNA · compartiendo' / 'VibeDLNA · detenido', left click shows window, Menu Mostrar / Iniciar-Detener servidor / Salir; 250 ms timer syncs server-active; tray disabled in QA/offscreen unless VIBEDLNA_RS_QA_TRAY=1, always disabled with VIBEDLNA_RS_NO_TRAY=1",
+          "closeBehaviour": "window.on_close_requested: if tray active and minimizeToTray -> return HideWindow and log 'La app quedó en el área de notificación.'; else quit_event_loop then HideWindow. --minimized hides window only when tray active && minimizeToTray && startMinimized, using slint::run_event_loop() without show()",
+          "startWithWindows": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run, own value VibeDLNA-rs (WinForms VibeDLNA untouched), command '\"<exe>\" --minimized' if startMinimized; registry wins over JSON at load; enabled entry refreshed at startup; toggle writes/deletes registry and saves JSON with rollback of both on error; QA/dev redirect to Software\\VibeDLNA-QA\\Run / Software\\VibeDLNA-rs-dev\\Run / VIBEDLNA_RS_STARTUP_KEY",
+          "keepAwake": "SetThreadExecutionState(ES_CONTINUOUS|ES_SYSTEM_REQUIRED|ES_AWAYMODE_REQUIRED) only while setting is on and ActivitySnapshot.watching_now is non-empty; released with ES_CONTINUOUS; checked on UI thread every 2 s and after toggle; logs 'PC despierto mientras hay alguien viendo.' and 'El PC vuelve a seguir el plan de energía.'; reset on exit",
+          "optionsCard": "Opciones right column: WINDOWS card 218 px with three ToggleRows (Abrir con Windows; Cerrar la ventana la deja en la bandeja; Evitar que el PC se suspenda mientras alguien ve algo) above ACERCA DE; ACTUALIZACIONES lives in the left SERVIDOR card below Compartir al abrir la app (round 11)",
+          "qaEnv": [
+            "VIBEDLNA_RS_QA_TRAY=1",
+            "VIBEDLNA_RS_NO_TRAY=1",
+            "VIBEDLNA_RS_STARTUP_KEY=<subkey>",
+            "VIBEDLNA_RS_QA_UPDATE_AUTOCHECK=1",
+            "VIBEDLNA_RS_UPDATE_API_URL=<loopback mock>",
+            "VIBEDLNA_RS_QA_CLIPBOARD_FILE=<file>"
+          ],
+          "cli": "--minimized",
+          "limits": "tray menu/click not interactively automated; duplicate MessageBox not visually tested; start-with-Windows tested only with a redirected key; keep-awake verified by API/log not actual suspension; updater verified with mock install/relaunch and real GitHub check, real clipboard not tested (redirected in QA)"
+        },
+        "updaterAndClipboard": {
+          "check": "updater.rs: WinHTTP (proxy automatico, WINHTTP_FLAG_SECURE, redirect policy ALWAYS, timeouts 10/15/30/30 s), GitHub latest release JSON parsed with serde_json; Version parse mirrors .NET TryParseVersion (optional v, '-' suffix stripped, 2-4 numeric components)",
+          "assetPolicy": "only native assets accepted: VibeDLNA-rs-windows.zip, VibeDLNA-rs-Setup-*.exe, vibedlna.exe; WinForms VibeDLNA-windows.zip / VibeDLNA-Setup-*.exe intentionally rejected; production URLs must be HTTPS on github.com/api.github.com/objects.githubusercontent.com/release-assets.githubusercontent.com",
+          "messages": "No hay una release publicada todavia. | No se pudo consultar GitHub en este momento. | La release mas reciente de GitHub no tiene una version valida. | VibeDLNA esta actualizada (vX). | Hay vX, pero no contiene un paquete compatible. | Hay una actualizacion disponible: vX. | Actualizacion iniciada. VibeDLNA se reiniciara en unos segundos. | No se pudo iniciar el actualizador. | El paquete descargado no coincide con el tamano publicado. | La verificacion SHA-256 del paquete fallo. | El ZIP no contiene vibedlna.exe. | El formato del paquete no es compatible.",
+          "install": "download to %TEMP%\\VibeDLNA-rs-Update\\<unique>; verify declared size and SHA-256; own ZIP reader (central directory, stored/deflate, CRC32, path traversal/drive/absolute rejection, duplicate create_new, 256 MiB per entry, 512 MiB total, no ZIP64); find shortest-path vibedlna.exe; writable target probe; hidden PowerShell apply-update.ps1 waits up to 90 s, retries copy 30x, relaunches target, removes workdir; app calls quit_event_loop after 'started' so main stops server and exits; direct .exe portable supported, VibeDLNA-rs-Setup-*.exe launched as installer (unexercised)",
+          "clipboard": "platform::copy_text_to_clipboard: OpenClipboard (10 x 20 ms retries), EmptyClipboard, GlobalAlloc(GMEM_MOVEABLE)/GlobalLock, SetClipboardData(CF_UNICODETEXT), CloseClipboard; command copies server.description_url() or http://<local ip>:8210/description.xml when stopped; logs 'Direccion copiada.' and updates options note if Opciones is visible (no global toast); VIBEDLNA_RS_QA_CLIPBOARD_FILE redirects write to a file for QA",
+          "qaEnv": [
+            "VIBEDLNA_RS_UPDATE_API_URL=http://127.0.0.1:<port>/releases/latest (mock only; loopback HTTP allowed only when API override is loopback HTTP)",
+            "VIBEDLNA_RS_QA_UPDATE_AUTOCHECK=1 (forces auto-check in QA; otherwise QA skips it)",
+            "VIBEDLNA_RS_QA_CLIPBOARD_FILE=<file> (isolates clipboard copy in QA)"
+          ],
+          "limits": "no native GitHub release exists yet, so no real end-to-end update from GitHub; tested with real API check + real WinForms-release rejection + mock release/302/install/relaunch with a test GUI exe; installer asset path unexercised; real clipboard not read/written in QA; swap script does not preserve launch arguments; updater ZIP has no ZIP64; failure after replacement starts leaves original process exited (same as WinForms)"
+        },
+        "inicioStep5": {
+          "title": "Tareas de Windows",
+          "detail": "Quedan PC limpio y firma",
+          "reason": "round 17: release v0.1.0 published under GPL-3.0-only"
+        },
+        "themeLive": "platform::system_prefers_dark() public; reads AppsUseLightTheme from HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize (or a QA subkey via VIBEDLNA_RS_QA_THEME_KEY). main::refresh_system_theme runs in the 2 s timer and acts only when settings.theme == System: if Theme.dark differs from the registry value it updates Theme.dark and logs 'Tema del sistema: claro.' / 'Tema del sistema: oscuro.'. The 'Cambiar tema' button sets an explicit Dark/Light theme and stops live sync. No System selector in the UI. E2E with a test registry key: dark baseline -> light live (visual capture), 1->0 round trip, explicit Light saved and later key changes ignored; real Windows preference untouched and test key removed.",
+        "keyboardFocus": {
+          "order": "Slint window tree order: theme button -> nav tabs -> palette trigger -> page controls (measured in Opciones: name input, APLICAR, autoStartServer, Buscar ahora, startWithWindows, minimizeToTray, keepAwake; wrap-around at both ends).",
+          "activation": "Space/Return on ActionButton, ToggleSwitch, NavTab and CommandTrigger; text inputs receive Space as text; palette rows with arrows+Enter.",
+          "verified": "app_r15_keyboard.ps1: Tab + Space theme dark->light; Tab+Shift+Tab+Space light->dark; Shift+Tab from no focus sequence keepAwake=true, minimizeToTray=false, startWithWindows=true (+ test registry '\"<exe>\" --minimized'), Buscar ahora (check log + unreachable-API error), autoStartServer=false; Tab x11 + Space autoStartServer=false. Focus-ring QA captures r15-focus-theme.png and r15-focus-toggle.png.",
+          "limits": "Win32 key messages, not physical keyboard; screen reader untested; palette traps Tab/Shift+Tab; order not configurable and only Opciones exercised in E2E (other sections share the same components)."
+        }
+      },
+      "files": [
+        "rust/scripts/package-release.ps1",
+        "rust/installer/VibeDLNA-rs.iss",
+        "rust/packaging/LEEME.txt",
+        "rust/packaging/TERCEROS.txt",
+        ".github/workflows/rust-windows.yml"
+      ]
+    }
+  },
+  "components": [
+    {
+      "name": "Marca VibeDLNA",
+      "kind": "custom",
+      "refersTo": "brand-mark",
+      "description": "Símbolo Emisora monocromo y palabra «VibeDLNA» en caja baja. En la interfaz va sin caja; el icono naranja se reserva para app y favicon.",
+      "html": "<div class=\"ds-brand\"><svg viewBox=\"0 0 64 64\" fill=\"none\" aria-hidden=\"true\"><path d=\"M9 22 24 54 39 23\" stroke=\"currentColor\" stroke-width=\"7.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"9\" cy=\"22\" r=\"4.6\" fill=\"currentColor\"/><circle cx=\"39\" cy=\"23\" r=\"4.6\" fill=\"currentColor\"/><path d=\"M46.7 13.8A12 12 0 0 1 50.8 25.1\" stroke=\"currentColor\" stroke-width=\"4.4\" stroke-linecap=\"round\"/><path d=\"M51.2 8.4A19 19 0 0 1 57.7 26.3\" stroke=\"currentColor\" stroke-width=\"4.4\" stroke-linecap=\"round\"/></svg><span class=\"ds-brand__name\">VibeDLNA</span></div>",
+      "css": ".ds-brand{display:inline-flex;align-items:center;gap:10px;color:#17130f;font-family:\"Chivo Variable\",\"Segoe UI\",sans-serif}.ds-brand svg{display:block;width:36px;height:36px;flex:none}.ds-brand__name{font-size:19px;font-weight:800;line-height:1;letter-spacing:-.022em;white-space:nowrap}"
+    },
+    {
+      "name": "Botón primario · tema claro",
+      "kind": "button",
+      "refersTo": "button-primary-light",
+      "description": "Acción principal sobre esmalte o lienzo; usa el primer oscuro para que el texto claro tenga contraste.",
+      "html": "<button class=\"ds-btn ds-btn--primary-light\" type=\"button\">Agregar carpeta</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border:1px solid transparent;border-radius:4px;font-family:\"Chivo Variable\",\"Segoe UI\",sans-serif;font-size:12px;font-weight:700;line-height:1;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background-color .15s ease,transform .15s ease;box-shadow:inset 0 1px 0 rgb(255 255 255 / .18)}.ds-btn--primary-light{background:#bd3b17;color:#fff8f2}.ds-btn--primary-light:hover{background:#a83312}.ds-btn--primary-light:active{transform:translateY(1px)}.ds-btn--primary-light:focus-visible{outline:2px solid #d8441a;outline-offset:2px}"
+    },
+    {
+      "name": "Botón primario · tema oscuro",
+      "kind": "button",
+      "refersTo": "button-primary-dark",
+      "description": "La misma tecla en grafito: el naranja de señal lleva tinta oscura.",
+      "html": "<button class=\"ds-btn ds-btn--primary-dark\" type=\"button\">Agregar carpeta</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border:1px solid transparent;border-radius:4px;font-family:\"Chivo Variable\",\"Segoe UI\",sans-serif;font-size:12px;font-weight:700;line-height:1;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background-color .15s ease,transform .15s ease;box-shadow:inset 0 1px 0 rgb(255 255 255 / .18)}.ds-btn--primary-dark{background:#ff5c35;color:#180c07}.ds-btn--primary-dark:hover{background:#ff7352}.ds-btn--primary-dark:active{transform:translateY(1px)}.ds-btn--primary-dark:focus-visible{outline:2px solid #ff7a57;outline-offset:2px}"
+    },
+    {
+      "name": "Botón de pozo",
+      "kind": "button",
+      "refersTo": "button-well",
+      "description": "Acción secundaria dentro de la bahía oscura; no cambia con el tema.",
+      "html": "<button class=\"ds-btn-well\" type=\"button\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4\"/></svg>Copiar</button>",
+      "css": ".ds-btn-well{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 12px;border:1px solid #2a302b;border-radius:4px;background:#111412;color:#ecefe8;font-family:\"Chivo Variable\",\"Segoe UI\",sans-serif;font-size:11px;font-weight:700;line-height:1;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;transition:background-color .15s ease,border-color .15s ease}.ds-btn-well:hover{background:#1b211d;border-color:#707a71}.ds-btn-well:active{transform:translateY(1px)}.ds-btn-well:focus-visible{outline:2px solid #ff7a57;outline-offset:2px}"
+    },
+    {
+      "name": "Canales de navegación",
+      "kind": "nav",
+      "refersTo": "nav-tab-active",
+      "description": "Pestañas como teclas de canal: la activa es un bloque de señal naranja; las inactivas, texto apagado.",
+      "html": "<div class=\"ds-nav\" role=\"tablist\" aria-label=\"Secciones\"><button class=\"ds-nav__tab ds-nav__tab--active\" role=\"tab\" aria-selected=\"true\" type=\"button\">Inicio</button><button class=\"ds-nav__tab\" role=\"tab\" aria-selected=\"false\" type=\"button\">Carpetas <span class=\"ds-nav__count\">2</span></button><button class=\"ds-nav__tab\" role=\"tab\" aria-selected=\"false\" type=\"button\">Reproductores <span class=\"ds-nav__count\">2</span></button></div>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:4px;font-family:\"Chivo Variable\",\"Segoe UI\",sans-serif}.ds-nav__tab{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:1px solid transparent;border-radius:4px;background:transparent;color:#545b53;font:700 11px/1 \"Chivo Variable\",\"Segoe UI\",sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background-color .15s ease,color .15s ease}.ds-nav__tab:hover{background:#dcded7;color:#121512}.ds-nav__tab--active{background:#f05a2f;color:#17130f}.ds-nav__tab--active:hover{background:#f05a2f;color:#17130f}.ds-nav__tab:focus-visible{outline:2px solid #d8441a;outline-offset:2px}.ds-nav__count{font-family:\"Chivo Mono\",Consolas,monospace;font-size:11px;font-weight:500;letter-spacing:0;color:inherit;opacity:.82}"
+    },
+    {
+      "name": "Panel con raíl",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Módulo de rack: una superficie con borde de 1 px, raíl de título y contenido separado por líneas, sin tarjetas anidadas.",
+      "html": "<section class=\"ds-panel\"><header class=\"ds-panel__rail\"><h2 class=\"ds-panel__title\">Fuentes compartidas</h2><span class=\"ds-panel__meta\">2 carpetas compartidas</span></header><div class=\"ds-panel__body\"><div class=\"ds-panel__row\"><span class=\"ds-panel__path\">D:\\Multimedia</span><span class=\"ds-panel__status\">Lista</span><span class=\"ds-panel__summary\">3 videos · 2 canciones · 3 imágenes · 14,8 GB</span></div></div></section>",
+      "css": ".ds-panel{overflow:hidden;border:1px solid #c4c8be;border-radius:10px;background:#f2f3ed;color:#121512;font-family:\"Chivo Variable\",\"Segoe UI\",sans-serif}.ds-panel__rail{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;min-height:52px;padding:12px 20px;border-bottom:1px solid #c4c8be}.ds-panel__title{margin:0;font-size:11px;font-weight:700;line-height:1.3;letter-spacing:.11em;text-transform:uppercase}.ds-panel__meta{font-size:12px;color:#545b53}.ds-panel__body{padding:16px 20px}.ds-panel__row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.ds-panel__path{font-family:\"Chivo Mono\",Consolas,monospace;font-size:13px;font-weight:500}.ds-panel__status{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:3px;background:rgba(18,106,69,.11);color:#126a45;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}.ds-panel__summary{flex-basis:100%;font-size:12px;line-height:1.55;color:#545b53}"
+    },
+    {
+      "name": "Campo de ruta",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Campo recto de 44 px con foco naranja; el error se escribe debajo, no dentro.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field__label\">Ruta de la carpeta</span><input class=\"ds-field__input\" value=\"D:\\Documentales\" spellcheck=\"false\" aria-describedby=\"ds-field-help\" /><span class=\"ds-field__help\" id=\"ds-field-help\">Puedes probar con D:\\Documentales o cualquier otra ruta.</span></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:8px;width:360px;max-width:100%;font-family:\"Chivo Variable\",\"Segoe UI\",sans-serif}.ds-field__label{font-size:12.5px;font-weight:600;line-height:1.2;color:#121512}.ds-field__input{height:44px;padding:0 12px;border:1px solid #767e75;border-radius:4px;background:#e4e6df;color:#121512;font-family:\"Chivo Mono\",Consolas,monospace;font-size:13px}.ds-field__input:focus-visible{outline:2px solid #d8441a;outline-offset:1px;border-color:#d8441a}.ds-field__input[aria-invalid=\"true\"]{border-color:#b42318}.ds-field__help{font-size:12px;line-height:1.55;color:#545b53}"
+    },
+    {
+      "name": "Interruptor de balancín",
+      "kind": "input",
+      "refersTo": "switch-on",
+      "description": "Radix Switch disfrazado de llave física: pista de pozo, pulgar rectangular y etiqueta que también alterna.",
+      "html": "<button class=\"ds-switch\" role=\"switch\" aria-checked=\"true\" aria-label=\"Video\" type=\"button\"><span class=\"ds-switch__thumb\"></span></button><button class=\"ds-switch ds-switch--off\" role=\"switch\" aria-checked=\"false\" aria-label=\"Música\" type=\"button\"><span class=\"ds-switch__thumb\"></span></button>",
+      "css": ".ds-switch{position:relative;display:inline-flex;align-items:center;width:50px;height:28px;padding:3px;border:1px solid #f05a2f;border-radius:4px;background:#f05a2f;cursor:pointer;box-shadow:inset 0 2px 5px rgb(0 0 0 / .5);transition:background-color .15s ease,border-color .15s ease}.ds-switch:focus-visible{outline:2px solid #d8441a;outline-offset:3px}.ds-switch__thumb{display:block;width:20px;height:20px;border-radius:2px;background:#17130f;box-shadow:0 1px 2px rgb(0 0 0 / .5);transform:translateX(22px);transition:transform .15s ease,background-color .15s ease}.ds-switch--off{border-color:#767e75;background:#090b0a}.ds-switch--off .ds-switch__thumb{background:#ecefe8;transform:translateX(0)}"
+    },
+    {
+      "name": "Nodo de servidor y cable de señal",
+      "kind": "custom",
+      "description": "Firma de la bahía: puerto de servidor con haz de señal y cable de 2 px con pulso claro; apagado queda discontinuo.",
+      "html": "<div class=\"ds-bay\"><div class=\"ds-node\"><span class=\"ds-node__mark\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 2v10\"/><path d=\"M18.4 6.6a9 9 0 1 1-12.77.04\"/></svg></span><span class=\"ds-node__copy\"><span class=\"ds-node__label\">Servidor</span><span class=\"ds-node__name\">VibeDLNA - Sala</span><span class=\"ds-node__meta\">192.168.1.20:8210 · DLNA</span></span><span class=\"ds-node__beam\" aria-hidden=\"true\"></span></div><div class=\"ds-cable\" aria-hidden=\"true\"><span class=\"ds-cable__runner\"></span></div></div>",
+      "css": ".ds-bay{display:flex;align-items:center;gap:14px;padding:24px;border-radius:8px;background:#090b0a;font-family:\"Chivo Variable\",\"Segoe UI\",sans-serif}.ds-node{position:relative;display:flex;align-items:center;gap:12px;min-width:250px;padding:14px;border:1px solid rgba(255,92,53,.75);border-radius:6px;background:#111412;overflow:hidden}.ds-node__mark{display:grid;place-items:center;width:40px;height:40px;flex:none;border:1px solid #2a302b;border-radius:4px;background:#090b0a;color:#ff5c35}.ds-node__copy{display:flex;flex-direction:column;gap:4px;min-width:0}.ds-node__label{font-size:11px;font-weight:700;line-height:1.3;letter-spacing:.11em;text-transform:uppercase;color:#9aa49b}.ds-node__name{font-size:14px;font-weight:600;color:#ecefe8}.ds-node__meta{font-family:\"Chivo Mono\",Consolas,monospace;font-size:12px;color:#9aa49b}.ds-node__beam{position:absolute;top:0;left:-30%;width:28%;height:2px;background:linear-gradient(90deg,transparent,#ff5c35,#f2c05a,transparent);animation:ds-beam 8s linear infinite}.ds-cable{position:relative;flex:1;height:2px;background:#ff5c35;overflow:hidden}.ds-cable__runner{position:absolute;top:0;left:-20%;width:20%;height:100%;background:#ecefe8;animation:ds-pulse 2.5s linear infinite}@keyframes ds-beam{to{left:110%}}@keyframes ds-pulse{to{left:110%}}@media (prefers-reduced-motion:reduce){.ds-node__beam{display:none}.ds-cable__runner{animation:none;left:40%;opacity:.7}}"
+    },
+    {
+      "name": "Lectura de biblioteca",
+      "kind": "custom",
+      "description": "Cifra de instrumento en Chivo Mono con etiqueta de 11 px y medidor segmentado; en espera se muestra un guion.",
+      "html": "<div class=\"ds-readout\"><span class=\"ds-readout__label\">Miniaturas listas</span><span class=\"ds-readout__value\">9 <small>/ 10</small></span><div class=\"ds-meter\" aria-hidden=\"true\"><span class=\"ds-meter__on\"></span><span class=\"ds-meter__on\"></span><span class=\"ds-meter__on\"></span><span class=\"ds-meter__on\"></span><span class=\"ds-meter__on\"></span><span class=\"ds-meter__on\"></span><span class=\"ds-meter__on\"></span><span class=\"ds-meter__on\"></span><span class=\"ds-meter__on\"></span><span></span></div></div>",
+      "css": ".ds-readout{display:flex;flex-direction:column;gap:6px;padding:16px 20px;background:#111412;font-family:\"Chivo Variable\",\"Segoe UI\",sans-serif}.ds-readout__label{font-size:11px;font-weight:700;line-height:1.3;letter-spacing:.11em;text-transform:uppercase;color:#9aa49b}.ds-readout__value{font-family:\"Chivo Mono\",Consolas,monospace;font-size:34px;font-weight:600;line-height:1;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:#ecefe8}.ds-readout__value small{font-size:13px;font-weight:400;letter-spacing:0;color:#9aa49b}.ds-meter{display:flex;gap:4px;padding-top:4px}.ds-meter span{flex:1;height:6px;border-radius:1px;background:#2a302b}.ds-meter .ds-meter__on{background:#86e0a8}"
+    }
+  ],
+  "narrative": {
+    "northStar": "La bahía de señal",
+    "overview": "VibeDLNA es la bahía de parcheo de la casa: un equipo de escritorio que enruta la biblioteca del PC hacia la TV. El sistema visual toma ese mecanismo en serio: una banda de emisión que cambia de color cuando el servidor está al aire, una tecla física para detenerlo o encenderlo y un pozo de instrumentos donde el recorrido PC → VibeDLNA → TV se lee de un vistazo. La superficie es un híbrido de chasis de grafito y esmalte gris-verde. El naranja de señal está reservado para lo que está activo o se puede accionar; el verde menta solo confirma enlaces y estados listos. Las pantallas restantes son módulos del mismo equipo, sin tarjetas anidadas. La marca «Emisora» resume ese mecanismo: una V de cable de parcheo con dos terminales y dos arcos de emisión, símbolo monocromo y palabra en caja baja.",
+    "keyCharacteristics": [
+      "Una sola banda naranja de emisión en Inicio; el resto es grafito o esmalte.",
+      "Pozo de instrumentos siempre oscuro, en ambos temas, para ruta y lecturas.",
+      "Chivo Variable para discurso y controles; Chivo Mono solo para datos, rutas, horas y teclas.",
+      "Controles con volumen de tecla, balancines y puertos repetibles, no píldoras.",
+      "El estado manda: apagado invierte la banda, corta los cables y deja guiones en las lecturas.",
+      "Ambos temas son acabados del mismo equipo, no dos aplicaciones distintas.",
+      "La marca es «Emisora»: una V dibujada como cable de parcheo entre dos terminales, con dos arcos de emisión saliendo del terminal derecho. Símbolo monocromo sin caja; palabra «VibeDLNA» en Chivo 800; icono de app sobre naranja."
+    ],
+    "rules": [
+      {
+        "name": "The Orange Is State Rule",
+        "body": "El naranja solo aparece cuando hay emisión, una acción primaria, una pestaña activa, un enlace o una selección. Si se usa para decorar, deja de significar «esto está vivo». La única excepción es el campo del icono de app y del favicon, donde el naranja es la marca.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dark Well Rule",
+        "body": "La ruta de señal, las lecturas, el preview del nombre y cualquier dato de instrumento viven en un pozo oscuro en los dos temas. La luz del entorno cambia el chasis, no el display.",
+        "section": "colors"
+      },
+      {
+        "name": "The Short Signal Rule",
+        "body": "Verde para enlace y listo; ámbar para aviso; rojo para error. No hay un cuarto acento y ninguno de los tres se usa como fondo de página.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Voice Rule",
+        "body": "Chivo lleva titulares, cuerpo, controles y etiquetas. Chivo Mono solo lleva lo que es dato, ruta, hora, atajo o medida.",
+        "section": "typography"
+      },
+      {
+        "name": "The Poster State Rule",
+        "body": "El estado del servidor es el titular más grande de la aplicación. No se le pone kicker, número de sección ni etiqueta pequeña encima; el color y la escala ya lo anuncian.",
+        "section": "typography"
+      },
+      {
+        "name": "The Readable Floor Rule",
+        "body": "Ningún texto funcional baja de 11 px; el cuerpo y las notas no bajan de 12 px. Las mayúsculas se reservan para etiquetas y titulares cortos; los párrafos nunca van en mayúsculas.",
+        "section": "typography"
+      },
+      {
+        "name": "The Full-Bleed Means Machine Rule",
+        "body": "Las únicas superficies a sangre son la banda de emisión y la bahía de Inicio. Todo lo demás vive en el contenedor: si otra página empieza a llenar el ancho con bandas de color, deja de ser un módulo.",
+        "section": "layout"
+      },
+      {
+        "name": "The No Decorative Glow Rule",
+        "body": "Las sombras de color, los halos y las sombras duras sin desenfoque no existen en este acabado. La luz que comunica estado es el naranja de la banda y los pulsos de la señal, no un resplandor.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do reservar el naranja para emisión, acciones, selección, enlaces y foco; si no comunica estado, sobra.",
+      "Do mantener los pozos oscuros en ambos temas y llevar allí ruta, lecturas, preview y datos técnicos.",
+      "Do usar Chivo para la voz y Chivo Mono solo para datos, rutas, horas, atajos y medidas.",
+      "Do hacer que el apagado se note en tres sitios: la banda cambia, el cable se corta y las lecturas pasan a guiones.",
+      "Do mantener el foco visible de 2 px con offset y las áreas táctiles de interruptores ampliadas.",
+      "Do respetar prefers-reduced-motion: los pulsos, el haz, los destellos y las transiciones se desactivan o acortan.",
+      "Do conservar los radios en la escala 3/4/6/10/12 px y los bordes en 1 px.",
+      "Do usar la marca «Emisora»: símbolo monocromo sin caja en la interfaz (36 px en cabecera) y palabra «VibeDLNA» en Chivo 800; la caja naranja se reserva para el icono de app y el favicon."
+    ],
+    "donts": [
+      "Don't volver al panel con barra lateral, tarjetas redondeadas y chips de color por todas partes; ese mundo es el anterior y el usuario lo descartó.",
+      "Don't anidar tarjetas dentro de paneles: para agrupar, usa raíles, divisores y pozos.",
+      "Don't usar degradados decorativos, texto con degradado, vidrio esmerilado ni halos de color.",
+      "Don't usar naranja como color de fondo de páginas completas ni como adorno de tarjetas; la banda de emisión es la única superficie naranja grande.",
+      "Don't poner kickers ni etiquetas pequeñas encima de un titular; el titular ya carga con la jerarquía.",
+      "Don't animar width ni height: el progreso y las barras usan transform: scaleX(); las transiciones de layout son de Sonner y no se imitan en componentes propios.",
+      "Don't bajar de 11 px en texto funcional ni de 12 px en cuerpo; no escribir párrafos en mayúsculas.",
+      "Don't presentar los datos de ejemplo como actividad real ni conectar el prototipo a la app WinForms sin una fase de backend.",
+      "Don't reutilizar el logo anterior de cámara ni añadir contorno, sombra, degradado, rotación o estiramiento al símbolo; no reescribas la palabra en mayúsculas sostenidas."
+    ]
+  }
+}

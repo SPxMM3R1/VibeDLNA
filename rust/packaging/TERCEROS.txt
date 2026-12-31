@@ -1,0 +1,35 @@
+VibeDLNA nativo - software de terceros
+======================================
+
+Este archivo resume los componentes de terceros incluidos en el paquete.
+No sustituye a las licencias completas ni constituye asesoramiento legal.
+
+Slint 1.19.1
+------------
+Interfaz grafica nativa. Slint se usa en su modalidad open source GPLv3; el
+proyecto Slint ofrece ademas licencias royalty-free para aplicaciones de
+escritorio cerradas (con atribucion) y comercial.
+VibeDLNA se distribuye bajo GPL-3.0-only; el texto completo esta en LICENSE y
+el codigo fuente en https://github.com/SPxMM3R1/VibeDLNA.
+https://slint.dev/
+
+Fuentes Chivo y Chivo Mono
+--------------------------
+Copyright: Omnibus-Type.
+Licencia: SIL Open Font License 1.1.
+Se incluyen los textos completos en OFL-Chivo.txt y OFL-ChivoMono.txt.
+https://www.omnibus-type.com/
+
+Componentes de Rust y crates
+----------------------------
+El ejecutable se compila con Rust (toolchain GNU + WinLibs/UCRT) y enlaza
+estaticamente el runtime GNU. Las dependencias de Cargo estan fijadas en
+rust/Cargo.lock del repositorio, entre ellas Slint, windows-sys, windows,
+serde, serde_json, chrono, sha2, flate2, crc32fast, base64, uuid, roxmltree,
+httpdate, percent-encoding, socket2 y tempfile. Cada una conserva su propia
+licencia; consulta su metadato en Cargo.lock y en el repositorio de origen.
+
+Icono y marca
+-------------
+La marca Emisora, sus SVG e iconos proceden del kit brand/ del proyecto
+VibeDLNA.

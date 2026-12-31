@@ -103,7 +103,7 @@ internal sealed class CarpetasPage : PageView
         var share = new CardStack();
         share.AddRow(ToggleRow("Video", "mkv, mp4, m4v, avi, ts, webm · sin convertir: la TV debe poder reproducirlos", _video, (s, v) => s.ShareVideos = v));
         share.AddRow(ToggleRow("Música", "mp3, flac, m4a, ogg, wav", _audio, (s, v) => s.ShareAudio = v));
-        share.AddRow(ToggleRow("Imágenes", "jpg, png, webp, heic", _images, (s, v) => s.ShareImages = v));
+        share.AddRow(ToggleRow("Imágenes", "jpg, png, webp", _images, (s, v) => s.ShareImages = v));
         share.AddRow(ToggleRow("Detectar cambios solo", "Un archivo nuevo aparece en la TV sin reescanear", _watch, (s, v) => s.AutoRescanLibrary = v));
         AddBlock(share, 0);
     }
@@ -284,7 +284,7 @@ internal sealed class ActivityFilterBar : Control, IAutoHeight
     };
 
     private readonly List<FilterPill> _pills = new();
-    private readonly TextBox _search = new();
+    private readonly UiTextBox _search = new();
 
     public ActivityFilterBar()
     {
@@ -298,11 +298,17 @@ internal sealed class ActivityFilterBar : Control, IAutoHeight
             Controls.Add(pill);
         }
 
+        for (var index = 0; index < _pills.Count; index++)
+        {
+            var pillIndex = index;
+            _pills[index].KeyDown += (_, e) => MoveFilter(pillIndex, e);
+        }
+
         SelectFilter(ActivityFilter.All, notify: false);
-        _search.BorderStyle = BorderStyle.FixedSingle;
-        _search.Font = Ui.Sans(13);
         _search.Width = Ui.S(220);
+        _search.Height = Ui.S(30);
         _search.PlaceholderText = "Buscar en el registro";
+        _search.SetAccessibility("Buscar en el registro", "Filtra las líneas de actividad por texto.");
         _search.TextChanged += (_, _) => SearchChanged?.Invoke(this, EventArgs.Empty);
         Controls.Add(_search);
     }
@@ -348,13 +354,38 @@ internal sealed class ActivityFilterBar : Control, IAutoHeight
             FilterChanged?.Invoke(this, EventArgs.Empty);
         }
     }
+
+    /// <summary>Izquierda/derecha, Inicio y Fin recorren los filtros como un grupo de opciones.</summary>
+    private void MoveFilter(int index, KeyEventArgs e)
+    {
+        if (e.KeyCode is not (Keys.Left or Keys.Right or Keys.Home or Keys.End))
+        {
+            return;
+        }
+
+        var next = e.KeyCode switch
+        {
+            Keys.Home => 0,
+            Keys.End => _pills.Count - 1,
+            Keys.Left => Math.Max(0, index - 1),
+            _ => Math.Min(_pills.Count - 1, index + 1)
+        };
+        if (next != index)
+        {
+            SelectFilter((ActivityFilter)_pills[next].Tag!);
+            _pills[next].Focus();
+        }
+
+        e.Handled = true;
+        e.SuppressKeyPress = true;
+    }
 }
 
 /// <summary>Opciones: servidor, Windows y actualizaciones. Se guardan al cambiarlas.</summary>
 internal sealed class OpcionesPage : PageView
 {
     private readonly IAppActions _actions;
-    private readonly TextBox _name = new();
+    private readonly UiTextBox _name = new();
     private readonly CodeBox _address = new("—");
     private readonly ToggleSwitch _autoStart = new();
     private readonly ToggleSwitch _startWithWindows = new();
@@ -445,11 +476,8 @@ internal sealed class OpcionesPage : PageView
     private SettingRow NameRow()
     {
         var row = new SettingRow("Nombre en la TV", "Cambiarlo no hace perder el avance: la TV reconoce el servidor por su identidad");
-        _name.BorderStyle = BorderStyle.FixedSingle;
-        _name.Font = Ui.Sans(13);
         _name.Width = Ui.S(240);
-        _name.BackColor = Ui.Window;
-        _name.ForeColor = Ui.Ink;
+        _name.Height = Ui.S(30);
         row.SetAccessory(_name);
         return row;
     }
