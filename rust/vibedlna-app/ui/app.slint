@@ -83,7 +83,7 @@ export global Theme {
 
 export global AppData {
     in property <string> device-name: "VibeDLNA";
-    in property <string> version: "0.1.0";
+    in property <string> version: "0.1.1";
     in property <string> hero-title: "LEYENDO CARPETAS…";
     in property <string> hero-detail: "Recorriendo las carpetas configuradas y contando videos, música e imágenes.";
     in property <string> bay-note: "Leyendo las carpetas configuradas…";
@@ -158,6 +158,9 @@ export global AppData {
     callback copy-address();
     callback check-updates();
     callback update-action();
+    callback minimize-window();
+    callback toggle-maximize();
+    callback close-window();
 }
 
 // Botón propio con foco visible, ratón y teclado (Espacio/Intro).
@@ -2239,7 +2242,7 @@ component OpcionesPage inherits Rectangle {
                             background: Theme.line;
                         }
                         Text {
-                            text: "Bandeja, inicio, energía, actualizador e instalador ya funcionan. Release v0.1.0 publicada; quedan PC limpio y firma. WinForms sigue operativa.";
+                            text: "Bandeja, inicio, energía, actualizador e instalador ya funcionan. Release v0.1.1 publicada; quedan PC limpio y firma. WinForms sigue operativa.";
                             color: Theme.muted;
                             font-family: "Chivo";
                             font-size: 12px;
@@ -2676,12 +2679,75 @@ export component VibeTray inherits SystemTrayIcon {
     }
 }
 
+// Botón de control de ventana para la barra de título integrada.
+component WindowButton inherits Rectangle {
+    in property <string> label;
+    in property <image> icon;
+    in property <bool> close: false;
+    callback clicked;
+
+    accessible-role: button;
+    accessible-label: root.label;
+    accessible-action-default => {
+        root.clicked();
+    }
+    forward-focus: keys;
+
+    width: 40px;
+    height: 32px;
+    border-radius: 4px;
+    border-width: keys.has-focus ? 2px : 0px;
+    border-color: keys.has-focus ? Theme.focus : transparent;
+    background: root.close
+        ? (ta.pressed ? Theme.signal : ta.has-hover ? Theme.signal : transparent)
+        : (ta.pressed ? Theme.line-strong : ta.has-hover ? Theme.line : transparent);
+
+    keys := FocusScope {
+        x: 0;
+        y: 0;
+        width: 100%;
+        height: 100%;
+        key-pressed(event) => {
+            if (event.text == Key.Space || event.text == Key.Return) {
+                root.clicked();
+                return accept;
+            }
+            reject
+        }
+    }
+
+    ta := TouchArea {
+        x: 0;
+        y: 0;
+        width: 100%;
+        height: 100%;
+        mouse-cursor: pointer;
+        clicked => {
+            keys.focus();
+            root.clicked();
+        }
+    }
+
+    Image {
+        x: (root.width - 14px) / 2;
+        y: (root.height - 14px) / 2;
+        width: 14px;
+        height: 14px;
+        source: root.icon;
+        colorize: root.close
+            ? (ta.has-hover || ta.pressed ? Theme.signal-ink : Theme.muted)
+            : (ta.has-hover || ta.pressed ? Theme.ink : Theme.muted);
+    }
+}
+
 export component AppWindow inherits Window {
-    title: "VibeDLNA — Fase 2";
+    title: "VibeDLNA";
     preferred-width: 1180px;
     preferred-height: 690px;
     min-width: 1080px;
     min-height: 690px;
+    no-frame: true;
+    resize-border-width: root.maximized ? 0px : 6px;
     icon: @image-url("../assets/app-icon.svg");
     background: Theme.bg;
     default-font-family: "Chivo";
@@ -2735,15 +2801,21 @@ export component AppWindow inherits Window {
             height: 64px;
             background: Theme.surface;
 
-            HorizontalLayout {
+            WindowMoveArea {
                 x: 0;
                 y: 0;
                 width: 100%;
                 height: 100%;
-                padding-left: 28px;
-                padding-right: 24px;
-                spacing: 12px;
-                cross-axis-alignment: center;
+
+                HorizontalLayout {
+                    x: 0;
+                    y: 0;
+                    width: 100%;
+                    height: 100%;
+                    padding-left: 28px;
+                    padding-right: 12px;
+                    spacing: 12px;
+                    cross-axis-alignment: center;
 
                 HorizontalLayout {
                     spacing: 10px;
@@ -2861,7 +2933,44 @@ export component AppWindow inherits Window {
                         AppData.toggle-theme();
                     }
                 }
+
+                Rectangle {
+                    width: 1px;
+                    height: 24px;
+                    background: Theme.line;
+                }
+
+                HorizontalLayout {
+                    spacing: 2px;
+                    cross-axis-alignment: center;
+
+                    WindowButton {
+                        label: "Minimizar ventana";
+                        icon: @image-url("../assets/win-minimize.svg");
+                        clicked => {
+                            AppData.minimize-window();
+                        }
+                    }
+                    WindowButton {
+                        label: root.maximized ? "Restaurar ventana" : "Maximizar ventana";
+                        icon: root.maximized
+                            ? @image-url("../assets/win-restore.svg")
+                            : @image-url("../assets/win-maximize.svg");
+                        clicked => {
+                            AppData.toggle-maximize();
+                        }
+                    }
+                    WindowButton {
+                        label: "Cerrar ventana";
+                        icon: @image-url("../assets/win-close.svg");
+                        close: true;
+                        clicked => {
+                            AppData.close-window();
+                        }
+                    }
+                }
             }
+        }
         }
 
         Rectangle {
@@ -3273,7 +3382,7 @@ export component AppWindow inherits Window {
                         letter-spacing: 0.08rem;
                     }
                     Text {
-                        text: "Fase 5 · release 0.1.0 publicada";
+                        text: "Fase 5 · release 0.1.1 publicada";
                         color: Theme.ink;
                         font-family: "Chivo";
                         font-size: 14px;

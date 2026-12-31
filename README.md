@@ -16,9 +16,9 @@ App de Windows para compartir carpetas como servidor DLNA/UPnP en la red local.
 > comandos (Ctrl+K)** con los 11 comandos de WinForms y navegación por flechas cubre las
 > acciones principales. La app nativa ya tiene instancia única, bandeja, cierre a bandeja,
 > `--minimized`, inicio con Windows, mantener despierto, actualizador de GitHub y copia de la
-> dirección. La **release nativa v0.1.0 ya está publicada** como app aparte que convive con
+> dirección. La **release nativa v0.1.1 ya está publicada** como app aparte que convive con
 > WinForms 1.1.1, bajo **GPL-3.0-only** y **sin firmar**:
-> [descargar release v0.1.0](https://github.com/SPxMM3R1/VibeDLNA/releases/tag/v0.1.0).
+> [descargar release v0.1.1](https://github.com/SPxMM3R1/VibeDLNA/releases/tag/v0.1.1).
 > El instalador y el ZIP se probaron en local, incluida la reinstalación silenciosa con la app en
 > marcha. Faltan la validación con el reproductor Android/TV, la prueba de SMB real, la prueba en
 > un PC limpio/Windows 10, la interfaz interactiva del instalador y la firma Authenticode. Estado,
@@ -63,7 +63,10 @@ sin WebView2 y sin MSVC. El primer corte ya funciona:
   `SERVIDOR DETENIDO` / `SIN SERVIDOR`), dirección `http://<ip>:<puerto>`, botones
   **Iniciar/Detener servidor** y **Reescanear**, autoarranque si `autoStartServer` está activo
   y parada ordenada (byebye SSDP) al cerrar. El icono «Emisora» está en el ejecutable y en la
-  ventana. Las miniaturas se generan por SHA-256 del contenido en
+  ventana. La **barra de título está integrada** en la cabecera (sin barra nativa de Windows):
+  se arrastra desde la cabecera y lleva a la derecha los controles minimizar, maximizar/restaurar
+  y cerrar. La app usa el **renderer software** de Slint por defecto, sin OpenGL ni el OSD
+  «NORMAL» del entorno. Las miniaturas se generan por SHA-256 del contenido en
   `%LOCALAPPDATA%\VibeDLNA-rs\ThumbnailCache` (aislada con `--data-dir`) y el auto-rescan
   vigila las carpetas con notificación nativa de Windows (debounce 150 ms) o sondeo cada 10 s
   en red, y la app espera carpetas configuradas que aún no existen. Los metadatos se
@@ -92,7 +95,7 @@ sin WebView2 y sin MSVC. El primer corte ya funciona:
   arrastra con el ratón y acepta rueda; si el tema guardado es `System`, la app sigue el
   tema de Windows en vivo (el botón «Cambiar tema» fija un tema explícito). Tab y Mayús+Tab
   recorren los controles y Espacio/Intro los activan (validado con mensajes Win32).
-- **Publicación y límites**: la release **v0.1.0** está publicada como app aparte, bajo
+- **Publicación y límites**: la release **v0.1.1** está publicada como app aparte, bajo
   GPL-3.0-only y sin firmar; el puerto sigue fijo en 8210. El instalador y el ZIP portable se
   generan con `rust/scripts/package-release.ps1` y se probaron en local, incluida la
   reinstalación con la app en marcha; no hay prueba en un PC limpio/Windows 10 ni firma
@@ -125,12 +128,12 @@ cd rust
 ```
 
 Deja en `artifacts\rust-release\` el ejecutable, `LICENSE`, `LEEME.txt`, `TERCEROS.txt`, los
-textos OFL, `VibeDLNA-rs-windows.zip` (+ `.sha256`), `VibeDLNA-rs-Setup-0.1.0.exe` (+ `.sha256`)
+textos OFL, `VibeDLNA-rs-windows.zip` (+ `.sha256`), `VibeDLNA-rs-Setup-0.1.1.exe` (+ `.sha256`)
 y `SHA256SUMS.txt`. Requiere Inno Setup 6 para el instalador (`-SkipInstaller` lo omite). El
 workflow [`.github/workflows/rust-windows.yml`](.github/workflows/rust-windows.yml) instala Rust
 GNU + WinLibs + rustfmt, ejecuta ese empaquetado y sube los artefactos; la release se publica
 aparte. Los tags `v0.*` son de la app nativa y los `v1.*` de WinForms. Los workflows de Rust y
-WinForms pasaron en Actions en `main`, y el nativo también en el tag `v0.1.0`. La release v0.1.0
+WinForms pasaron en Actions en `main`, y el nativo también en el tag `v0.1.1`. La release v0.1.1
 está publicada sin certificado de firma aplicado, bajo GPL-3.0-only y con `LICENSE` dentro del
 ZIP y del instalador.
 La firma Authenticode opcional está implementada y probada con un certificado autofirmado

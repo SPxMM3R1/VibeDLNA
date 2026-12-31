@@ -321,11 +321,16 @@ con Slint; no es una copia del DOM ni una segunda identidad visual.
   mayúsculas de **11 px**; el cuerpo de los paneles es 11–13 px y los títulos 14–46 px. Solo la
   insignia de versión (decorativa) queda a 10 px. En esta ventana compacta de 1180 × 690 los
   microtextos de 9–10 px del rediseño web se subieron a 10–11 px.
-- **Cabecera (64 px):** símbolo Emisora de 32 px en `Theme.ink`, palabra «VibeDLNA» en Chivo 800
-  de 23 px, insignia de versión, divisor, subtítulo «EMISORA · BIBLIOTECA LOCAL» y nombre del
-  dispositivo; a la derecha, chip dinámico del servidor (`SERVIDOR EN LÍNEA` con LED verde,
-  `SERVIDOR DETENIDO` o `SIN SERVIDOR` con LED naranja) y botón `CAMBIAR TEMA`. El título de la
-  ventana es «VibeDLNA — Fase 2».
+- **Cabecera y barra de título integrada (64 px):** la ventana no tiene marco nativo (`no-frame`):
+  la cabecera es la barra de título y se arrastra con `WindowMoveArea`. Símbolo Emisora de 32 px
+  en `Theme.ink`, palabra «VibeDLNA» en Chivo 800 de 23 px, insignia de versión, divisor,
+  subtítulo «EMISORA · BIBLIOTECA LOCAL» y nombre del dispositivo; a la derecha, chip dinámico
+  del servidor (`SERVIDOR EN LÍNEA` con LED verde, `SERVIDOR DETENIDO` o `SIN SERVIDOR` con LED
+  naranja), botón `CAMBIAR TEMA`, divisor y tres `WindowButton` de 40 × 32 px: minimizar,
+  maximizar/restaurar (icono según `Window.maximized`) y cerrar. Los controles tienen anillo de
+  foco, activación con Espacio/Intro y etiquetas accesibles; el cierre aplica la misma lógica de
+  bandeja que el cierre nativo. El título de la ventana (barra de tareas/Alt+Tab) es «VibeDLNA».
+  El borde de redimensionado es de 6 px salvo maximizada. El doble clic en la cabecera no maximiza.
 - **Barra de navegación (42 px):** bajo la cabecera, tres pestañas `INICIO`, `REPRODUCTORES` y
   `ACTIVIDAD` en Chivo Mono 11 px/600 con mayúsculas; la activa va en `Theme.ink` con un
   subrayado naranja de 2 px y las inactivas en `Theme.muted`. Fondo `Theme.bg`, línea inferior
@@ -396,9 +401,9 @@ con Slint; no es una copia del DOM ni una segunda identidad visual.
   «Evitar que el PC se suspenda mientras alguien ve algo» / «Solo mientras hay alguien en
   «Viendo ahora»; el resto del tiempo manda tu plan de energía.») y **ACERCA DE** (rellena el
   resto) con Aplicación, Versión, Datos (ruta real o simbólica) y la nota «Bandeja, inicio,
-  energía, actualizador e instalador ya funcionan. Release v0.1.0 publicada; quedan PC limpio y
+  energía, actualizador e instalador ya funcionan. Release v0.1.1 publicada; quedan PC limpio y
   firma. WinForms sigue operativa.». La columna izquierda añade bajo SERVIDOR la sección
-  **ACTUALIZACIONES**: cabecera de 40 px, fila con «VibeDLNA 0.1.0» (Chivo 13 px, 600), estado
+  **ACTUALIZACIONES**: cabecera de 40 px, fila con «VibeDLNA 0.1.1» (Chivo 13 px, 600), estado
   en 11 px con ajuste de línea («Sin revisar todavía.», «Comprobando actualizaciones en
   GitHub…» o «Revisado hoy a las HH:mm · …») y `ActionButton` de 116×32 px con «Buscar ahora» o «Actualizar» (variante
   primaria solo cuando hay actualización; deshabilitado y al 55 % mientras trabaja). Los
@@ -470,17 +475,19 @@ con Slint; no es una copia del DOM ni una segunda identidad visual.
   `CARGO_PKG_VERSION` incrustan el icono, la versión y la descripción «VibeDLNA nativo (Rust +
   Slint)» en el ejecutable; la ventana usa `assets/app-icon.svg` como icono de barra de título
   y tareas. El instalador Inno Setup usa `assets/app.ico` como icono y muestra la licencia
-  (`LicenseFile`). El panel de marcha de Inicio dice «Fase 5 · release 0.1.0 publicada» y el
-  paso 5 «Quedan PC limpio y firma».
+  (`LicenseFile`). El panel de marcha de Inicio dice «Fase 5 · release 0.1.1 publicada» y el
+  paso 5 «Quedan PC limpio y firma». La app usa el renderer software de Slint por defecto, sin
+  OpenGL ni el OSD «NORMAL» del entorno; `SLINT_BACKEND` permite forzar otro backend. La ventana
+  integra su barra de título en la cabecera y no muestra barra nativa.
 - **Límites de esta implementación:** la ventana tiene navegación y pantallas reales de Inicio,
   Carpetas, Reproductores, Actividad y Opciones; el servidor genera miniaturas, mide
   metadatos, registra actividad y hace auto-rescan robusto; la app espera carpetas, escribe
   `VibeDLNA.log` (rotación 1 MiB) y persiste los ajustes con reversión si falla el guardado.
   La paleta ofrece los 11 comandos de WinForms, incluidos «Copiar dirección» y «Buscar
-  actualizaciones». La **release v0.1.0 está publicada** como app aparte, bajo GPL-3.0-only y
+  actualizaciones». La **release v0.1.1 está publicada** como app aparte, bajo GPL-3.0-only y
   sin firmar, con ZIP portable, instalador Inno Setup, `LICENSE` y workflow de CI de Rust; se
   probaron instalación/desinstalación silenciosa, ejecución portable, autoactualización con el
-  ZIP real y reinstalación con la app en marcha. Faltan la ruta de señal PC → VibeDLNA → TV,
+  ZIP real, la actualización real 0.1.0 → 0.1.1 y reinstalación con la app en marcha. Faltan la ruta de señal PC → VibeDLNA → TV,
   Windows 10/PC limpio y un certificado de firma real. El empaquetado admite firma Authenticode
   opcional (probada con autofirmado temporal); los artefactos finales no están firmados.
   Faltan el recuento de miniaturas y los metadatos en la UI, el selector `System` en la
@@ -489,8 +496,9 @@ con Slint; no es una copia del DOM ni una segunda identidad visual.
   de GitHub están implementados; las acciones del menú de bandeja, el aviso modal de instancia
   duplicada y la copia real al portapapeles no se probaron interactivamente, y el inicio con
   Windows se probó con una clave de registro redirigida. La actualización se probó con un
-  mock local (incluido redirect) y el ZIP empaquetado real; la release nativa v0.1.0 ya está
-  publicada y falta probar una actualización real desde una release posterior. Las flechas en
+  mock local (incluido redirect), con el ZIP empaquetado real y con la actualización real
+  0.1.0 → 0.1.1 desde GitHub en una copia aislada; falta probar una actualización desde una
+  release posterior a la 0.1.1. Las flechas en
   pestañas y píldoras y los atajos de la paleta (Ctrl+K, flechas, PageUp/PageDown, Intro,
   Escape) están implementados y se validaron con mensajes Win32, no con teclado físico; Tab y
   Mayús+Tab se validaron en la ronda 15 con mensajes Win32 (tema, interruptores de Opciones,
@@ -501,12 +509,12 @@ con Slint; no es una copia del DOM ni una segunda identidad visual.
   buscador de Actividad no se tecleó. El diálogo nativo de carpeta y el tecleo del nombre en
   Opciones no se automatizaron; `IFileOpenDialog` bloquea el hilo de UI mientras está
   abierto. Las capturas de referencia están en `rust/screenshots/` (14 imágenes; Inicio,
-  Carpetas, Reproductores, Actividad, Opciones y paleta en ambos temas, Inicio vacío y recorte
-  de título vigente). En la ronda 11 se regeneraron Inicio, Opciones y paleta con la sección
-  ACTUALIZACIONES, los 11 comandos y el panel de marcha; en la ronda 12 se regeneraron Inicio y
-  Opciones al añadirse el instalador y el empaquetado; en la ronda 17 se regeneraron Inicio
-  (panel «Fase 5 · release 0.1.0 publicada», paso 5 «Quedan PC limpio y firma») y Opciones
-  (nota de Acerca de con la release v0.1.0 publicada). En la ronda 14 no cambiaron las
+  Carpetas, Reproductores, Actividad, Opciones y paleta en ambos temas, Inicio vacío y barra de
+  título integrada en un recorte de 1180 × 64). En la ronda 18 se regeneraron las 13 capturas
+  de la app y el recorte para reflejar la versión 0.1.1, la barra de título integrada y los
+  textos de release; los fixtures de QA usaron el puerto 18210 para no chocar con la app
+  instalada en 8210. En la ronda 11 se regeneraron Inicio, Opciones y paleta; en la ronda 12,
+  Inicio y Opciones; en la ronda 17, Inicio y Opciones. En la ronda 14 no cambiaron las
   capturas: el pulgar en reposo conserva tamaño y posición; el arrastre y el tema en vivo se
   verificaron con capturas de QA fuera del repositorio. El detalle técnico está en
   `MIGRACION_RUST.md` y `rust/README.md`.

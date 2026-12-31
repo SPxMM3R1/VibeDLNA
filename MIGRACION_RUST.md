@@ -1,6 +1,6 @@
 # Migración de VibeDLNA a Rust
 
-> Resumen ejecutivo, artefactos y pendientes: [`ESTADO_MIGRACION_RUST.md`](ESTADO_MIGRACION_RUST.md). Release publicada: [v0.1.0](https://github.com/SPxMM3R1/VibeDLNA/releases/tag/v0.1.0) (31-12-2026, GPL-3.0-only, sin firmar).
+> Resumen ejecutivo, artefactos y pendientes: [`ESTADO_MIGRACION_RUST.md`](ESTADO_MIGRACION_RUST.md). Última release: [v0.1.1](https://github.com/SPxMM3R1/VibeDLNA/releases/tag/v0.1.1) (31-12-2026, GPL-3.0-only, sin firmar); anterior: [v0.1.0](https://github.com/SPxMM3R1/VibeDLNA/releases/tag/v0.1.0).
 
 Actualizado: 2026-12-31. **Estado: fase 1 completada; fase 2 en curso; fase 3 con las cinco pantallas, la paleta de comandos (Ctrl+K) y la navegación por teclado implementadas; fase 4 con las tareas de Windows y el actualizador implementados; fase 5 iniciada con release reproducible, ZIP portable, instalador Inno Setup y workflow de CI de Rust.** El servidor
 DLNA/UPnP (HTTP, SSDP, ContentDirectory, ConnectionManager y medios con Range) está portado
@@ -17,13 +17,15 @@ ejecutar», Ctrl+K, búsqueda sin acentos, flechas/Intro/Esc) y navegación con 
   Windows, protección de energía, actualizador de GitHub y copia de la dirección al
   portapapeles**; la paleta cubre los 11 comandos de WinForms, la barra de desplazamiento de las
   listas se arrastra con el ratón y, con el tema en `System`, la app sigue el tema de Windows en
-  vivo. La fase 5 ya produce un release reproducible con ZIP portable, hashes, instalador Inno
-  Setup y workflow de CI de Rust; la reinstalación silenciosa con la app en marcha se verificó en
-  la ronda 16 (el instalador la cierra y no la relanza). La **release v0.1.0 está publicada** como
-  app aparte, bajo **GPL-3.0-only** y sin firmar; WinForms 1.1.1 sigue siendo la app operativa.
-  Faltan la validación con el reproductor/TV, la validación del auto-rescan en SMB real, las
-  pruebas manuales de portapapeles/bandeja/instalador interactivo y la prueba en Windows 10/PC
-  limpio, y un certificado de firma real.
+  vivo. La ventana usa una **barra de título integrada** en la cabecera (sin marco nativo) y el
+  **renderer software** por defecto, que evita el OSD `NORMAL` de OpenGL del entorno. La fase 5
+  produce un release reproducible con ZIP portable, hashes, instalador Inno Setup y workflow de
+  CI de Rust; la reinstalación silenciosa con la app en marcha se verificó en la ronda 16. La
+  **última release es v0.1.1** (la v0.1.0 sigue disponible), publicada como app aparte, bajo
+  **GPL-3.0-only** y sin firmar; WinForms 1.1.1 sigue siendo la app operativa. La 0.1.0 se
+  actualizó a la 0.1.1 con el actualizador real. Faltan la validación con el reproductor/TV, la
+  validación del auto-rescan en SMB real, las pruebas manuales de portapapeles/bandeja/instalador
+  interactivo y la prueba en Windows 10/PC limpio, y un certificado de firma real.
 
 ## 1. Decisiones acordadas
 
@@ -56,9 +58,9 @@ reconfigurar carpetas, UUID o puerto.
 | 0. Preparación | Toolchain GNU/WinLibs, prueba de Slint, decisiones de producto. | Hecha |
 | 1. Núcleo + shell nativo | Workspace Cargo, ajustes, catálogo, escaneo de biblioteca, IDs del contrato, app Slint con marca Emisora y temas. | **Hecha** (ver §8) |
 | 2. Servidor DLNA/UPnP | SSDP, HTTP, `description.xml`, ContentDirectory, recursos con Range, miniaturas, actividad del reproductor. | **En curso**: servidor, miniaturas/calentamiento, metadatos, actividad, auto-rescan robusto (raíces dinámicas, sondeo de red y espera de carpetas) y su interruptor en la UI portados, probados y conectados a la app; faltan la validación con el reproductor/TV y la prueba en SMB real (ver §10) |
-| 3. Interfaz completa | Cinco secciones, navegación, selector de carpetas, ajustes, actividad y estados reales. | **En curso**: cinco pantallas reales, alta/baja de carpetas con diálogo nativo, tipos compartidos, auto-rescan, nombre y autoarranque persistentes, **paleta de comandos (Ctrl+K)** y flechas en pestañas y filtros; faltan probar a mano el diálogo nativo, el teclado físico/lector y el portapapeles real (Tab/Mayús+Tab ya validados) |
-| 4. Tareas de Windows | Instancia única, bandeja, inicio automático, mantener despierto, inicio minimizado, actualizador. | **Casi cerrada**: instancia única por carpeta de datos, bandeja con menú, cierre a bandeja, `--minimized`, inicio con Windows (`HKCU\...\Run` valor `VibeDLNA-rs`), mantener despierto y actualizador de GitHub implementados; la release v0.1.0 está publicada; faltan pruebas manuales de bandeja/portapapeles y una actualización real desde una release posterior |
-| 5. Empaquetado y CI | Release GNU, DLLs/runtime, instalador, zip y hash, workflow de Actions, prueba en PC limpio y Windows 10. | **Release v0.1.0 publicada** (GPL-3.0-only, sin firmar): `package-release.ps1` genera ZIP, `LICENSE`, hashes e instalador Inno Setup; `rust-windows.yml` prueba y empaqueta en Actions. Faltan Windows 10/PC limpio y un certificado de firma real |
+| 3. Interfaz completa | Cinco secciones, navegación, selector de carpetas, ajustes, actividad y estados reales. | **En curso**: cinco pantallas reales, alta/baja de carpetas con diálogo nativo, tipos compartidos, auto-rescan, nombre y autoarranque persistentes, **paleta de comandos (Ctrl+K)** y flechas en pestañas y filtros; desde la ronda 18 la cabecera integra la barra de título y el renderer es software por defecto; faltan probar a mano el diálogo nativo, el teclado físico/lector y el portapapeles real (Tab/Mayús+Tab ya validados) |
+| 4. Tareas de Windows | Instancia única, bandeja, inicio automático, mantener despierto, inicio minimizado, actualizador. | **Casi cerrada**: instancia única por carpeta de datos, bandeja con menú, cierre a bandeja, `--minimized`, inicio con Windows (`HKCU\...\Run` valor `VibeDLNA-rs`), mantener despierto y actualizador de GitHub implementados; la release v0.1.1 está publicada y la actualización real 0.1.0→0.1.1 se verificó; faltan pruebas manuales de bandeja/portapapeles y una actualización desde una release posterior a la 0.1.1 |
+| 5. Empaquetado y CI | Release GNU, DLLs/runtime, instalador, zip y hash, workflow de Actions, prueba en PC limpio y Windows 10. | **Release v0.1.1 publicada** (GPL-3.0-only, sin firmar): `package-release.ps1` genera ZIP, `LICENSE`, hashes e instalador Inno Setup; `rust-windows.yml` prueba y empaqueta en Actions. Faltan Windows 10/PC limpio y un certificado de firma real |
 
 ## 3. Lo que ya funciona (fases 1–2)
 
@@ -435,13 +437,15 @@ Criterios para las siguientes fases:
   carpeta de datos), cierre ordenado del servidor, bandeja con menú (Slint `SystemTrayIcon`),
   cierre a bandeja, `--minimized`, inicio con Windows (`HKCU\...\Run` valor propio
   `VibeDLNA-rs`), mantener despierto y actualizador de GitHub ya están implementados. La
-  release nativa v0.1.0 está publicada; faltan probar una actualización real desde una release
-  posterior y las acciones manuales de bandeja/portapapeles.
+  release nativa v0.1.1 está publicada y la actualización real 0.1.0→0.1.1 se verificó; faltan
+  las acciones manuales de bandeja/portapapeles y una actualización desde una release posterior
+  a la 0.1.1.
 - **Fase 5 (release publicada)**: `rust/scripts/package-release.ps1` valida la versión, ejecuta
   pruebas y build release, y genera ZIP portable, hashes e instalador Inno Setup;
   `.github/workflows/rust-windows.yml` instala Rust GNU + WinLibs, prueba, empaqueta y sube
-  artefactos. La **release v0.1.0** (31-12-2026) está publicada como app aparte, bajo
-  GPL-3.0-only y sin firmar, y el workflow de Rust pasó en Actions en `main` y en el tag.
+  artefactos. La **release v0.1.1** (31-12-2026) está publicada como app aparte, bajo
+  GPL-3.0-only y sin firmar; incorpora la barra de título integrada y el renderer software por
+  defecto. El workflow de Rust pasó en Actions en `main` y en el tag.
   Faltan la prueba en Windows 10/PC limpio y la firma de código; después, la prueba real con el
   reproductor Android y una TV. El `.exe` release actual enlaza estáticamente el runtime GNU y
   no depende de DLLs de MinGW (ver §8).
@@ -652,21 +656,23 @@ botón alterna explícitamente entre claro y oscuro y solo se usa `System` si vi
   ProductVersion y descripción «VibeDLNA nativo (Rust + Slint)»), así que no hay un `app.rc`
   estático que pueda quedarse atrás. Si `windres` no está en el PATH, la compilación sigue con
   un aviso y sin icono incrustado; `scripts/cargo.ps1` evita ese caso.
-- **Runtime GNU**: el `.exe` release (16.312.320 bytes, reconstruido con la barra arrastrable y
-  el tema del sistema en vivo; añade `winhttp.dll` del sistema)
+- **Runtime GNU**: el `.exe` release (16.351.744 bytes en la 0.1.1, con barra de título
+  integrada y renderer software por defecto; añade `winhttp.dll` del sistema)
   enlaza estáticamente el runtime GNU y
   solo importa DLLs del sistema Windows (UCRT, `kernel32`, `user32`, `gdi32`, `dwmapi`,
   `dwrite`, `opengl32`, etc.), ninguna de MinGW. Se lanzó sin WinLibs en el PATH y permaneció
   activo; `objdump -p` confirmó las dependencias. La build debug se ejecuta con
   `scripts\cargo.ps1` (que antepone WinLibs). Falta probar el release en un Windows 10 limpio.
-- **Renderer**: la app usa el backend por defecto de Slint (winit + OpenGL/femtovg); también se
-  verificó el renderer software con `SLINT_BACKEND=software` y una captura del framebuffer. En
-  este equipo, las ventanas OpenGL de Slint (también una prueba mínima y la build release)
-  muestran un OSD `NORMAL` en la esquina superior derecha que no dibuja la app: es del
-  driver/entorno gráfico y desaparece con el renderer software. Las capturas de cliente se
-  hacen desde el framebuffer de la app, sin ese OSD. `qa_render` admite `--width`/`--height`;
-  con 1080 × 690 se comprobó que el layout mínimo cabe. Elegir software como renderer por
-  defecto (o dejar un selector) queda como decisión de la fase 2.
+- **Renderer (ronda 18)**: la app usa por defecto el renderer **software** de Slint con el
+  backend winit (`slint::BackendSelector`), no OpenGL/femtovg. En este equipo, las ventanas
+  OpenGL de Slint (también una prueba mínima y la build release anterior) mostraban un OSD
+  `NORMAL` en la esquina superior derecha ajeno a la app: era del driver/entorno gráfico. Con
+  software no se usa OpenGL para dibujar y el OSD desaparece; el log de la app registra
+  «Interfaz: renderer software activo (sin OpenGL).». `SLINT_BACKEND=winit-femtovg` sigue
+  permitiendo forzar OpenGL si se necesita. El renderer software no depende de la GPU y las
+  capturas de cliente se toman del framebuffer. `qa_render` admite `--width`/`--height`; con
+  1080 × 690 se comprobó que el layout mínimo cabe. La presentación on-screen del renderer
+  software se comprueba al usarlo en escritorio (QA trabaja offscreen).
 - **QA de interfaz**: `scripts/qa-capture.ps1` lanza la ventana fuera de pantalla y la captura
   con `PrintWindow` (sirve para clics de tema/reescaneo y para la barra de título);
   `--features qa` añade `VIBEDLNA_RS_QA_SNAPSHOT` y el binario `qa_render`, que usa el backend
@@ -709,12 +715,12 @@ botón alterna explícitamente entre claro y oscuro y solo se usa `System` si vi
   superadas, 0 fallidas** (104 unitarias de `vibedlna-core` + 21 de integración HTTP + 63 de
   `vibedlna-app`) y **4 ignoradas** (SSDP real, miniatura Shell real y dos de metadatos
   Shell, ejecutadas aparte con `--ignored` y superadas; §10). `build -p vibedlna-app --release` correcto; `qa_render`
-  (`--features qa`) compila. `target\release\vibedlna.exe` ocupa **16.312.320
-  bytes** (ronda 11, actualizador y comandos nuevos), 30 DLLs del sistema y ninguna de MinGW;
-  `--version` devuelve `vibedlna 0.1.0`; la build release actual se arrancó sin WinLibs en el
-  PATH y permaneció activa, y `objdump -p` no muestra DLLs de MinGW.
-  El icono del `.exe` se extrajo con `Icon.ExtractAssociatedIcon` y la barra de título nativa
-  muestra Emisora.
+  (`--features qa`) compila. `target\release\vibedlna.exe` ocupa **16.351.744
+  bytes** (ronda 18, barra de título integrada y renderer software), 30 DLLs del sistema y
+  ninguna de MinGW; `--version` devuelve `vibedlna 0.1.1`; la build release se arrancó sin
+  WinLibs en el PATH y permaneció activa, y `objdump -p` no muestra DLLs de MinGW.
+  El icono del `.exe` se extrajo con `Icon.ExtractAssociatedIcon`; la ventana y la barra de
+  tareas muestran Emisora, y la barra de título integrada lleva el símbolo Emisora.
 - **Interacción real**, con la ventana fuera de pantalla y mensajes Win32:
   - Tema: el clic en «Cambiar tema» pasó la UI a claro y escribió `"theme": "light"` en
     `settings.json`; un arranque con tema claro importado se renderizó en claro. El tema de
@@ -1177,12 +1183,11 @@ botón alterna explícitamente entre claro y oscuro y solo se usa `System` si vi
 - **Datos**: la importación es unidireccional. Si se cambian carpetas en WinForms después de
   la primera ejecución Rust, no se reflejan automáticamente. El corte definitivo de datos y
   del instalador se decidirá en la fase 5.
-- **OSD `NORMAL` y renderer**: en este equipo, las ventanas OpenGL de Slint (también una
-  prueba mínima y la build release) muestran `NORMAL` en la esquina superior derecha; no lo
-  dibuja la app y desaparece con el renderer software. Las capturas de cliente se toman del
-  framebuffer, sin ese OSD. Queda decidir si la app usa software por defecto (menos
-  dependencias y sin OSD) o mantiene OpenGL; la presentación on-screen del renderer software
-  no se validó con una ventana visible.
+- **OSD `NORMAL` y renderer (ronda 18)**: resuelto en la app usando el renderer software por
+  defecto. El OSD `NORMAL` de las ventanas OpenGL de este equipo era del driver/entorno
+  gráfico, no de la app; con software no se dibuja. La presentación on-screen del renderer
+  software se comprueba al usarlo en escritorio (QA trabaja offscreen; el renderer software ya
+  se había verificado con capturas del framebuffer).
 - **Teclado y accesibilidad**: Intro está comprobado con mensajes Win32 sobre el botón
   enfocado; Ctrl+K, flechas, PageUp/PageDown, Intro, Escape, tecleo en la paleta, flechas en
   pestañas y píldoras y, desde la ronda 15, Tab/Mayús+Tab por la ventana (tema, interruptores

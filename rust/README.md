@@ -17,16 +17,24 @@ entre pestañas y filtros. También tiene instancia única, bandeja del sistema,
 `--minimized`, inicio con Windows, mantener despierto mientras alguien ve algo y **actualizador
 de GitHub**; Opciones incluye la sección ACTUALIZACIONES y la paleta «Copiar dirección». La
 fase 5 ya genera ZIP portable, hashes e instalador Inno Setup y tiene workflow de CI de Rust.
-La **release v0.1.0 está publicada** (GPL-3.0-only, sin firmar) como app aparte:
-[descargar](https://github.com/SPxMM3R1/VibeDLNA/releases/tag/v0.1.0). El instalador y el ZIP se
-probaron en local, incluida la reinstalación silenciosa con la app en marcha; faltan la
-validación con el reproductor Android/TV, la prueba de SMB real, Windows 10/PC limpio, la
-interfaz interactiva del instalador y la firma Authenticode. El plan, las decisiones y el
+La **release v0.1.1 está publicada** (GPL-3.0-only, sin firmar) como app aparte:
+[descargar](https://github.com/SPxMM3R1/VibeDLNA/releases/tag/v0.1.1). La 0.1.1 integra la barra
+de título en la cabecera y usa el renderer software por defecto (sin el OSD `NORMAL` del
+entorno OpenGL); la actualización real desde la 0.1.0 se verificó con el actualizador de GitHub.
+El instalador y el ZIP se probaron en local, incluida la reinstalación silenciosa con la app en
+marcha; faltan la validación con el reproductor Android/TV, la prueba de SMB real, Windows
+10/PC limpio, la interfaz interactiva del instalador y la firma Authenticode. El plan, las
+decisiones y el
 contrato que se conserva están en [`../MIGRACION_RUST.md`](../MIGRACION_RUST.md); el resumen de
 estado y pendientes, en [`../ESTADO_MIGRACION_RUST.md`](../ESTADO_MIGRACION_RUST.md).
 
 ## Qué hace ya
 
+- **Ventana y renderer**: la ventana no tiene marco nativo; la cabecera es la barra de título
+  integrada (`WindowMoveArea` para arrastrar y controles minimizar, maximizar/restaurar y cerrar,
+  con foco y Espacio/Intro). El renderer por defecto es el **software** de Slint
+  (`BackendSelector`), que evita el OSD `NORMAL` de las ventanas OpenGL; `SLINT_BACKEND` puede
+  forzar otro backend. El doble clic en la cabecera no maximiza (se usa el botón).
 - Carga su propia configuración en `%APPDATA%\VibeDLNA-rs\settings.json`. En el primer
   arranque **importa una sola vez** la configuración de WinForms (UUID, puerto, carpetas,
   nombre de dispositivo, tipos compartidos, tema y opciones) sin modificar el archivo
@@ -168,8 +176,8 @@ estado y pendientes, en [`../ESTADO_MIGRACION_RUST.md`](../ESTADO_MIGRACION_RUST
 - **Todavía no**: edición de puerto (fijo 8210). La UI aún no muestra el recuento de
   miniaturas ni los metadatos técnicos ni tiene selector `System` de tema (solo se usa si viene
   en `settings.json`). El actualizador está implementado y probado con un mock local y la API
-  real de GitHub; la release v0.1.0 ya está publicada, pero falta probar una actualización real
-  desde una release nativa posterior y una prueba en PC limpio/Windows 10.
+  real de GitHub; la actualización real desde la 0.1.0 a la 0.1.1 se verificó y falta probar una
+  actualización desde una release posterior a la 0.1.1 y una prueba en PC limpio/Windows 10.
 
 ## Requisitos
 
@@ -271,7 +279,7 @@ Desde `rust/`:
 # Formato + 188 pruebas + build release + ZIP + hashes + instalador Inno Setup
 .\scripts\package-release.ps1
 # Comprueba que la version indicada coincide con rust/Cargo.toml
-.\scripts\package-release.ps1 -Version v0.1.0
+.\scripts\package-release.ps1 -Version v0.1.1
 # Utilidades para iterar sin recompilar o sin instalador
 .\scripts\package-release.ps1 -SkipTests -SkipBuild -SkipInstaller
 # Firma Authenticode opcional (el .exe y el instalador; SHA-256 + sello DigiCert)
@@ -285,7 +293,7 @@ Salida en `artifacts/rust-release/`:
 | `vibedlna.exe` | Release GNU/WinLibs con icono, versión y descripción generados desde `Cargo.toml`. |
 | `LICENSE` | Texto completo de GPL-3.0-only; va dentro del ZIP y del instalador y el instalador lo muestra antes de instalar. |
 | `VibeDLNA-rs-windows.zip` (+ `.sha256`) | Portable: `vibedlna.exe`, `LICENSE`, `LEEME.txt`, `TERCEROS.txt`, `OFL-Chivo.txt`, `OFL-ChivoMono.txt`. |
-| `VibeDLNA-rs-Setup-0.1.0.exe` (+ `.sha256`) | Instalador Inno Setup 6 en español: AppId y carpeta propios, página de licencia, accesos directos, desinstalador. |
+| `VibeDLNA-rs-Setup-0.1.1.exe` (+ `.sha256`) | Instalador Inno Setup 6 en español: AppId y carpeta propios, página de licencia, accesos directos, desinstalador. |
 | `SHA256SUMS.txt` | SHA-256 de todos los entregables. |
 
 - La versión sale de `[workspace.package].version` de `Cargo.toml`; `-Version` sirve para
@@ -299,7 +307,7 @@ Salida en `artifacts/rust-release/`:
   WinForms mientras dure la migración. Instalación/desinstalación silenciosa:
 
   ```powershell
-  Start-Process .\artifacts\rust-release\VibeDLNA-rs-Setup-0.1.0.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait
+  Start-Process .\artifacts\rust-release\VibeDLNA-rs-Setup-0.1.1.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait
   & "$env:LOCALAPPDATA\Programs\VibeDLNA-rs\unins000.exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
   ```
 
@@ -432,11 +440,12 @@ También se puede renderizar sin ventana con el backend de pruebas software:
 # --width 1080 --height 690 comprueba el layout mínimo.
 ```
 
-**Sobre el OSD `NORMAL`:** en este equipo, las ventanas OpenGL de Slint (también una prueba
-mínima y la build release) muestran `NORMAL` en la esquina superior derecha. No lo dibuja la
-app; es del driver/entorno gráfico y desaparece con el renderer software
-(`SLINT_BACKEND=software`). Las capturas de cliente se toman del framebuffer de la app para
-evitarlo; el recorte de la barra de título viene de una captura real de la ventana.
+**Sobre el OSD `NORMAL` y el renderer:** el OSD `NORMAL` que este equipo pinta en la esquina
+superior derecha de las ventanas OpenGL de Slint no lo dibuja la app: es una superposición del
+entorno gráfico. Desde la ronda 18 la app fuerza el renderer **software** de winit, que no usa
+OpenGL para dibujar y evita ese OSD; `SLINT_BACKEND` (por ejemplo `winit-femtovg`) permite pedir
+otro backend explícitamente. Las capturas de cliente se toman del framebuffer de la app; el
+recorte `fase-2-ventana-titulo.png` es la cabecera integrada de 64 px de una de ellas.
 
 Los datos y capturas de QA viven en `%TEMP%` (`vibedlna-qa`, `vibedlna-rust-qa`); no se
 versionan.
@@ -458,8 +467,10 @@ se reimportan. El mapeo de campos y las reglas están en
   de desplazamiento arrastrable, el tema del sistema en vivo y la navegación con Tab/Mayús+Tab;
   faltan el teclado físico y el lector de pantalla (Tab/Mayús+Tab ya validados con mensajes
   Win32), la interfaz interactiva del instalador, la validación con el reproductor Android/TV,
-  Windows 10/PC limpio y un certificado de firma Authenticode real; la release v0.1.0 ya está
-  publicada bajo GPL-3.0-only y sin firmar.
+  Windows 10/PC limpio y un certificado de firma Authenticode real; la release v0.1.1 ya está
+  publicada bajo GPL-3.0-only y sin firmar. La barra de título es propia: el doble clic en la
+  cabecera no maximiza (se usa el botón) y el arrastre/redimensionado usan `WindowMoveArea` y
+  `resize-border-width` de Slint.
   SSDP está activo en uso normal; QA lo
   desactiva con `VIBEDLNA_RS_QA_NO_SSDP=1`.
 - **Actividad, pantallas y registro**: las cinco pantallas existen. La búsqueda de Actividad solo mira el mensaje (sin distinguir
@@ -521,12 +532,13 @@ se reimportan. El mapeo de campos y las reglas están en
   contra el arranque de sesión real de Windows; usa el valor propio `VibeDLNA-rs` y no lee ni
   borra el `VibeDLNA` de WinForms. La protección de energía se verificó por sus mensajes de
   transición y la API, sin medir la suspensión real; revisa cada 2 s (hasta ~2 s de retardo).
-  El instalador ya existe y se probó en local; la release v0.1.0 está publicada (sin firmar).
+  El instalador ya existe y se probó en local; la release v0.1.1 está publicada (sin firmar).
 - **Actualizador y portapapeles (ronda 11)**: la release nativa v0.1.0 se publicó el
-  31-12-2026 y la app la consultó en GitHub: registró «Actualizaciones: Revisado hoy a las
-  16:21 · estás al día» Falta probar una actualización real desde una release nativa posterior.
-  Sí se probaron la consulta real HTTPS a la API (que antes devolvía `v1.1.1` de WinForms y se
-  mostraba como no compatible), la descarga con
+  31-12-2026; la app la consultó en GitHub y registró «Actualizaciones: Revisado hoy a las
+  16:21 · estás al día». En la ronda 18 la 0.1.0 detectó la 0.1.1 publicada, la descargó del
+  ZIP real y se actualizó y relanzó en una copia aislada; falta probar una actualización desde
+  una release posterior a la 0.1.1. Sí se probaron la consulta real HTTPS a la API (que antes
+  devolvía `v1.1.1` de WinForms y se mostraba como no compatible), la descarga con
   redirect 302 desde un mock local, SHA-256/tamaño, extracción ZIP y, en la ronda 12, la
   autoactualización completa usando el **ZIP empaquetado real** como release simulada
   (reemplazo y relanzamiento del release real en offscreen con PID nuevo, HTTP activo y cierre
@@ -545,11 +557,13 @@ se reimportan. El mapeo de campos y las reglas están en
   app, reemplaza los archivos y no la relanza (~2,5 s). En la ronda 17 se añadió GPL-3.0-only:
   el instalador muestra la licencia y el ZIP y la instalación incluyen `LICENSE`; se comprobó
   el archivo instalado y su hash. Sigue sin probarse su interfaz interactiva ni la ruta del
-  actualizador que lanza el instalador. La release **v0.1.0** se publicó el 31-12-2026 como app
-  aparte, sin firmar. La firma Authenticode opcional se probó con un certificado autofirmado
-  temporal (firmante y sello DigiCert presentes; cadena no confiable, esperado). Los tags
-  `v0.*` disparan el workflow de Rust y los `v1.*` el de WinForms; el workflow de Rust pasó en
-  Actions en `main` y en el tag `v0.1.0` (con `rustfmt` instalado en el runner). Windows
+  actualizador que lanza el instalador. La release **v0.1.1** se publicó el 31-12-2026 como app
+  aparte, sin firmar; la 0.1.0 anterior sigue disponible. La firma Authenticode opcional se
+  probó con un certificado autofirmado temporal (firmante y sello DigiCert presentes; cadena no
+  confiable, esperado). Los tags `v0.*` disparan el workflow de Rust y los `v1.*` el de
+  WinForms; el workflow de Rust pasó en Actions en `main` y en el tag `v0.1.1` (con `rustfmt`
+  instalado en el runner). El instalador 0.1.1 se compiló pero no se reejecutó sobre una
+  instalación real para no tocar la del usuario; su lógica no cambió desde la ronda 17. Windows
   10/PC limpio sigue sin probarse; la build debug requiere WinLibs en el PATH.
 - **Tema del sistema y barras (ronda 14)**: el tema se refresca cada 2 s solo si el ajuste es
   `System` (hasta ~2 s de retardo; si falla la lectura se usa oscuro); el botón fija un tema
@@ -563,14 +577,20 @@ se reimportan. El mapeo de campos y las reglas están en
   al sistema.
 - Inicio resume hasta cinco carpetas y lo advierte cuando hay más; la lista completa con
   desplazamiento está en la pantalla Carpetas.
-- El `.exe` release actual (16,3 MB; 16.312.320 bytes) enlaza estáticamente el runtime GNU y
+- El `.exe` release actual (16,4 MB; 16.351.744 bytes) enlaza estáticamente el runtime GNU y
   solo depende de DLLs de Windows (30, incluida `winhttp.dll`); se lanzó sin WinLibs en el PATH
   y se probó de extremo a extremo con la ventana fuera de pantalla. La build debug y el wrapper
   de Cargo sí usan WinLibs. El ZIP portable y el instalador se probaron en local (rondas 12,
   16 y 17, incluida la reinstalación silenciosa con la app en marcha y la licencia instalada);
-  falta probarlos en un Windows 10 x64 limpio.
-- En este equipo las ventanas OpenGL muestran el OSD `NORMAL` del entorno (ver arriba); queda
-  decidir si se usa el renderer software por defecto.
+  en la ronda 18 se probó el ZIP release 0.1.1 en offscreen. Falta probarlos en un Windows 10
+  x64 limpio.
+- **Renderer**: la app usa el renderer software de Slint por defecto; el OSD `NORMAL` de las
+  ventanas OpenGL de este entorno ya no aparece. `SLINT_BACKEND` permite forzar OpenGL (y
+  entonces volvería el OSD en este equipo).
+- **Barra de título integrada**: los botones minimizar, maximizar/restaurar y cerrar y el tema
+  se probaron con clics Win32; el arrastre con `WindowMoveArea` y el redimensionado con
+  `resize-border-width` usan la API de Slint y no se midieron con ratón real en QA automático.
+  El doble clic en la cabecera no maximiza; para eso está el botón.
 - El foco y los atajos Espacio/Intro están implementados en `ActionButton` y en los
   interruptores nuevos (`ToggleSwitch`); `Intro` se verificó con mensajes Win32 sobre el
   botón enfocado. Las flechas en pestañas y píldoras, los atajos de la paleta y el recorrido
@@ -578,6 +598,6 @@ se reimportan. El mapeo de campos y las reglas están en
   y el lector de pantalla; el arrastre de la barra se probó con el ratón.
 - **Licencia**: VibeDLNA se distribuye bajo GPL-3.0-only (texto en [`../LICENSE`](../LICENSE));
   Slint 1.19.1 se usa en su modalidad GPLv3. El ZIP y el instalador incluyen `LICENSE` y
-  `TERCEROS.txt`, y el instalador muestra la licencia antes de instalar. La release v0.1.0 está
+  `TERCEROS.txt`, y el instalador muestra la licencia antes de instalar. La release v0.1.1 está
   publicada sin firma Authenticode.
 - No se probó todavía con VibeDLNA Player ni con una TV física.

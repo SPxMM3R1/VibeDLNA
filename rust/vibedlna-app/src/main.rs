@@ -1221,6 +1221,21 @@ struct RefreshState {
     last_scan: Arc<Mutex<Option<LibraryScan>>>,
 }
 
+/// Slint usa OpenGL (femtovg) por defecto en winit. En equipos con
+/// superposiciones del driver OpenGL (como el OSD «NORMAL» del entorno de
+/// pruebas), eso deja un rótulo ajeno a la app. Forzamos el renderer software,
+/// que no lo pinta; `SLINT_BACKEND` sigue permitiendo elegir otro explícitamente.
+fn select_software_renderer() -> Result<bool, slint::PlatformError> {
+    if std::env::var_os("SLINT_BACKEND").is_some() {
+        return Ok(false);
+    }
+    slint::BackendSelector::new()
+        .backend_name("winit".to_string())
+        .renderer_name("software".to_string())
+        .select()?;
+    Ok(true)
+}
+
 fn main() -> Result<(), slint::PlatformError> {
     let cli = match parse_args(std::env::args().skip(1)) {
         Ok(cli) => cli,
@@ -1270,6 +1285,7 @@ fn main() -> Result<(), slint::PlatformError> {
     let base_note = Rc::new(data_note(store.dir(), source, media_override));
     let qa_no_ssdp = qa_no_ssdp();
 
+    let software_renderer = select_software_renderer()?;
     let ui = AppWindow::new()?;
     ui.global::<AppData>()
         .set_device_name(settings.device_name.clone().into());
@@ -1282,6 +1298,9 @@ fn main() -> Result<(), slint::PlatformError> {
 
     let app_log = Arc::new(AppLog::new(store_dir.clone()));
     let activity = Arc::new(ActivitySink::new(Arc::clone(&app_log)));
+    if software_renderer {
+        activity.record("Interfaz: renderer software activo (sin OpenGL).");
+    }
     let activity_session = activity.session();
     let activity_state = Arc::new(Mutex::new(ActivityViewState::default()));
     {
@@ -2465,6 +2484,38 @@ fn main() -> Result<(), slint::PlatformError> {
             },
         );
         std::mem::forget(timer);
+    }
+    {
+        let ui_weak = ui.as_weak();
+        ui.global::<AppData>().on_minimize_window(move || {
+            if let Some(ui) = ui_weak.upgrade() {
+                ui.window().set_minimized(true);
+            }
+        });
+    }
+    {
+        let ui_weak = ui.as_weak();
+        ui.global::<AppData>().on_toggle_maximize(move || {
+            if let Some(ui) = ui_weak.upgrade() {
+                let window = ui.window();
+                window.set_maximized(!window.is_maximized());
+            }
+        });
+    }
+    {
+        let ui_weak = ui.as_weak();
+        let settings_for_close = Rc::clone(&settings_state);
+        let activity_for_close = Arc::clone(&activity);
+        ui.global::<AppData>().on_close_window(move || {
+            if let Some(ui) = ui_weak.upgrade() {
+                if tray_active && settings_for_close.borrow().minimize_to_tray {
+                    activity_for_close.record("La app quedó en el área de notificación.");
+                    let _ = ui.hide();
+                } else {
+                    let _ = slint::quit_event_loop();
+                }
+            }
+        });
     }
     {
         let settings_for_close = Rc::clone(&settings_state);

@@ -78,7 +78,10 @@ paridad.
   `seguir-viendo.json` y `reproductores.json` dentro de la carpeta de datos nativa. Lo cubren **188 pruebas** más cuatro
   pruebas reales opt-in (SSDP, miniatura Shell y dos de metadatos Shell). El estado detallado
   está en `MIGRACION_RUST.md` §10.
-- **Fase 3 en curso (cinco pantallas):** la ventana nativa tiene barra de navegación con
+- **Fase 3 en curso (cinco pantallas):** la ventana nativa no tiene marco nativo de Windows: la
+  cabecera es la **barra de título integrada** (arrastre con `WindowMoveArea` y controles
+  minimizar, maximizar/restaurar y cerrar). La app usa el **renderer software** de Slint por
+  defecto, sin OpenGL ni el OSD «NORMAL» del entorno. Tiene barra de navegación con
   **Inicio**, **Carpetas**, **Reproductores**, **Actividad** y **Opciones**. Reproductores
   muestra «Vistos en la red» y «Seguir viendo» con datos reales (en vivo o guardados con el
   servidor detenido); Actividad muestra el registro de la sesión (500 líneas) con filtros por
@@ -99,7 +102,7 @@ paridad.
   sigue el tema de Windows en vivo cada 2 s. Tab y Mayús+Tab recorren los controles con foco
   visible y Espacio/Intro los activan (validado con mensajes Win32 en Opciones). Las capturas de `rust/screenshots/` (14) incluyen la paleta con 11
   comandos, la tarjeta WINDOWS y la sección ACTUALIZACIONES en Opciones, y el panel de marcha
-  actualizado («Fase 5 · release 0.1.0 publicada» y paso 5 «Quedan PC limpio y firma»).
+  actualizado («Fase 5 · release 0.1.1 publicada» y paso 5 «Quedan PC limpio y firma»).
 - **Fase 4 casi cerrada (tareas de Windows y actualizador):** la app es de **instancia única**
   por carpeta de datos y muestra la ventana en la **bandeja del sistema** con menú Mostrar /
   Iniciar-Detener servidor / Salir. «Cerrar la ventana la deja en la bandeja» oculta la
@@ -116,20 +119,22 @@ paridad.
   instancia duplicada y la copia real al portapapeles no se probaron interactivamente en QA;
   el inicio con Windows se probó con una clave de registro redirigida. El actualizador se
   probó con la API real de GitHub (entonces v1.1.1 de WinForms, sin asset nativo), con un mock
-  local con redirect, instalación, reemplazo y relanzamiento, y contra la release nativa v0.1.0
-  publicada (la app la reconoce como actual). Falta probar una actualización real desde una
-  release posterior.
+  local con redirect, instalación, reemplazo y relanzamiento, contra la release nativa v0.1.0
+  publicada (la app la reconoció como actual) y con la actualización real 0.1.0 → 0.1.1 desde
+  GitHub en una copia aislada. Falta probar una actualización desde una release posterior a la
+  0.1.1.
 - **Fase 5 (release publicada):** `rust/scripts/package-release.ps1` valida la versión de
   Cargo, ejecuta formato/pruebas/build release y genera `VibeDLNA-rs-windows.zip` (con
   `vibedlna.exe`, `LICENSE`, `LEEME.txt`, `TERCEROS.txt` y textos OFL), su `.sha256`,
-  `SHA256SUMS.txt`, el instalador `VibeDLNA-rs-Setup-0.1.0.exe` con Inno Setup (AppId y carpeta
+  `SHA256SUMS.txt`, el instalador `VibeDLNA-rs-Setup-0.1.1.exe` con Inno Setup (AppId y carpeta
   propios, español, página de licencia) y su hash. Se probaron en local la
   instalación/desinstalación silenciosa con accesos directos y ejecución, el ZIP portable, la
   autoactualización usando ese ZIP real como release simulada (reemplazo y relanzamiento del
-  release en offscreen) y la reinstalación con la app en marcha. La **release v0.1.0 se publicó
+  release en offscreen) y la reinstalación con la app en marcha. La **release v0.1.1 se publicó
   el 31-12-2026** como app aparte, bajo GPL-3.0-only y sin firmar; los tags `v0.*` disparan el
   workflow de Rust y los `v1.*` el de WinForms. Los workflows de Rust y WinForms pasaron en
-  Actions y el nativo también en el tag `v0.1.0`. La ronda 13 añadió firma Authenticode opcional
+  Actions y el nativo también en el tag `v0.1.1`. La ronda 18 integró la barra de título en la
+  cabecera y pasó al renderer software por defecto. La ronda 13 añadió firma Authenticode opcional
   (probada con un certificado autofirmado temporal; los artefactos finales no están firmados) y
   una batería de 8 fallos del actualizador (SHA-256, tamaño, ZIP sin ejecutable, ZIP inválido,
   HTTP 500 de API/asset, tag y JSON inválidos) con mensajes correctos y ejecutable intacto.
@@ -137,7 +142,7 @@ paridad.
 - **Datos:** `%APPDATA%\VibeDLNA-rs` con importación única y de solo lectura de la
   configuración WinForms; el archivo antiguo no se modifica.
 - **Todavía no existe:** edición de puerto (fijo 8210) ni un certificado de firma de código
-  aplicado. La release nativa v0.1.0 ya está publicada (GPL-3.0-only, sin firmar) como app
+  aplicado. La release nativa v0.1.1 ya está publicada (GPL-3.0-only, sin firmar) como app
   aparte; el instalador, ZIP, hashes, `LICENSE`, workflow de CI y firma Authenticode opcional
   existen y se probaron en local. El actualizador (incluidos 8 escenarios de fallo), «Copiar
   dirección» y «Buscar actualizaciones» están implementados y la paleta tiene los 11 comandos
